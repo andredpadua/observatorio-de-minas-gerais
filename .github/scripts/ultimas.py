@@ -187,7 +187,9 @@ def main():
                 titulo = titulo[: -len(fonte) - 3].strip()
             if not titulo or not link.startswith("http") or quando is None:
                 continue
-            if quando < agora - JANELA or quando > agora + timedelta(hours=1):
+            if agora + timedelta(minutes=30) < quando < agora + timedelta(hours=4):
+                quando -= timedelta(hours=3)  # o g1 marca a hora de Brasília como se fosse GMT
+            if quando < agora - JANELA or quando > agora + timedelta(minutes=30):
                 continue
             aba = classificar(titulo, desc, so_mg)
             if not aba:
