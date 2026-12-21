@@ -252,6 +252,21 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 .canal .go:hover{background:#a52520}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+/* ultimas: faixa de manchetes automáticas (pedido do André); não remover */
+#ultimas .sec{display:flex;align-items:center;gap:10px}
+#ultimas .vivo{width:10px;height:10px;border-radius:50%;background:#c4302b;box-shadow:0 0 0 0 #c4302b80;animation:pulso 2s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 10px #c4302b00}100%{box-shadow:0 0 0 0 #c4302b00}}
+@media (prefers-reduced-motion:reduce){#ultimas .vivo{animation:none}}
+.ult{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.ult li{display:grid;grid-template-columns:4.2em auto 1fr;gap:4px 12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.ult time{font-variant-numeric:tabular-nums;color:var(--soft);font-size:14px}
+.ult .tag{font-size:12px;text-decoration:none;color:var(--ink);background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:1px 9px;white-space:nowrap}
+.ult .tit{color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}
+.ult .tit:hover{text-decoration:underline}
+.ult .fon{color:var(--soft);font-size:13px;font-weight:400;margin-left:6px}
+@media (max-width:640px){.ult li{grid-template-columns:auto 1fr}.ult .tag{justify-self:start}.ult .tit{grid-column:1/-1}}
+#ult-mais{margin-top:14px;font:inherit;font-size:14px;padding:6px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+/* /ultimas */
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -286,6 +301,32 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
   <div class="fig"><h2>As pautas de hoje</h2><ul class="pautas" id="p-pautas"></ul></div>
  </div></header>
  <main>
+  <!-- ultimas: faixa "Últimas" com manchetes automáticas dos portais, lida de ultimas.json (pedido do André); não remover -->
+  <section class="s band" id="ultimas" hidden><div class="wrap">
+   <h2 class="sec"><span class="vivo" aria-hidden="true"></span>Últimas</h2>
+   <p class="sub" id="ult-sub">Manchetes dos portais sobre os temas do observatório, puxadas automaticamente a cada 5 minutos. Só título e link para a matéria original; a seleção comentada do dia fica logo abaixo.</p>
+   <ul class="ult" id="ult-list" aria-live="polite"></ul>
+   <button type="button" id="ult-mais" hidden>Ver mais manchetes</button>
+  </div></section>
+  <script>/* ultimas */(()=>{
+const FONTE="https://raw.githubusercontent.com/andredpadua/observatorio-de-minas-gerais/ultimas/ultimas.json";
+const S=document.getElementById("ultimas"),UL=document.getElementById("ult-list"),B=document.getElementById("ult-mais");
+const NOMES={lavras:"Lavras",cleitinho:"Cleitinho",impostos:"Seu imposto",bolso:"No seu bolso",divida:"Dívida",seguranca:"Segurança",corrupcao:"Corrupção",mineracao:"Mineração"};
+let todos=[],aberto=false;
+const hora=d=>{const h=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"}).format(d),dia=x=>new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short"}).format(x);return dia(d)===dia(new Date())?h:"ontem "+h};
+function desenha(){UL.replaceChildren();for(const i of todos.slice(0,aberto?40:10)){
+ let u;try{u=new URL(i.url)}catch(e){continue}if(!/^https?:$/.test(u.protocol))continue;
+ const li=document.createElement("li"),t=document.createElement("time"),d=new Date(i.data);t.dateTime=i.data;t.textContent=hora(d);
+ const g=document.createElement("a");g.className="tag";g.href="#"+(NOMES[i.aba]?i.aba:"destaques");g.textContent=NOMES[i.aba]||"Minas";
+ const a=document.createElement("a");a.className="tit";a.href=u.href;a.target="_blank";a.rel="noopener";a.textContent=i.titulo;
+ const f=document.createElement("span");f.className="fon";f.textContent=i.fonte||"";a.append(f);li.append(t,g,a);UL.append(li)}
+ B.hidden=todos.length<=10;B.textContent=aberto?"Ver menos":"Ver mais manchetes";S.hidden=!UL.children.length}
+B.addEventListener("click",()=>{aberto=!aberto;desenha()});
+async function busca(){try{const r=await fetch(FONTE+"?t="+Math.floor(Date.now()/120000),{cache:"no-store"});if(!r.ok)return;const j=await r.json();
+ if(Array.isArray(j.itens)){todos=j.itens.filter(i=>i&&typeof i.titulo=="string"&&typeof i.url=="string");desenha()}}catch(e){}}
+busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)busca()});
+})();</script>
+  <!-- /ultimas -->
   <section class="s band" id="p-hoje"><div class="wrap">
    <h2 class="sec">As notícias mais importantes de hoje</h2>
    <p class="sub" id="p-hojesub"></p>
@@ -769,7 +810,7 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
 <li><a href="https://www.tiktok.com/@andredpadua" target="_blank" rel="noopener"><b>TikTok</b><span>@andredpadua</span></a></li>
 <li><a href="https://www.facebook.com/andredpadua" target="_blank" rel="noopener"><b>Facebook</b><span>@andredpadua</span></a></li>
 </ul></div></section>
-<footer class="band"><div class="wrap"><p id="foot">Observatório da Política Mineira · atualizado diariamente.</p><p id="contador" style="margin-top:8px"><img src="https://hits.sh/andredpadua.github.io/observatorio-de-minas-gerais.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=4a2c6d&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"></p><!-- goatcounter --><script data-goatcounter="https://politicamineira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /goatcounter --></div></footer>
+<footer class="band"><div class="wrap"><p id="foot">Observatório da Política Mineira · atualizado de hora em hora; manchetes de “Últimas” a cada 5 minutos.</p><p id="contador" style="margin-top:8px"><img src="https://hits.sh/andredpadua.github.io/observatorio-de-minas-gerais.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=4a2c6d&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"></p><!-- goatcounter --><script data-goatcounter="https://politicamineira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /goatcounter --></div></footer>
 
 <script>
 /* =====================================================================
