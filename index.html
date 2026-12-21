@@ -45,6 +45,13 @@ a{color:inherit}
 .mast .tabs a{flex:none;white-space:nowrap}
 .mast .tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;text-decoration:none;font-weight:600;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent)}
 .mast .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabbar{position:relative;max-width:100%;min-width:0}
+.tabbar .seta{position:absolute;top:0;bottom:0;width:52px;display:flex;align-items:center;border:0;padding:0;cursor:pointer;color:var(--bg);font:700 26px/1 sans-serif;z-index:1}
+.tabbar .seta span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--ink);border:1px solid color-mix(in srgb,var(--bg) 45%,transparent)}
+.tabbar .seta:hover span{background:var(--bg);color:var(--ink)}
+.tabbar .esq{left:0;justify-content:flex-start;background:linear-gradient(90deg,var(--ink) 55%,transparent)}
+.tabbar .dir{right:0;justify-content:flex-end;background:linear-gradient(270deg,var(--ink) 55%,transparent)}
+.tabbar .seta[hidden]{display:none}
 .secnav{background:var(--alt);border-bottom:1px solid var(--line)}
 .secnav .wrap{display:flex;gap:4px;padding-block:6px}
 .secnav button{flex:none;font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent}
@@ -234,8 +241,13 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 <body>
 <div class="mast"><div class="wrap band" style="padding-block:8px">
  <strong>Observatório da Política Mineira</strong>
- <nav class="tabs" aria-label="Divisões"><a href="#destaques" id="t-destaques">Principais do dia</a><a href="#lavras" id="t-lavras">Lavras em Foco</a><a href="#cleitinho" id="t-cleitinho">De Olho no Cleitinho</a><a href="#impostos" id="t-impostos">Para onde vai o seu imposto</a><a href="#bolso" id="t-bolso">No seu bolso</a><a href="#divida" id="t-divida">Dívida de Minas</a><a href="#seguranca" id="t-seguranca">Segurança</a><a href="#corrupcao" id="t-corrupcao">Corrupção</a><a href="#mineracao" id="t-mineracao">Mineração</a><a href="#jnb" id="t-jnb">JNB</a></nav>
+ <div class="tabbar"><button type="button" class="seta esq" aria-label="Ver abas à esquerda" hidden><span aria-hidden="true">‹</span></button><nav class="tabs" aria-label="Divisões"><a href="#destaques" id="t-destaques">Principais do dia</a><a href="#lavras" id="t-lavras">Lavras em Foco</a><a href="#cleitinho" id="t-cleitinho">De Olho no Cleitinho</a><a href="#impostos" id="t-impostos">Para onde vai o seu imposto</a><a href="#bolso" id="t-bolso">No seu bolso</a><a href="#divida" id="t-divida">Dívida de Minas</a><a href="#seguranca" id="t-seguranca">Segurança</a><a href="#corrupcao" id="t-corrupcao">Corrupção</a><a href="#mineracao" id="t-mineracao">Mineração</a><a href="#jnb" id="t-jnb">JNB</a></nav><button type="button" class="seta dir" aria-label="Ver abas à direita" hidden><span aria-hidden="true">›</span></button></div>
 </div></div>
+<script>/* setas da barra de abas */(()=>{const B=document.querySelector(".tabbar"),T=B.querySelector(".tabs"),E=B.querySelector(".esq"),D=B.querySelector(".dir");
+const up=()=>{const m=T.scrollWidth-T.clientWidth;E.hidden=T.scrollLeft<=4;D.hidden=T.scrollLeft>=m-4};
+const go=d=>T.scrollBy({left:d*Math.max(160,T.clientWidth*.7),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+E.addEventListener("click",()=>go(-1));D.addEventListener("click",()=>go(1));
+T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);addEventListener("load",up);new ResizeObserver(up).observe(T);up();})();</script>
 
 <!-- ============ ABERTURA: CANAL ============ -->
 <aside class="canal band" style="padding-block:18px" aria-label="Canal no YouTube"><div class="wrap">
