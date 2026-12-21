@@ -21,6 +21,7 @@ from datetime import datetime, timedelta, timezone
 UA = "Mozilla/5.0 (compatible; ObservatorioPoliticaMineira/1.0; +https://andredpadua.github.io/observatorio-de-minas-gerais/)"
 JANELA = timedelta(hours=36)
 MAXIMO = 40
+POR_FEED = 8  # por rodada, para uma busca não tomar a faixa inteira
 
 
 def gnews(q):
@@ -29,16 +30,10 @@ def gnews(q):
 
 
 # (url, nome da fonte ou None para usar a <source> do item, o feed já é de MG?)
+# Estado de Minas, O Tempo e Itatiaia não abrem RSS para robôs; chegam pelas buscas do Google Notícias.
 FEEDS = [
     ("https://g1.globo.com/rss/g1/minas-gerais/", "g1 Minas", True),
     ("https://g1.globo.com/rss/g1/mg/sul-de-minas/", "g1 Sul de Minas", True),
-    ("https://www.em.com.br/rss/noticia/politica/rss.xml", "Estado de Minas", False),
-    ("https://www.em.com.br/rss/noticia/gerais/rss.xml", "Estado de Minas", True),
-    ("https://www.em.com.br/rss/noticia/economia/rss.xml", "Estado de Minas", False),
-    ("https://www.otempo.com.br/rss/politica", "O Tempo", False),
-    ("https://www.otempo.com.br/rss/cidades", "O Tempo", True),
-    ("https://www.otempo.com.br/rss/economia", "O Tempo", False),
-    ("https://www.itatiaia.com.br/rss", "Itatiaia", True),
     ("https://www.agenciaminas.mg.gov.br/rss", "Agência Minas", True),
     (gnews('Cleitinho governador'), None, True),
     (gnews('"Minas Gerais" (dívida OR Propag OR "recuperação fiscal")'), None, False),
@@ -58,9 +53,10 @@ def sem_acento(t):
 
 # Temas das abas, em ordem de prioridade (a primeira que bater vale).
 TEMAS = [
-    ("lavras", r"\blavras\b|\blavrense"),
+    ("lavras", r"(\blavras\b|\blavrense).*(prefeit|camara|vereador|municip|saneamento|copasa|obra|licita|eleic|deputad|projeto)|"
+               r"(prefeit|camara|vereador|municip|saneamento|copasa|obra|licita|deputad|projeto).*\blavras\b"),
     ("corrupcao", r"corrup|desvio de (dinheiro|verba|recurso)|improbidade|gaeco|propina|lavagem de dinheiro|"
-                  r"peculato|superfaturamento|fraude (em|na|no|de) (licita|contrat|prefeitura)|"
+                  r"peculato|superfaturamento|fraudes? (em|na|nas|no|nos|de) (licita|contrat|prefeitura)|"
                   r"tce-?mg|tribunal de contas|\bcge\b|controladoria|operacao .*(pf|policia federal|mpmg|ministerio publico)"),
     ("divida", r"divida (de minas|do estado|publica|mineira)|propag|recuperacao fiscal|\brrf\b|tesouro nacional|"
                r"dividas dos estados|federalizacao|codemig|codemge|privatizacao da (cemig|copasa)"),
@@ -68,7 +64,7 @@ TEMAS = [
                   r"luis eduardo falcao|cidade administrativa|palacio (tiradentes|da liberdade)|secretari[oa] de estado"),
     ("mineracao", r"minera|minerio|\bcfem\b|\banm\b|barragem|barragens|samarco|usiminas|\bcsn\b|vale s\.?a|"
                   r"mineradora vale|da vale\b|\blitio\b|terras raras|niobio|grafite|preco do ouro|garimp|rejeito"),
-    ("impostos", r"\bicms\b|arrecadacao|orcamento|\bloa\b|\bldo\b|reforma tributaria|\bibs\b|imposto|tribut|"
+    ("impostos", r"\bicms\b|arrecadacao (do estado|estadual|de impostos|de tributos|de icms|recorde|mineira)|orcamento (do estado|estadual|de minas|de 20)|\bloa\b|\bldo\b|reforma tributaria|\bibs\b|imposto|tribut|"
                  r"fundeb|cota-parte|repasse|fazenda estadual|\bsef\b|receita estadual|beneficio fiscal|incentivo fiscal"),
     ("bolso", r"\bipva\b|cemig|copasa|tarifa|conta de (luz|agua|energia)|passagem de onibus|combustive|gasolina|diesel|etanol|"
               r"salario minimo|bolsa familia|pe-de-meia|\binss\b|escala 6x1|\biptu\b|inflacao|\bipca\b|cesta basica|"
@@ -140,6 +136,16 @@ def chave(titulo):
     return re.sub(r"[^a-z0-9]+", " ", sem_acento(titulo)).strip()[:90]
 
 
+def parecida(k, chaves):
+    """Mesma notícia em outro veículo: muitas palavras do título em comum."""
+    a = {w for w in k.split() if len(w) > 3}
+    for c in chaves:
+        b = {w for w in c.split() if len(w) > 3}
+        if a and b and len(a & b) / min(len(a), len(b)) >= 0.6:
+            return True
+    return False
+
+
 def classificar(titulo, desc, so_mg):
     t = sem_acento(titulo)
     if FORA.search(t):
@@ -171,7 +177,10 @@ def main():
             falhas.append(f"{url[:70]}: {type(e).__name__}")
             continue
         novos = 0
+        lista.sort(key=lambda x: x[3] or agora - JANELA * 2, reverse=True)
         for titulo, link, fonte, quando, desc in lista:
+            if novos >= POR_FEED:
+                break
             titulo, desc = limpar(titulo), limpar(desc)
             fonte = limpar(fonte) or nome or ""
             if nome is None and fonte and titulo.endswith(" - " + fonte):
@@ -184,11 +193,14 @@ def main():
             if not aba:
                 continue
             k = chave(titulo)
-            if k in vistos:
+            if k in vistos or parecida(k, vistos):
                 continue
             vistos[k] = {"titulo": titulo, "url": link, "fonte": fonte, "data": quando.strftime("%Y-%m-%dT%H:%M:%SZ"), "aba": aba}
             novos += 1
         print(f"{novos:3d} novas  {len(lista):3d} no feed  {nome or url[:80]}")
+        if nome and not novos:
+            for x in lista[:3]:
+                print("      exemplo:", x[3], limpar(x[0])[:90])
 
     corte = (agora - JANELA).strftime("%Y-%m-%dT%H:%M:%SZ")
     itens = sorted((i for i in vistos.values() if i["data"] >= corte), key=lambda i: i["data"], reverse=True)[:MAXIMO]
