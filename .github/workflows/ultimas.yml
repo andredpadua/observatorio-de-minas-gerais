@@ -2,52 +2,86 @@
 # manchetes dos temas do site e grava ultimas.json no ramo "ultimas".
 # O ramo separado evita um novo build do GitHub Pages a cada 5 minutos; a página
 # lê o arquivo direto de raw.githubusercontent.com.
+#
+# O agendamento do GitHub ("schedule") falhou na prática neste repositório, então
+# o trabalho roda em laço: uma execução repete a coleta a cada 5 minutos por
+# cerca de 5h40 e, ao terminar, dispara a próxima (workflow_dispatch). O schedule
+# de 30 em 30 minutos fica só como reserva para religar o laço se ele cair.
 name: Últimas manchetes
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
+    inputs:
+      sucessor:
+        description: "Disparado pelo laço anterior (não confere se há outro rodando)"
+        required: false
+        default: "nao"
   push:
     branches: [main, "claude/**"]
     paths: [".github/scripts/ultimas.py", ".github/workflows/ultimas.yml"]
 
 permissions:
   contents: write
-
-concurrency:
-  group: ultimas
-  cancel-in-progress: false
+  actions: write
 
 jobs:
   manchetes:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 355
+    # Só um laço por vez: a reserva sai na hora se já houver um rodando.
     steps:
+      - name: Já existe um laço rodando?
+        id: vivo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.ref }}" != "refs/heads/main" ] || [ "${{ inputs.sucessor }}" = "sim" ]; then
+            echo "outros=0" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          n=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ultimas.yml/runs?status=in_progress" \
+                --jq "[.workflow_runs[] | select(.id != ${GITHUB_RUN_ID})] | length")
+          echo "outros=$n" >> "$GITHUB_OUTPUT"
+          echo "Outros laços rodando: $n"
+
       - uses: actions/checkout@v4
+        if: steps.vivo.outputs.outros == '0'
         with:
           sparse-checkout: .github/scripts
           fetch-depth: 1
 
-      - name: Baixa a lista anterior
-        run: curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ultimas/ultimas.json?t=$(date +%s)" -o anterior.json || echo '{}' > anterior.json
-
-      - name: Busca as manchetes
-        run: python3 .github/scripts/ultimas.py anterior.json ultimas.json
-
-      - name: Publica no ramo ultimas (só se mudou)
-        if: github.ref == 'refs/heads/main'
+      - name: Coleta a cada 5 minutos
+        if: steps.vivo.outputs.outros == '0'
+        env:
+          PUBLICA: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
+          VOLTAS: ${{ github.ref == 'refs/heads/main' && '68' || '1' }}
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
         run: |
-          python3 - <<'PY' || exit 0
-          import json, sys
-          a = json.load(open("anterior.json")).get("itens")
-          b = json.load(open("ultimas.json"))["itens"]
-          sys.exit(0 if a != b else 1)
-          PY
-          mkdir publica && mv ultimas.json publica/ && cd publica
-          git init -q -b ultimas
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ultimas.json
-          git commit -qm "Últimas manchetes"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ultimas
+          curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ultimas/ultimas.json?t=$(date +%s)" -o anterior.json || echo '{}' > anterior.json
+          for volta in $(seq 1 "$VOLTAS"); do
+            inicio=$SECONDS
+            echo "::group::Volta $volta ($(TZ=America/Sao_Paulo date +%H:%M))"
+            if python3 .github/scripts/ultimas.py anterior.json ultimas.json; then
+              if [ "$PUBLICA" = 1 ] && ! python3 -c 'import json,sys; sys.exit(json.load(open("anterior.json")).get("itens") == json.load(open("ultimas.json"))["itens"])'; then
+                rm -rf publica && mkdir publica && cp ultimas.json publica/
+                ( cd publica && git init -q -b ultimas \
+                  && git config user.name "github-actions[bot]" \
+                  && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
+                  && git add ultimas.json && git commit -qm "Últimas manchetes" \
+                  && git push -qf "$REPO_URL" ultimas ) && echo "publicado" || echo "falhou o push"
+              fi
+              cp ultimas.json anterior.json
+            fi
+            echo "::endgroup::"
+            if [ "$volta" -lt "$VOLTAS" ]; then
+              espera=$(( 300 - (SECONDS - inicio) ))
+              if [ "$espera" -gt 0 ]; then sleep "$espera"; fi
+            fi
+          done
+
+      - name: Dispara o próximo laço
+        if: steps.vivo.outputs.outros == '0' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/ultimas.yml/dispatches" -f ref=main -f "inputs[sucessor]=sim"
