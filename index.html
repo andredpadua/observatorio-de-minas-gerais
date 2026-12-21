@@ -77,6 +77,7 @@ a{color:inherit}
 #corrupcao .hero{background:#74440c}
 #impostos .hero{background:#3c4a1e}
 #lavras .hero{background:#1d4f4f}
+.lavras-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding:14px max(5vw,16px);background:#ffd23f;color:#1d1510;text-decoration:none;text-align:center;font-size:15px;border-bottom:3px solid #1d1510}.lavras-topo b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:#1d1510;color:#ffd23f;font-size:17px}.lavras-topo:hover b,.lavras-topo:focus-visible b{background:#4a2c6d;color:#fff}
 .lavras-go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:#fff8f0;color:#1d4f4f;font-weight:700;text-decoration:none}.lavras-go:hover{text-decoration:underline}
 .lavras-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.lavras-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}.lavras-links a:hover{text-decoration:underline}
 #destaques .hero{background:#7a1f2b}
@@ -666,6 +667,9 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
 
 <!-- ============ DIVISÃO 8: LAVRAS EM FOCO ============ -->
 <div id="lavras" class="div">
+ <!-- botao-lavras: botão bem visível no topo da aba, pedido pelo André (2026-12-21); não remover -->
+ <a class="lavras-topo" href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/"><span>Cobertura completa de Lavras: Câmara, votos dos vereadores, Prefeitura, dinheiro e agenda</span><b>Ir para o Observatório da Política em Lavras →</b></a>
+ <!-- /botao-lavras -->
  <header class="hero band"><div class="wrap">
   <div>
    <p class="kick" id="l-kick">Lavras em Foco</p>
