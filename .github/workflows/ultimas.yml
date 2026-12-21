@@ -1,0 +1,53 @@
+# Faixa "Últimas" do site: a cada 5 minutos lê os portais mineiros, guarda as
+# manchetes dos temas do site e grava ultimas.json no ramo "ultimas".
+# O ramo separado evita um novo build do GitHub Pages a cada 5 minutos; a página
+# lê o arquivo direto de raw.githubusercontent.com.
+name: Últimas manchetes
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/**"]
+    paths: [".github/scripts/ultimas.py", ".github/workflows/ultimas.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ultimas
+  cancel-in-progress: false
+
+jobs:
+  manchetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+          fetch-depth: 1
+
+      - name: Baixa a lista anterior
+        run: curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ultimas/ultimas.json?t=$(date +%s)" -o anterior.json || echo '{}' > anterior.json
+
+      - name: Busca as manchetes
+        run: python3 .github/scripts/ultimas.py anterior.json ultimas.json
+
+      - name: Publica no ramo ultimas (só se mudou)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          python3 - <<'PY' || exit 0
+          import json, sys
+          a = json.load(open("anterior.json")).get("itens")
+          b = json.load(open("ultimas.json"))["itens"]
+          sys.exit(0 if a != b else 1)
+          PY
+          mkdir publica && mv ultimas.json publica/ && cd publica
+          git init -q -b ultimas
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ultimas.json
+          git commit -qm "Últimas manchetes"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ultimas
