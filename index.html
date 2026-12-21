@@ -163,6 +163,22 @@ input[type=search]{width:100%;max-width:560px;font:16px "Libre Franklin",sans-se
 .cols h3{font-size:19px;margin:0 0 6px}
 .cols p{margin:0}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
+.vids .sec{color:#fff8f0}.vids .sub{color:#e9dccf}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:22px}
+.vcard{display:block;color:inherit;text-decoration:none;border-radius:8px;overflow:hidden;background:#2a201a;border:1px solid #3a2e26}
+.vcard:hover .vt{text-decoration:underline}
+.vcard:focus-visible{outline:3px solid #ffb4a8;outline-offset:3px}
+.vthumb{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.vthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vthumb .ph{position:absolute;inset:auto 0 0 0;padding:10px 14px;font-size:13px;font-weight:600;color:#fff;opacity:.85}
+.vthumb svg{position:relative;width:64px;height:46px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.vbody{padding:14px 16px 16px}
+.vt{font-weight:700;font-size:17px;line-height:1.3;margin:0 0 6px}
+.vwhy{font-size:14px;color:#e9dccf;margin:0 0 8px}
+.vgo{font-size:14px;font-weight:700;color:#ffb4a8}
+.vframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vmore{margin-top:22px}.vmore a{color:#ffb4a8;font-weight:700}
 .canal{background:#fff8f0;color:#1d1510;border-bottom:1px solid var(--line)}
 :root[data-theme=dark] .canal{background:#2a1d14;color:#f3e9de}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .canal{background:#2a1d14;color:#f3e9de}}
@@ -960,6 +976,43 @@ const LAVRAS = {
  ]
 };
 
+/* VIDEOS: vídeos do canal @andredpadua ligados a cada aba (id do YouTube, título exato do vídeo e por que se liga ao tema). Só ids conferidos no canal. */
+const VIDEOS = {
+ lavras: [
+  {id:"NGfdTNyapaI", titulo:"A desindustrialização de Minas Gerais", porque:"O comércio de Lavras sente a perda de empregos e de renda que o vídeo explica no estado."},
+  {id:"P16mS-pBg5g", titulo:"208 bilhões: o que Cleitinho vai encontrar na mesa", porque:"A crise do estado chega às prefeituras pelos repasses de ICMS e IPVA."}
+ ],
+ cleitinho: [
+  {id:"P16mS-pBg5g", titulo:"208 bilhões: o que Cleitinho vai encontrar na mesa", porque:"A dívida que o novo governo herda e o que ela limita."},
+  {id:"r3pHmxJLb38", titulo:"Moraes e Gilmar Mendes na mira de Cleitinho?", porque:"As posições do governador eleito sobre o STF."},
+  {id:"IqT14IhcbAY", titulo:"Cleitinho, acusações e escândalo INSS, ressocialização de presos?", porque:"Discursos e cobranças em torno do governador eleito."}
+ ],
+ impostos: [
+  {id:"logBYfMXS_Q", titulo:"A promessa do IPVA atrapalha a indústria de Minas", porque:"Quem ganha e quem perde quando o estado mexe num imposto."},
+  {id:"yi4s383Aexk", titulo:"O estado era sócio da indústria mineira", porque:"Como o estado já usou o dinheiro público para fazer a economia crescer."},
+  {id:"x0R4juIv8wM", titulo:"A dívida do estado de Minas Gerais", porque:"Para onde vai a parte da arrecadação que paga a dívida."}
+ ],
+ bolso: [
+  {id:"logBYfMXS_Q", titulo:"A promessa do IPVA atrapalha a indústria de Minas", porque:"O IPVA mais barato prometido e o custo dele."},
+  {id:"R1ZSv3MwRm8", titulo:"O fim da 6x1 foi aprovado. Agora vem a parte difícil", porque:"O que a nova jornada muda para quem trabalha e para quem emprega."}
+ ],
+ divida: [
+  {id:"x0R4juIv8wM", titulo:"A dívida do estado de Minas Gerais", porque:"Como a dívida nasceu e por que não para de crescer."},
+  {id:"P16mS-pBg5g", titulo:"208 bilhões: o que Cleitinho vai encontrar na mesa", porque:"O tamanho da conta em 2027 e as saídas na mesa."}
+ ],
+ seguranca: [
+  {id:"zUGsIqXVcG8", titulo:"Pela primeira vez, Lula quer redução da maioridade penal", porque:"O debate nacional sobre punição que chega à segurança em Minas."},
+  {id:"IqT14IhcbAY", titulo:"Cleitinho, acusações e escândalo INSS, ressocialização de presos?", porque:"A ressocialização de presos e o sistema prisional mineiro."}
+ ],
+ corrupcao: [
+  {id:"IqT14IhcbAY", titulo:"Cleitinho, acusações e escândalo INSS, ressocialização de presos?", porque:"O escândalo do INSS e as acusações no debate político."}
+ ],
+ mineracao: [
+  {id:"-SGvgmgDvK8", titulo:"Araxá em perigo? O que Minas Gerais pode fazer pra se proteger?", porque:"Terras raras e nióbio em Araxá: o que está em jogo para Minas."},
+  {id:"irq2Qo-oNGY", titulo:"Brasil está sendo roubado, de novo. Lula e Caiado em silêncio", porque:"Quem fica com a riqueza das terras raras brasileiras."}
+ ]
+};
+
 const EDICOES = [
 {
  data: "2026-12-20",
@@ -1247,6 +1300,29 @@ const EDICOES = [
   $("l-ag").innerHTML = agenda(L.agenda);
  }
 
+ /* ---------- vídeos do canal ---------- */
+ const PLAY = `<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#c4302b"/><path d="M27 34V14l18 10z" fill="#fff"/></svg>`;
+ const INLINE = /github\.io$/.test(location.hostname);
+ function videos(){
+  for (const D of DIVS) {
+   const L = VIDEOS[D.k] || [], h = $(D.p+"-hoje");
+   if (!h || !L.length) continue;
+   const bg = getComputedStyle($(D.k).querySelector(".hero")).backgroundColor;
+   const sec = document.createElement("section");
+   sec.className = "s band vids"; sec.id = D.p+"-videos";
+   sec.innerHTML = `<div class="wrap"><h2 class="sec">No canal André Pádua</h2><p class="sub">Vídeo-ensaios do canal que aprofundam os temas desta aba.</p><div class="vgrid">` + L.map(v => `<a class="vcard" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-v="${esc(v.id)}"><div class="vthumb" style="background:${bg}"><span class="ph">Canal André Pádua · YouTube</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" onerror="this.remove()">${PLAY}</div><div class="vbody"><p class="vt">${esc(v.titulo)}</p><p class="vwhy">${esc(v.porque)}</p><span class="vgo">${INLINE ? "Assistir aqui" : "Assistir no YouTube"}</span></div></a>`).join("") + `</div><p class="vmore"><a href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Ver todos os vídeos do canal</a></p></div>`;
+   h.after(sec);
+   const nav = $(D.k).querySelector(".secnav .wrap");
+   if (nav) { const b = document.createElement("button"); b.type = "button"; b.dataset.go = D.p+"-videos"; b.textContent = "Vídeos"; nav.children[0].after(b); }
+  }
+  if (INLINE) document.addEventListener("click", ev => {
+   const c = ev.target.closest(".vcard"); if (!c || ev.ctrlKey || ev.metaKey) return;
+   ev.preventDefault();
+   const t = c.querySelector(".vthumb");
+   t.innerHTML = `<iframe class="vframe" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(c.dataset.v)}?autoplay=1" title="Vídeo do canal André Pádua" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+ }
+
  /* ---------- arquivo ---------- */
  function arquivo(){
   $("eds").innerHTML = EDICOES.map((x, n) => `<button type="button" class="chip" data-e="${n}" aria-pressed="${n===ed}">${esc(curta(x.data))}</button>`).join("");
@@ -1276,7 +1352,7 @@ const EDICOES = [
   ev.detail.setRows("#"+D.p+"-list", (EDICOES[ed][D.k]?.itens || []).map(i => ({Tema:i.tag, Título:i.titulo, Resumo:i.resumo, Ângulo:i.angulo||"", Fonte:i.fonte, Data:i.data, Link:i.url})));
  });
  addEventListener("load", () => { if (location.hash) scrollTo({top:0}); });
- rota(); for (const D of DIVS) noticias(D.k, D.p); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); lavras(); arquivo(); busca();
+ rota(); for (const D of DIVS) noticias(D.k, D.p); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); lavras(); videos(); arquivo(); busca();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
