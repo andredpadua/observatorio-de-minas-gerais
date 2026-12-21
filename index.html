@@ -1487,7 +1487,7 @@ const EDICOES = [
  }
 
  /* ---------- divisões ---------- */
- const INICIO = "lavras"; /* aba que abre quando o link não tem # */
+ const INICIO = "destaques"; /* aba que abre quando o link não tem # */
  function rota(){
   const h = location.hash.slice(1), k = h === "destaques" || DIVS.some(D => D.k === h) ? h : INICIO;
   for (const x of ["destaques", ...DIVS.map(D => D.k)]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
