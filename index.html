@@ -77,6 +77,8 @@ a{color:inherit}
 #corrupcao .hero{background:#74440c}
 #impostos .hero{background:#3c4a1e}
 #lavras .hero{background:#1d4f4f}
+.lavras-go{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:24px;background:#fff8f0;color:#1d4f4f;font-weight:700;text-decoration:none}.lavras-go:hover{text-decoration:underline}
+.lavras-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.lavras-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}.lavras-links a:hover{text-decoration:underline}
 #destaques .hero{background:#7a1f2b}
 #jnb .hero{background:#14452f}
 .jnb-links,.jnb-uf,.jnb-posts{list-style:none;margin:0;padding:0;display:grid;gap:10px}.jnb-uf,.jnb-posts{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;align-items:start}.jnb-links a,.jnb-at{display:flex;flex-direction:column;padding:10px 14px;border-radius:8px;text-decoration:none;line-height:1.3}.jnb-links a{background:rgba(255,255,255,.1);color:#fff8f0}.jnb-links a:hover{background:rgba(255,255,255,.2)}.jnb-at{background:var(--card);border:1px solid var(--line);margin-bottom:8px}.jnb-at:hover{border-color:#14452f}.jnb-links b,.jnb-at b{font-weight:800}.jnb-links span,.jnb-at span{font-size:14px;opacity:.85}.jnb-nac{background:var(--alt)}#jnb .instagram-media{min-width:0!important;width:100%!important;max-width:540px;margin:0!important;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}#jnb iframe.instagram-media{padding:0;border-radius:8px}
@@ -670,21 +672,9 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
    <h1 id="l-head">Lavras em Foco</h1>
    <p class="lead" id="l-lead"></p>
   </div>
-  <div class="fig"><h2>Na Câmara de Lavras</h2><p style="margin:0 0 10px">Projetos que acompanhamos e a etapa de cada um.</p><div class="tally" id="l-tally"></div><p class="src" style="margin:12px 0 0" id="l-quem"></p></div>
+  <div class="fig"><h2>Lavras tem um observatório só dela</h2><p style="margin:0 0 12px">Câmara e o voto de cada vereador, Prefeitura, compras e dinheiro público, demandas dos bairros e agenda: a cobertura completa de Lavras está no <b>Observatório da Política em Lavras</b>.</p><a class="lavras-go" href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/">Abrir o Observatório da Política em Lavras →</a></div>
  </div></header>
- <nav class="secnav" aria-label="Seções de Lavras em Foco"><div class="wrap band scroll" style="padding-block:6px">
-  <button type="button" data-go="l-apura">Apuração própria</button><button type="button" data-go="l-hoje">Notícias</button><button type="button" data-go="l-camara">Na Câmara</button><button type="button" data-go="l-demandas">Demandas da população</button><button type="button" data-go="l-pref">Prefeitura</button><button type="button" data-go="l-agenda">Agenda</button>
- </div></nav>
  <main>
-  <!-- apuração própria: notícias escritas pelo Observatório a partir de documentos públicos (LAVRAS.apuracao) -->
-  <section class="s band" id="l-apura"><div class="wrap">
-   <h2 class="sec">Apuração própria</h2>
-   <p class="sub" id="l-apurasub"></p>
-   <div class="chips" id="l-eixos" role="group" aria-label="Filtrar por eixo"></div>
-   <div class="grid" id="l-apuralist"></div>
-   <p class="src" id="l-apuranota" style="margin-top:18px"></p>
-  </div></section>
-
   <section class="s band" id="l-hoje"><div class="wrap">
    <h2 class="sec">Notícias do dia</h2>
    <p class="sub" id="l-hojesub"></p>
@@ -692,28 +682,18 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
    <div class="grid" id="l-list"></div>
   </div></section>
 
-  <section class="s band" id="l-camara"><div class="wrap">
-   <h2 class="sec">Na Câmara dos Vereadores</h2>
-   <p class="sub">Projetos que mexem com a vida da cidade, quem propôs e em que pé estão. Dados do sistema da Câmara (SAPL) e da imprensa local.</p>
-   <div class="scroll"><table class="stack" id="l-pautatab"></table></div>
-  </div></section>
-
-  <section class="s band" id="l-demandas"><div class="wrap">
-   <h2 class="sec">Demandas da população</h2>
-   <p class="sub">O que moradores, comerciantes e bairros pediram à Câmara ou à Prefeitura, e qual foi a resposta até agora.</p>
-   <div class="items" id="l-dem"></div>
-  </div></section>
-
-  <section class="s band" id="l-pref"><div class="wrap">
-   <h2 class="sec">Prefeitura de Lavras</h2>
-   <p class="sub" id="l-prefsub"></p>
-   <div class="items" id="l-prefl"></div>
-  </div></section>
-
-  <section class="s band" id="l-agenda"><div class="wrap">
-   <h2 class="sec">Agenda de Lavras</h2>
-   <p class="sub">Prazos, audiências e sessões com data marcada. Os que já passaram aparecem esmaecidos.</p>
-   <ul class="ag" id="l-ag"></ul>
+  <!-- lavras-resumo: a aba ficou curta a pedido do André (2026-12-21); a versão completa é o site observatorio-da-politica-em-lavras -->
+  <section class="s band" id="l-mais"><div class="wrap">
+   <h2 class="sec">A cobertura completa de Lavras</h2>
+   <p class="sub">Esta aba traz só as notícias do dia. Apuração própria, projetos na Câmara, como votou cada vereador, Prefeitura, compras da Prefeitura, demandas dos bairros e agenda estão no Observatório da Política em Lavras.</p>
+   <ul class="lavras-links">
+    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#apuracao">Apuração própria</a></li>
+    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#camara">Câmara e votos dos vereadores</a></li>
+    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#prefeitura">Prefeitura</a></li>
+    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#dinheiro">Para onde vai o dinheiro</a></li>
+    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#demandas">O que a cidade cobra</a></li>
+    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#agenda">Agenda</a></li>
+   </ul>
   </div></section>
  </main>
 </div>
@@ -1542,7 +1522,7 @@ const EDICOES = [
  let eixo = "Todos";
  function apuracao(){
   const A = LAVRAS.apuracao;
-  if (!A) return;
+  if (!A || !$("l-apuralist")) return;
   const eixos = A.eixos.filter(e => A.itens.some(i => i.eixo === e));
   if (eixo !== "Todos" && !eixos.includes(eixo)) eixo = "Todos";
   $("l-apurasub").textContent = A.nota;
@@ -1560,6 +1540,7 @@ const EDICOES = [
  }
  function lavras(){
   apuracao();
+  if (!$("l-pautatab")) return; /* aba curta: a versão completa está no Observatório da Política em Lavras */
   const L = LAVRAS, P = L.pauta;
   $("l-tally").innerHTML = Object.keys(LST).map(k => [k, P.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span>${v} · ${esc(LST[k].toLowerCase())}</span>`).join("");
   $("l-quem").textContent = L.quem;
@@ -1640,7 +1621,7 @@ const EDICOES = [
  function jnbEmbeds(){ if ($("jnb").hidden) return; if (window.instgrm) { instgrm.Embeds.process(); return; } if (document.getElementById("ig-embed")) return; const sc = document.createElement("script"); sc.id = "ig-embed"; sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
  addEventListener("hashchange", () => { rota(); jnbEmbeds(); scrollTo({top:0}); });
  setTimeout(jnbEmbeds, 0);
- $("l-eixos").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { eixo = b.dataset.t; apuracao(); } });
+ $("l-eixos")?.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { eixo = b.dataset.t; apuracao(); } });
  for (const D of DIVS) $(D.p+"-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag[D.k] = b.dataset.t; noticias(D.k, D.p); } });
  document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) $(b.dataset.go)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
  $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; for (const D of DIVS) { tag[D.k] = "Todas"; noticias(D.k, D.p); } destaques(); arquivo(); scrollTo({top:0}); } });
