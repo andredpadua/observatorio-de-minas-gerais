@@ -40,6 +40,15 @@ a{color:inherit}
 #corrupcao .hero{background:#74440c}
 #impostos .hero{background:#3c4a1e}
 #lavras .hero{background:#1d4f4f}
+#destaques .hero{background:#7a1f2b}
+.rank{counter-reset:r;display:grid;gap:18px}
+.rank article{position:relative;padding-left:64px}
+.rank article::before{counter-increment:r;content:counter(r);position:absolute;left:18px;top:16px;font-size:30px;font-weight:700;color:#7a1f2b;line-height:1}
+@media (prefers-color-scheme:dark){.rank article::before{color:#e89aa5}}
+.rank .tag{text-decoration:none;color:var(--ink)!important;background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:2px 10px;align-self:flex-start}
+.rank .vai{font-weight:600;font-size:15px}
+.pautas{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pautas a{color:inherit}
 #cleitinho article .tag{color:light-dark(#4b2c6b,#c7a6ec)}
 #bolso article .tag{color:var(--ok)}
 #seguranca article .tag{color:var(--navy)}
@@ -196,7 +205,7 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 <body>
 <div class="mast"><div class="wrap band" style="padding-block:8px">
  <strong>Observatório da Política Mineira</strong>
- <nav class="tabs" aria-label="Divisões"><a href="#lavras" id="t-lavras">Lavras em Foco</a><a href="#cleitinho" id="t-cleitinho">De Olho no Cleitinho</a><a href="#impostos" id="t-impostos">Para onde vai o seu imposto</a><a href="#bolso" id="t-bolso">No seu bolso</a><a href="#divida" id="t-divida">Dívida de Minas</a><a href="#seguranca" id="t-seguranca">Segurança</a><a href="#corrupcao" id="t-corrupcao">Corrupção</a><a href="#mineracao" id="t-mineracao">Mineração</a></nav>
+ <nav class="tabs" aria-label="Divisões"><a href="#destaques" id="t-destaques">Principais do dia</a><a href="#lavras" id="t-lavras">Lavras em Foco</a><a href="#cleitinho" id="t-cleitinho">De Olho no Cleitinho</a><a href="#impostos" id="t-impostos">Para onde vai o seu imposto</a><a href="#bolso" id="t-bolso">No seu bolso</a><a href="#divida" id="t-divida">Dívida de Minas</a><a href="#seguranca" id="t-seguranca">Segurança</a><a href="#corrupcao" id="t-corrupcao">Corrupção</a><a href="#mineracao" id="t-mineracao">Mineração</a></nav>
 </div></div>
 
 <!-- ============ ABERTURA: CANAL ============ -->
@@ -208,6 +217,25 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
  </div>
  <a class="go" href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Assistir no YouTube</a>
 </div></aside>
+
+<!-- ============ PRINCIPAIS DO DIA ============ -->
+<div id="destaques" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="p-kick">Principais do dia</p>
+   <h1 id="p-head">Principais do dia</h1>
+   <p class="lead" id="p-lead"></p>
+  </div>
+  <div class="fig"><h2>As pautas de hoje</h2><ul class="pautas" id="p-pautas"></ul></div>
+ </div></header>
+ <main>
+  <section class="s band" id="p-hoje"><div class="wrap">
+   <h2 class="sec">As notícias mais importantes de hoje</h2>
+   <p class="sub" id="p-hojesub"></p>
+   <div class="rank" id="p-list"></div>
+  </div></section>
+ </main>
+</div>
 
 <!-- ============ DIVISÃO 1: DÍVIDA ============ -->
 <div id="divida" class="div" hidden>
@@ -1024,6 +1052,20 @@ const VIDEOS = {
 const EDICOES = [
 {
  data: "2026-12-21",
+ destaques: {
+  manchete: "A dez dias do prazo do Propag, Minas atrasa repasse às prefeituras; Cleitinho fecha a secretaria de Comunicação",
+  resumo: "O aperto do caixa já chega ao transporte escolar dos municípios, enquanto o governador eleito anuncia cortes simbólicos a duas semanas da posse. No interior, o Copam libera uma mina de lítio no Jequitinhonha e a PF investiga compra de votos no Norte de Minas.",
+  itens: [
+   {aba:"divida", url:"https://www.em.com.br/gerais/2026/12/7554969-atraso-em-repasse-ameaca-transporte-escolar-em-municipios-de-minas.html", porque:"É o primeiro sinal concreto de que a crise da dívida chegou ao serviço que a população usa, antes mesmo da adesão ao Propag."},
+   {aba:"cleitinho", url:"https://otempo.com.br/politica/2026/12/20/cleitinho-decide-acabar-com-secretaria-de-comunicacao-no-governo-do-estado", porque:"Mostra como o novo governo vai se organizar e testa o discurso de corte de gastos antes da posse em 6 de janeiro."},
+   {aba:"bolso", url:"https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/19/salario-minimo-2027-sobe-1743-nem-tudo-acompanha", porque:"O novo mínimo mexe com aposentadorias, BPC e crédito consignado de milhões de mineiros a partir de janeiro."},
+   {aba:"mineracao", url:"https://ofator.com.br/informacao/em-reuniao-de-8-horas-copam-aprova-licenca-da-lithium-ionic-e-suspende-analise-da-amg/", porque:"O lítio é a grande aposta econômica do Vale do Jequitinhonha, e cada licença reabre o debate sobre quem fica com o lucro e quem fica com o impacto."},
+   {aba:"impostos", url:"https://diariodocomercio.com.br/economia/arrecadacao-mg-cresce-novembro-perde-forca/", porque:"Arrecadação que perde para a inflação aperta ainda mais o orçamento de 2027, que já nasce com déficit."},
+   {aba:"corrupcao", url:"https://www.gov.br/pf/pt-br/assuntos/noticias/2026/12/pf-investiga-possivel-pratica-de-caixa-dois-eleitoral-no-norte-de-minas", porque:"Investigação em andamento, sem acusação formal; mostra que dinheiro vivo ainda circula nas campanhas, mesmo com as regras de prestação de contas."},
+   {aba:"seguranca", url:"https://www.agenciaminas.mg.gov.br/noticia/suspeitos-de-atear-fogo-a-onibus-em-bh-e-ribeirao-das-neves-sao-enquadrados-na-lei-antifaccao", porque:"É um dos primeiros usos da Lei Antifacção em Minas e pode endurecer as penas para ataques ao transporte."},
+   {aba:"lavras", url:"https://olavrense.com.br/ramal-varginha-lavras-corredor-ferroviario-leilao/", porque:"Decide se o trem volta ao Sul de Minas, com efeito sobre o frete do café e dos fertilizantes da região."}
+  ]
+ },
  lavras: {
   manchete: "Ramal ferroviário de Lavras vai a leilão por R$ 300 mil e Câmara prepara a troca de comando",
   resumo: "O trecho Varginha-Lavras, parado desde 2011, foi arrematado sem concorrência por um consórcio que tem dois anos para decidir se recupera a linha. A Câmara, em recesso, fez a transição para Gil do Itirapuan, que assume em 2 de janeiro, e a UFLA anunciou 92 vagas novas na educação infantil. Não houve fato novo sobre o IPTU nem sobre a Copasa desde a última edição.",
@@ -1381,6 +1423,29 @@ const EDICOES = [
  /* ---------- vídeos do canal ---------- */
  const PLAY = `<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#c4302b"/><path d="M27 34V14l18 10z" fill="#fff"/></svg>`;
  const INLINE = /github\.io$/.test(location.hostname);
+ /* ---------- principais do dia ---------- */
+ function destaques(){
+  const E = EDICOES[ed];
+  let d = E.destaques;
+  const achar = (k, u) => (E[k]?.itens || []).find(i => i.url === u);
+  const L = d ? d.itens.map(x => [x.aba, achar(x.aba, x.url), x.porque]).filter(x => x[1])
+              : DIVS.filter(D => E[D.k]?.itens?.length).map(D => [D.k, E[D.k].itens[0], ""]);
+  if (!d) d = {manchete: "Principais do dia", resumo: "A primeira notícia de cada aba nesta edição."};
+  $("p-kick").textContent = "Principais do dia · " + (ed ? "edição de " : "edição de hoje, ") + longa(E.data);
+  $("p-head").textContent = d.manchete;
+  $("p-lead").textContent = d.resumo;
+  $("p-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "As notícias que mais pesam hoje, de todas as pautas do Observatório, em ordem de importância. Cada uma leva à aba onde o assunto é acompanhado.";
+  $("p-pautas").innerHTML = DIVS.filter(D => E[D.k]).map(D => `<li><a href="#${D.k}"><b>${esc($("t-"+D.k).textContent)}:</b> ${esc(E[D.k].manchete)}</a></li>`).join("");
+  $("p-list").innerHTML = L.map(([k, i, why]) => { const nome = $("t-"+k).textContent; return `<article>
+   <a class="tag" href="#${k}">${esc(nome)}</a>
+   <h3>${a(i.url, i.titulo)}</h3>
+   <p>${esc(i.resumo)}</p>
+   <span class="src">${esc(i.fonte)} · ${esc(curta(i.data))}</span>
+   ${why ? `<p class="ang">Por que importa: ${esc(why)}</p>` : ""}
+   <a class="vai" href="#${k}">Ver mais em ${esc(nome)} →</a>
+  </article>`; }).join("");
+ }
+
  function videos(){
   for (const D of DIVS) {
    const L = VIDEOS[D.k] || [], h = $(D.p+"-hoje");
@@ -1415,22 +1480,23 @@ const EDICOES = [
  }
 
  /* ---------- divisões ---------- */
+ const INICIO = "lavras"; /* aba que abre quando o link não tem # */
  function rota(){
-  const h = location.hash.slice(1), k = DIVS.some(D => D.k === h) ? h : "lavras";
-  for (const D of DIVS) { $(D.k).hidden = D.k !== k; $("t-"+D.k).setAttribute("aria-current", D.k===k ? "page" : "false"); }
+  const h = location.hash.slice(1), k = h === "destaques" || DIVS.some(D => D.k === h) ? h : INICIO;
+  for (const x of ["destaques", ...DIVS.map(D => D.k)]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
   const t = $("t-"+k), T = t.parentElement; T.scrollLeft = Math.max(0, t.offsetLeft - T.offsetLeft - 8);
  }
  addEventListener("hashchange", () => { rota(); scrollTo({top:0}); });
  for (const D of DIVS) $(D.p+"-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag[D.k] = b.dataset.t; noticias(D.k, D.p); } });
  document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) $(b.dataset.go)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
- $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; for (const D of DIVS) { tag[D.k] = "Todas"; noticias(D.k, D.p); } arquivo(); scrollTo({top:0}); } });
+ $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; for (const D of DIVS) { tag[D.k] = "Todas"; noticias(D.k, D.p); } destaques(); arquivo(); scrollTo({top:0}); } });
  $("q").addEventListener("input", busca);
  addEventListener("claude:export", ev => {
   const D = DIVS.find(x => !$(x.k).hidden) || DIVS[0];
   ev.detail.setRows("#"+D.p+"-list", (EDICOES[ed][D.k]?.itens || []).map(i => ({Tema:i.tag, Título:i.titulo, Resumo:i.resumo, Ângulo:i.angulo||"", Fonte:i.fonte, Data:i.data, Link:i.url})));
  });
  addEventListener("load", () => { if (location.hash) scrollTo({top:0}); });
- rota(); for (const D of DIVS) noticias(D.k, D.p); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); lavras(); videos(); arquivo(); busca();
+ rota(); for (const D of DIVS) noticias(D.k, D.p); destaques(); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); lavras(); videos(); arquivo(); busca();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
