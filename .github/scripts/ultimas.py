@@ -83,7 +83,7 @@ MG = re.compile(r"\bminas\b|mineir|\bmg\b|belo horizonte|\bbh\b|\balmg\b|cleitin
 # Assuntos fora dos temas do site, mesmo quando uma palavra bate.
 FORA = re.compile(r"futebol|cruzeiro|atletico|america-mg|campeonato|brasileirao|libertadores|novela|\bbbb\b|"
                   r"horoscopo|receita de|show\b|festival|loteria|mega-sena|quina|previsao do tempo|"
-                  r"acidente (de|na|no) (transito|br|rodovia)|batida|capotou|atropel|\braios?\b|tempestade|apreensao de drogas")
+                  r"acidente (de|na|no) (transito|br|rodovia)|batida|capotou|atropel|\braios?\b|tempestade|apreens(ao|oes) de drogas")
 
 
 def baixar(url):
@@ -133,15 +133,24 @@ def itens_do_feed(raw):
 
 
 def chave(titulo):
-    return re.sub(r"[^a-z0-9]+", " ", sem_acento(titulo)).strip()[:90]
+    return re.sub(r"[^a-z0-9]+", " ", sem_acento(titulo)).strip()
+
+
+def palavras(k):
+    out = set()
+    for w in k.replace("minas gerais", "minas").split():
+        w = {"mg": "minas"}.get(w, w)
+        if len(w) > 3 or any(c.isdigit() for c in w):
+            out.add(w[:-1] if w.endswith("s") and len(w) > 4 else w)
+    return out
 
 
 def parecida(k, chaves):
     """Mesma notícia em outro veículo: muitas palavras do título em comum."""
-    a = {w for w in k.split() if len(w) > 3}
+    a = palavras(k)
     for c in chaves:
-        b = {w for w in c.split() if len(w) > 3}
-        if a and b and len(a & b) / min(len(a), len(b)) >= 0.6:
+        b = palavras(c)
+        if a and b and len(a & b) / min(len(a), len(b)) >= 0.5:
             return True
     return False
 
