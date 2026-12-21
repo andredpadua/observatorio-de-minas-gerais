@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observatório da Política Mineira</title>
+<meta name="claude:search" content="Observatório público e diário sobre Minas Gerais com seis divisões: a dívida pública do estado (painel, linha do tempo, ativos oferecidos à União, votações, contrapartidas e agenda), a mineração (notícias, mapa dos municípios mineradores, indicadores, dossiês, votações, doações eleitorais, licenciamento e agenda), De Olho no Cleitinho (notícias do governador, placar de promessas, equipe e agenda), notícias que mexem no bolso (IPVA, salário mínimo, Bolsa Família, jornada de trabalho, calendário), segurança pública (indicadores e operações) e corrupção (casos acompanhados com o estágio de cada um). Cada notícia traz fonte e um ângulo político. Abre com um destaque para um canal de vídeo-ensaios políticos no YouTube. Parece um jornal de dados com gráficos de barras e um mapa do estado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#17110d);--ink:light-dark(#1d1510,#f3e9de);--soft:light-dark(#6b5a4c,#bfae9c);--rust:light-dark(#a8401f,#e8845a);--teal:light-dark(#0d6b73,#5cc3c9);--navy:light-dark(#173b5c,#8fb8dd);--card:light-dark(#fff,#221912);--line:light-dark(#e6d9c9,#3a2b20);--alt:light-dark(#f2e6d6,#1f1610);--ok:light-dark(#2f7a3a,#7fcf8a);--warn:light-dark(#9a6a00,#e8b84a);--bad:light-dark(#a8401f,#e8845a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.scroll{overflow-x:auto}
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+.mast .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding-block:8px}
+.mast strong{font-size:17px;font-weight:800;margin-right:auto}
+.mast .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.mast .tabs a{flex:none;white-space:nowrap}
+.mast .tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;text-decoration:none;font-weight:600;border:1px solid color-mix(in srgb,var(--bg) 35%,transparent)}
+.mast .tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.secnav{background:var(--alt);border-bottom:1px solid var(--line)}
+.secnav .wrap{display:flex;gap:4px;padding-block:6px}
+.secnav button{flex:none;font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent}
+.secnav button:hover{text-decoration-color:currentColor}
+/* hero */
+.hero{color:#fff8f0}
+#divida .hero{background:#173b5c}
+#mineracao .hero{background:#a8401f}
+#cleitinho .hero{background:#4b2c6b}
+#bolso .hero{background:#25603a}
+#seguranca .hero{background:#2b3a47}
+#corrupcao .hero{background:#74440c}
+#impostos .hero{background:#3c4a1e}
+#lavras .hero{background:#1d4f4f}
+#cleitinho article .tag{color:light-dark(#4b2c6b,#c7a6ec)}
+#bolso article .tag{color:var(--ok)}
+#seguranca article .tag{color:var(--navy)}
+#corrupcao article .tag{color:var(--warn)}
+#impostos article .tag{color:light-dark(#4d5f22,#c3d68a)}
+#lavras article .tag{color:var(--teal)}
+#impostos .kpi b{color:light-dark(#4d5f22,#c3d68a)}
+#cleitinho .kpi b{color:light-dark(#4b2c6b,#c7a6ec)}#bolso .kpi b{color:var(--ok)}#seguranca .kpi b{color:var(--navy)}
+.status{display:grid;gap:12px}
+.status .big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1}
+.status dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0;font-size:15px}
+.status dt{opacity:.8}.status dd{margin:0;font-weight:600}
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.tally span{background:rgba(255,255,255,.14);border-radius:12px;padding:3px 10px;font-size:14px}
+.fig ul.ag li{border-color:rgba(255,255,255,.25)}
+.fig .ag .d small{color:#fff8f0;opacity:.8}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,44px);align-items:center}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:15px;opacity:.9;margin:0 0 10px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px}
+.lead{font-size:18px;margin:0 0 20px;max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:14px}
+.meta b{font-size:28px;display:block;line-height:1.1}
+.fig{background:rgba(255,255,255,.08);border-radius:8px;padding:16px}
+.fig h2{font-size:17px;margin:0 0 10px;font-weight:600}
+.fig .src{color:#fff8f0;opacity:.8}
+svg.pit{width:100%;height:auto;display:block;border-radius:6px}
+/* bars */
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.6em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:2px;background:#f6b37a}
+.bar i.hi{background:#ffd166}
+.bar span:last-child{text-align:right;font-weight:600}
+/* sections */
+h2.sec{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--soft);margin:0 0 22px;max-width:72ch}
+section.s:nth-of-type(even){background:var(--alt)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button.chip{flex:none;font:600 15px "Libre Franklin",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}
+article .tag{font-size:13px;font-weight:600;color:var(--rust)}
+#divida article .tag{color:var(--navy)}
+article h3{font-size:20px;line-height:1.2;margin:0}
+article p{margin:0}
+article .ang{font-size:15px;color:var(--teal);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+.src{font-size:14px;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 32px}
+.kpi b{display:block;font-size:clamp(32px,4.2vw,46px);line-height:1;font-weight:800;color:var(--rust)}
+#divida .kpi b{color:var(--navy)}
+.kpi span{display:block;font-weight:600;margin:8px 0 4px}
+.kpi p{margin:0 0 6px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 40px;margin-top:36px}
+.two h3{font-size:20px;margin:0 0 4px}
+.cmp{display:grid;gap:10px;margin-top:12px}
+.cmp div{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:15px}
+.cmp i{display:block;height:26px;border-radius:3px;background:var(--navy)}
+.cmp i.r{background:var(--rust)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:170px;margin-top:12px}
+.steps div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px}
+.steps i{display:block;background:var(--navy);border-radius:3px 3px 0 0}
+.steps i.e{background:repeating-linear-gradient(135deg,var(--navy) 0 6px,transparent 6px 10px);border:2px solid var(--navy)}
+.steps b{display:block}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.tl .y{font-weight:800;font-size:20px;color:var(--navy)}
+.tl .v{display:flex;align-items:center;gap:10px;font-weight:600;margin-bottom:2px}
+.tl .v i{display:block;height:12px;background:var(--navy);border-radius:2px;flex:none}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td b{font-weight:700}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:12px;border:1px solid currentColor;white-space:nowrap}
+.st.ok{color:var(--ok)}.st.pend{color:var(--warn)}.st.fora{color:var(--bad)}
+.st.and{color:var(--teal)}.st.mud{color:var(--warn)}.st.nao{color:var(--bad)}.st.ini{color:var(--soft)}
+.st.tram,.st.vista{color:var(--warn)}.st.apr,.st.vetd{color:var(--ok)}.st.arq{color:var(--bad)}
+.st.inv{color:var(--soft)}.st.op{color:var(--navy)}.st.den{color:var(--warn)}.st.reu{color:var(--bad)}.st.cond{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.st.abs{color:var(--ok)}
+.v-sim{color:var(--ok);font-weight:700}.v-nao{color:var(--bad);font-weight:700}
+/* cards list */
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px}
+.items > div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.items h3{font-size:18px;line-height:1.25;margin:4px 0 6px}
+.items p{margin:0 0 8px;font-size:15px}
+.items .when{font-size:14px;font-weight:600;color:var(--soft)}
+/* agenda */
+.ag{list-style:none;margin:0;padding:0}
+.ag li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.ag .d{font-weight:800;font-size:18px;line-height:1.2}
+.ag .d small{display:block;font-weight:600;font-size:13px;color:var(--soft)}
+.ag li.past{opacity:.6}
+.ag p{margin:0}
+@media(max-width:560px){.ag li,.tl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* map */
+.map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:800px){.map{grid-template-columns:minmax(0,1fr)}}
+.map figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px}
+.map figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.map svg{width:100%;height:auto;display:block}
+.map .uf{fill:light-dark(#f2e1cc,#3a2a1e);stroke:var(--soft);stroke-width:2}
+.map .box{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:8 6}
+.map circle{fill:var(--rust);stroke:var(--card);cursor:pointer}
+.map circle.c{fill:var(--card);stroke:var(--rust)}
+.map circle.on{fill:var(--teal);stroke:var(--ink)}
+.map text{fill:var(--ink);font-weight:800;pointer-events:none}
+.map text.w{fill:#fff}
+#mun tr.on td{background:color-mix(in srgb,var(--teal) 14%,transparent)}
+#mun .cb{display:flex;align-items:center;gap:8px}
+#mun .cb i{display:block;height:10px;background:var(--rust);border-radius:2px;flex:none}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--rust);color:#fff;font-weight:800;font-size:13px;margin-right:6px}
+.num.c{background:var(--card);color:var(--rust);border:2px solid var(--rust)}
+/* archive & about */
+label{font-weight:600;display:block;margin-bottom:6px}
+input[type=search]{width:100%;max-width:560px;font:16px "Libre Franklin",sans-serif;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+#res .row{padding:12px 0;border-bottom:1px solid var(--line)}
+#res .row a{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px}
+.cols h3{font-size:19px;margin:0 0 6px}
+.cols p{margin:0}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+.canal{background:#fff8f0;color:#1d1510;border-bottom:1px solid var(--line)}
+:root[data-theme=dark] .canal{background:#2a1d14;color:#f3e9de}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .canal{background:#2a1d14;color:#f3e9de}}
+.canal .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center}
+@media(max-width:640px){.canal .wrap{grid-template-columns:auto minmax(0,1fr)}.canal .go{grid-column:1/-1}}
+.canal svg{width:56px;height:56px;display:block}
+.canal h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+.canal p{margin:0;font-size:16px;max-width:70ch}
+.canal .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:#c4302b;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.canal .go:hover{background:#a52520}
+[hidden]{display:none!important}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="mast"><div class="wrap band" style="padding-block:8px">
+ <strong>Observatório da Política Mineira</strong>
+ <nav class="tabs" aria-label="Divisões"><a href="#lavras" id="t-lavras">Lavras em Foco</a><a href="#cleitinho" id="t-cleitinho">De Olho no Cleitinho</a><a href="#impostos" id="t-impostos">Para onde vai o seu imposto</a><a href="#bolso" id="t-bolso">No seu bolso</a><a href="#divida" id="t-divida">Dívida de Minas</a><a href="#seguranca" id="t-seguranca">Segurança</a><a href="#corrupcao" id="t-corrupcao">Corrupção</a><a href="#mineracao" id="t-mineracao">Mineração</a></nav>
+</div></div>
+
+<!-- ============ ABERTURA: CANAL ============ -->
+<aside class="canal band" style="padding-block:18px" aria-label="Canal no YouTube"><div class="wrap">
+ <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="8" width="52" height="40" rx="11" fill="#c4302b"/><path d="M23 19 L38 28 L23 37Z" fill="#fff"/></svg>
+ <div>
+  <h2>Canal André Pádua no YouTube</h2>
+  <p>Vídeo-ensaios sobre política brasileira. Os temas acompanhados aqui, da dívida de Minas à mineração, viram análise em vídeo no canal <b>@andredpadua</b>.</p>
+ </div>
+ <a class="go" href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Assistir no YouTube</a>
+</div></aside>
+
+<!-- ============ DIVISÃO 1: DÍVIDA ============ -->
+<div id="divida" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="d-kick">Dívida pública de Minas Gerais</p>
+   <h1 id="d-head">Dívida pública de Minas Gerais</h1>
+   <p class="lead" id="d-lead"></p>
+   <div class="meta" id="d-meta"></div>
+  </div>
+  <div class="fig">
+   <h2>Dívida de Minas com a União, em R$ bilhões</h2>
+   <div class="bars" id="d-chart"></div>
+   <p class="src" style="margin:10px 0 0">1998–2025: O Tempo, a partir de dados oficiais. 2026: Boletim da Dívida da SEF-MG, posição de novembro.</p>
+  </div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções da dívida"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="d-hoje">Notícias</button><button type="button" data-go="d-painel">Painel</button><button type="button" data-go="d-tempo">Linha do tempo</button><button type="button" data-go="d-ativos">Moeda de troca</button><button type="button" data-go="d-decide">Quem decide</button><button type="button" data-go="d-contra">Contrapartidas</button><button type="button" data-go="d-cfem">Ligação com a mineração</button><button type="button" data-go="d-agenda">Agenda</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="d-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="d-hojesub"></p>
+   <div class="chips" id="d-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="d-list"></div>
+  </div></section>
+
+  <section class="s band" id="d-painel"><div class="wrap">
+   <h2 class="sec">Painel da dívida</h2>
+   <p class="sub">Quanto o estado deve, a quem, quanto paga e quanto isso pesa na receita. Quando duas fontes oficiais divergem, mostramos as duas.</p>
+   <div class="kpis" id="d-kpis"></div>
+   <div class="two">
+    <div>
+     <h3>A correção engole a parcela</h3>
+     <p class="src" style="margin:0">Novembro de 2026, em R$ milhões</p>
+     <div class="cmp" id="d-cmp"></div>
+     <p class="note">Pela regra de transição do Propag, o estado paga só parte da prestação. O restante (R$ 423,8 milhões em novembro) não é perdoado: vai para uma conta separada, também corrigida, que volta ao saldo a partir de 2030. Fonte: <a href="https://ofator.com.br/informacao/divida-minas-uniao-propag/" target="_blank" rel="noopener">O Fator, com dados da STN</a>.</p>
+    </div>
+    <div>
+     <h3>A parcela sobe a cada ano até 2030</h3>
+     <p class="src" style="margin:0">Percentual da prestação cheia pago pelo estado no Propag</p>
+     <div class="steps" id="d-steps"></div>
+     <p class="note">2026 (20%) e 2027 (40%) e a prestação integral em 2030 vêm de <a href="https://ofator.com.br/informacao/divida-minas-uniao-propag/" target="_blank" rel="noopener">O Fator</a>. Os degraus de 2028 e 2029 (hachurados) são estimativa do observatório, supondo alta linear.</p>
+    </div>
+   </div>
+  </div></section>
+
+  <section class="s band" id="d-tempo"><div class="wrap">
+   <h2 class="sec">Como a dívida chegou aqui</h2>
+   <p class="sub">Da renegociação de 1998 às liminares no STF, ao Regime de Recuperação Fiscal e ao Propag. A barra mostra o saldo devido à União no ano.</p>
+   <ol class="tl" id="d-tl"></ol>
+   <p class="note">Saldos de 1998 a 2025: <a href="https://www.otempo.com.br/politica/2025/10/13/divida-de-minas-com-a-uniao-veja-como-chegou-a-r-170-bilhoes" target="_blank" rel="noopener">O Tempo, 13/10/2025</a>. Valores nominais, sem correção pela inflação.</p>
+  </div></section>
+
+  <section class="s band" id="d-ativos"><div class="wrap">
+   <h2 class="sec">Moeda de troca</h2>
+   <p class="sub" id="d-ativossub"></p>
+   <div class="scroll"><table class="stack" id="d-ativtab"></table></div>
+  </div></section>
+
+  <section class="s band" id="d-decide"><div class="wrap">
+   <h2 class="sec">Quem decide</h2>
+   <p class="sub">Votações e posições que definem o rumo da dívida, na Assembleia, no Congresso e no Palácio Tiradentes.</p>
+   <div class="items" id="d-dec"></div>
+  </div></section>
+
+  <section class="s band" id="d-contra"><div class="wrap">
+   <h2 class="sec">Contrapartidas</h2>
+   <p class="sub">O que o acordo e o aperto fiscal cobram de volta: salários, contratações e investimentos.</p>
+   <div class="items" id="d-ctr"></div>
+  </div></section>
+
+  <section class="s band" id="d-cfem"><div class="wrap">
+   <h2 class="sec">Ligação com a mineração</h2>
+   <p class="sub">Quanto os royalties do minério ajudam, ou não, a pagar a conta.</p>
+   <div class="items" id="d-min"></div>
+  </div></section>
+
+  <section class="s band" id="d-agenda"><div class="wrap">
+   <h2 class="sec">Agenda da dívida</h2>
+   <p class="sub">Prazos e decisões já marcados. Os que já passaram aparecem esmaecidos.</p>
+   <ul class="ag" id="d-ag"></ul>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ DIVISÃO 2: MINERAÇÃO ============ -->
+<div id="mineracao" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="m-kick">Mineração em Minas Gerais e no Brasil</p>
+   <h1 id="m-head">Mineração</h1>
+   <p class="lead" id="m-lead"></p>
+   <div class="meta" id="m-meta"></div>
+  </div>
+  <svg class="pit" viewBox="0 0 600 300" role="img" aria-label="Ilustração de uma mina de minério de ferro a céu aberto, com bancadas em degraus e um caminhão fora de estrada">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b37a"/><stop offset="1" stop-color="#f7d7a8"/></linearGradient>
+    <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c8f93"/><stop offset="1" stop-color="#245a5e"/></linearGradient>
+   </defs>
+   <rect width="600" height="300" fill="url(#sky)"/>
+   <path d="M0 120 C90 80 150 95 220 70 C300 45 360 80 430 60 C500 42 560 70 600 58 V300 H0Z" fill="#c98a5c" opacity=".55"/>
+   <path d="M0 150 C120 120 200 135 300 118 C420 100 500 125 600 110 V300 H0Z" fill="#b0603a"/>
+   <path d="M30 160 H570 L540 190 H60Z" fill="#8f4527"/><path d="M60 190 H540 L510 218 H90Z" fill="#a4512d"/>
+   <path d="M90 218 H510 L480 244 H120Z" fill="#7e3a20"/><path d="M120 244 H480 L455 268 H145Z" fill="#934528"/>
+   <path d="M145 268 H455 L430 290 H170Z" fill="#6c2f19"/>
+   <path d="M30 160 H570 M60 190 H540 M90 218 H510 M120 244 H480 M145 268 H455" stroke="#e8a36e" stroke-width="2"/>
+   <ellipse cx="300" cy="285" rx="110" ry="9" fill="url(#pool)"/>
+   <path d="M500 190 L470 218 L440 244" stroke="#d9925f" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+   <g transform="translate(360 196)">
+    <ellipse cx="22" cy="20" rx="26" ry="3" fill="#4a1f10" opacity=".45"/>
+    <path d="M0 4 H30 L36 -6 H8Z" fill="#c0663a" transform="translate(0 -2)"/>
+    <rect x="-2" y="4" width="42" height="9" rx="1.5" fill="#f2b705"/><rect x="30" y="-4" width="10" height="9" fill="#e0a800"/><rect x="32" y="-2" width="6" height="4" fill="#8ec9d1"/>
+    <circle cx="6" cy="15" r="5" fill="#2a1a12"/><circle cx="32" cy="15" r="5" fill="#2a1a12"/><circle cx="6" cy="15" r="2" fill="#777"/><circle cx="32" cy="15" r="2" fill="#777"/>
+   </g>
+   <g fill="#3d1b0e"><rect x="470" y="100" width="6" height="34"/><path d="M473 100 L520 92 L520 96 L476 106Z"/><rect x="514" y="96" width="4" height="16"/></g>
+  </svg>
+ </div></header>
+ <nav class="secnav" aria-label="Seções da mineração"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="m-hoje">Notícias</button><button type="button" data-go="m-mapa">Mapa</button><button type="button" data-go="m-ind">Indicadores</button><button type="button" data-go="m-dos">Dossiês</button><button type="button" data-go="m-decide">Quem decide</button><button type="button" data-go="m-din">Dinheiro na política</button><button type="button" data-go="m-lic">Licenciamento</button><button type="button" data-go="m-agenda">Agenda</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="m-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="m-hojesub"></p>
+   <div class="chips" id="m-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="m-list"></div>
+  </div></section>
+
+  <section class="s band" id="m-mapa"><div class="wrap">
+   <h2 class="sec">Dez cidades ficam com três quartos da CFEM de Minas</h2>
+   <p class="sub">Royalties da mineração recebidos em 2025, barragens em alerta ou emergência e conflitos em curso nos municípios mineradores. Toque num ponto ou numa linha para destacar.</p>
+   <div class="map">
+    <figure><svg id="mapa-uf" role="img" aria-label="Mapa de Minas Gerais com os municípios mineradores"></svg><figcaption>Minas Gerais. O retângulo marca o Quadrilátero Ferrífero, ampliado ao lado.</figcaption></figure>
+    <figure><svg id="mapa-qf" role="img" aria-label="Ampliação do Quadrilátero Ferrífero"></svg><figcaption>Quadrilátero Ferrífero. Círculos cheios: dez maiores em CFEM; vazados: outros municípios com conflito. Posições aproximadas.</figcaption></figure>
+   </div>
+   <div class="scroll" style="margin-top:20px"><table class="stack" id="mun"></table></div>
+   <p class="note">CFEM: Observatório da CFEM, da ANM, em levantamento do Metrópoles reproduzido pelo <a href="https://correiodeminas.com.br/2026/08/17/mg-10-cidades-concentram-74-dos-royalties-da-mineracao-no-estado/" target="_blank" rel="noopener">Correio de Minas</a>. Barragens: <a href="https://minerabrasil.com.br/sete-barragens-de-mineracao-em-minas-gerais-seguem-em-alerta-ou-emergencia-aponta-anm/2026/12/08/" target="_blank" rel="noopener">boletim da ANM de 2/12/2026</a>.</p>
+  </div></section>
+
+  <section class="s band" id="m-ind"><div class="wrap">
+   <h2 class="sec">Indicadores do setor</h2>
+   <p class="sub">Os números mais recentes publicados pelos órgãos oficiais e pela imprensa especializada, com fonte e período.</p>
+   <div class="kpis" id="m-kpis"></div>
+  </div></section>
+
+  <section class="s band" id="m-dos"><div class="wrap">
+   <h2 class="sec">Dossiês em acompanhamento</h2>
+   <p class="sub">Casos que rendem notícia ao longo de semanas. Cada dossiê reúne, em ordem, tudo o que o observatório publicou sobre ele.</p>
+   <div class="items" id="m-dossies"></div>
+  </div></section>
+
+  <section class="s band" id="m-decide"><div class="wrap">
+   <h2 class="sec">Quem decide</h2>
+   <p class="sub">Projetos e votações sobre mineração na Assembleia de Minas e no Congresso.</p>
+   <div class="items" id="m-dec"></div>
+   <h3 style="font-size:20px;margin:32px 0 6px">Como votou a bancada mineira na lei dos minerais críticos</h3>
+   <p class="sub" id="m-votosub"></p>
+   <div class="scroll"><table class="stack" id="m-votos"></table></div>
+  </div></section>
+
+  <section class="s band" id="m-din"><div class="wrap">
+   <h2 class="sec">Dinheiro na política</h2>
+   <p class="sub">Doações eleitorais de executivos e sócios de mineradoras. Desde 2015 empresas não podem doar a campanhas; as doações registradas são de pessoas físicas.</p>
+   <div class="scroll"><table class="stack" id="m-doa"></table></div>
+  </div></section>
+
+  <section class="s band" id="m-lic"><div class="wrap">
+   <h2 class="sec">Licenciamento</h2>
+   <p class="sub">Pedidos, licenças e audiências públicas de empreendimentos minerários que estão em disputa.</p>
+   <div class="items" id="m-licen"></div>
+  </div></section>
+
+  <section class="s band" id="m-agenda"><div class="wrap">
+   <h2 class="sec">Agenda da mineração</h2>
+   <p class="sub">Julgamentos, audiências e prazos dos dossiês. Os que já passaram aparecem esmaecidos.</p>
+   <ul class="ag" id="m-ag"></ul>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ DIVISÃO 3: DE OLHO NO CLEITINHO ============ -->
+<div id="cleitinho" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="c-kick">De Olho no Cleitinho</p>
+   <h1 id="c-head">De Olho no Cleitinho</h1>
+   <p class="lead" id="c-lead"></p>
+  </div>
+  <div class="fig status" id="c-status"></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções de De Olho no Cleitinho"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="c-hoje">Notícias</button><button type="button" data-go="c-prom">Promessas</button><button type="button" data-go="c-equipe">Equipe</button><button type="button" data-go="c-agenda">Agenda</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="c-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="c-hojesub"></p>
+   <div class="chips" id="c-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="c-list"></div>
+  </div></section>
+
+  <section class="s band" id="c-prom"><div class="wrap">
+   <h2 class="sec">Placar de promessas</h2>
+   <p class="sub">O que Cleitinho e o vice, Luís Eduardo Falcão, prometeram na campanha e na transição, e em que pé cada promessa está. A situação de cada linha se baseia em fato com fonte. Uma promessa só é marcada como não cumprida depois de vencido o prazo que o próprio governo deu.</p>
+   <div class="tally" id="c-tally" style="margin-bottom:14px"></div>
+   <div class="scroll"><table class="stack" id="c-promtab"></table></div>
+  </div></section>
+
+  <section class="s band" id="c-equipe"><div class="wrap">
+   <h2 class="sec">Quem governa com ele</h2>
+   <p class="sub" id="c-equipesub"></p>
+   <div class="scroll"><table class="stack" id="c-eqtab"></table></div>
+  </div></section>
+
+  <section class="s band" id="c-agenda"><div class="wrap">
+   <h2 class="sec">Agenda do governador</h2>
+   <p class="sub">Prazos e compromissos marcados. Os que já passaram aparecem esmaecidos.</p>
+   <ul class="ag" id="c-ag"></ul>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ DIVISÃO 4: NO SEU BOLSO ============ -->
+<div id="bolso" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="b-kick">Notícias que mexem no seu bolso e na sua carteira</p>
+   <h1 id="b-head">Notícias que mexem no seu bolso e na sua carteira</h1>
+   <p class="lead" id="b-lead"></p>
+  </div>
+  <div class="fig"><h2>Próximas datas que pesam no bolso</h2><ul class="ag" id="b-prox"></ul></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções de No seu bolso"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="b-hoje">Notícias</button><button type="button" data-go="b-num">Números</button><button type="button" data-go="b-cal">Calendário</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="b-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="b-hojesub"></p>
+   <div class="chips" id="b-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="b-list"></div>
+  </div></section>
+
+  <section class="s band" id="b-num"><div class="wrap">
+   <h2 class="sec">Os números do seu bolso</h2>
+   <p class="sub">Valores que valem para quem mora em Minas. Quando o número ainda é previsão, isso está dito.</p>
+   <div class="kpis" id="b-kpis"></div>
+  </div></section>
+
+  <section class="s band" id="b-cal"><div class="wrap">
+   <h2 class="sec">Calendário do bolso</h2>
+   <p class="sub">Vencimentos, pagamentos e mudanças com data marcada. Os que já passaram aparecem esmaecidos.</p>
+   <ul class="ag" id="b-ag"></ul>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ DIVISÃO 5: SEGURANÇA PÚBLICA ============ -->
+<div id="seguranca" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="s-kick">Segurança pública em Minas</p>
+   <h1 id="s-head">Segurança pública em Minas</h1>
+   <p class="lead" id="s-lead"></p>
+  </div>
+  <div class="fig"><h2>Retrato da violência em Minas</h2><div class="meta" id="s-meta"></div><p class="src" style="margin:12px 0 0">Números completos e fontes na seção Indicadores.</p></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções de segurança pública"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="s-hoje">Notícias</button><button type="button" data-go="s-ind">Indicadores</button><button type="button" data-go="s-decide">Quem comanda</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="s-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="s-hojesub"></p>
+   <div class="chips" id="s-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="s-list"></div>
+  </div></section>
+
+  <section class="s band" id="s-ind"><div class="wrap">
+   <h2 class="sec">Indicadores</h2>
+   <p class="sub">Homicídios e crimes violentos no estado, com a fonte e o período de cada número. Fontes diferentes medem coisas diferentes: compare só números do mesmo levantamento.</p>
+   <div class="kpis" id="s-kpis"></div>
+  </div></section>
+
+  <section class="s band" id="s-decide"><div class="wrap">
+   <h2 class="sec">Quem comanda a segurança</h2>
+   <p class="sub">Nomes escolhidos pelo governador eleito para a Secretaria e para as polícias, e o que disseram.</p>
+   <div class="items" id="s-dec"></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ DIVISÃO 6: CORRUPÇÃO ============ -->
+<div id="corrupcao" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="x-kick">Corrupção em Minas</p>
+   <h1 id="x-head">Corrupção em Minas</h1>
+   <p class="lead" id="x-lead"></p>
+  </div>
+  <div class="fig"><h2>Acusação não é condenação</h2><p style="margin:0 0 10px">Cada caso aparece com o estágio em que está. Só se fala em condenação quando há sentença.</p><div class="tally" id="x-tally"></div></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções de corrupção"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="x-hoje">Notícias</button><button type="button" data-go="x-casos">Casos acompanhados</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="x-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="x-hojesub"></p>
+   <div class="chips" id="x-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="x-list"></div>
+  </div></section>
+
+  <section class="s band" id="x-casos"><div class="wrap">
+   <h2 class="sec">Casos acompanhados</h2>
+   <p class="sub">Investigações, operações e processos sobre desvio de dinheiro público em Minas. Os nomes de investigados só aparecem quando já foram divulgados pelos órgãos ou pela imprensa, e sempre como acusados. Etapas: investigação, operação deflagrada, denúncia apresentada, réus, condenação em 1ª instância, condenação definitiva, absolvição ou arquivamento.</p>
+   <div class="scroll"><table class="stack" id="x-casotab"></table></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ DIVISÃO 7: IMPOSTOS ============ -->
+<div id="impostos" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="i-kick">Receitas e gastos de Minas</p>
+   <h1 id="i-head">Para onde vai o seu imposto</h1>
+   <p class="lead" id="i-lead"></p>
+  </div>
+  <div class="fig"><h2>O que entrou no caixa de Minas</h2><div class="meta" id="i-meta"></div><p class="src" style="margin:12px 0 0">Números completos e fontes na seção De onde vem o dinheiro.</p></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções sobre impostos"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="i-hoje">Notícias</button><button type="button" data-go="i-receitas">De onde vem</button><button type="button" data-go="i-tributos">O que cada imposto é</button><button type="button" data-go="i-aplica">Onde é aplicado</button><button type="button" data-go="i-cidades">Como as cidades recebem</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="i-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="i-hojesub"></p>
+   <div class="chips" id="i-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="i-list"></div>
+  </div></section>
+
+  <section class="s band" id="i-receitas"><div class="wrap">
+   <h2 class="sec">De onde vem o dinheiro</h2>
+   <p class="sub">Quanto o estado arrecadou e quanto prevê arrecadar, segundo a Secretaria de Fazenda (SEF-MG) e o orçamento aprovado. Valores nominais, sem descontar a inflação, salvo quando indicado.</p>
+   <div class="kpis" id="i-kpis"></div>
+  </div></section>
+
+  <section class="s band" id="i-tributos"><div class="wrap">
+   <h2 class="sec">O que cada imposto significa</h2>
+   <p class="sub">Os impostos do estado, quem paga e para onde a lei manda o dinheiro antes de ele chegar ao caixa do governo.</p>
+   <div class="scroll"><table class="stack" id="i-tribtab"></table></div>
+  </div></section>
+
+  <section class="s band" id="i-aplica"><div class="wrap">
+   <h2 class="sec">Onde o dinheiro é aplicado</h2>
+   <p class="sub">A Constituição manda aplicar ao menos 12% da receita de impostos em saúde e 25% em educação. O estado publica o cálculo a cada dois meses; quando dois critérios dão resultados diferentes, mostramos os dois.</p>
+   <div class="kpis" id="i-apkpis"></div>
+  </div></section>
+
+  <section class="s band" id="i-cidades"><div class="wrap">
+   <h2 class="sec">Como as cidades recebem</h2>
+   <p class="sub" id="i-cidsub"></p>
+   <div class="kpis" id="i-cidkpis"></div>
+   <h3 style="margin:32px 0 6px">Como se divide a parte das cidades no ICMS</h3>
+   <p class="sub">A lei mineira (Lei 18.030/2009, a “Lei Robin Hood”) reparte os 25% do ICMS entre os 853 municípios por estes critérios. A maior parte segue o movimento econômico de cada cidade; o resto premia educação, meio ambiente, patrimônio e outros fatores.</p>
+   <div class="scroll"><table class="stack" id="i-crittab"></table></div>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ DIVISÃO 8: LAVRAS EM FOCO ============ -->
+<div id="lavras" class="div">
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="l-kick">Lavras em Foco</p>
+   <h1 id="l-head">Lavras em Foco</h1>
+   <p class="lead" id="l-lead"></p>
+  </div>
+  <div class="fig"><h2>Na Câmara de Lavras</h2><p style="margin:0 0 10px">Projetos que acompanhamos e a etapa de cada um.</p><div class="tally" id="l-tally"></div><p class="src" style="margin:12px 0 0" id="l-quem"></p></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções de Lavras em Foco"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="l-hoje">Notícias</button><button type="button" data-go="l-camara">Na Câmara</button><button type="button" data-go="l-demandas">Demandas da população</button><button type="button" data-go="l-pref">Prefeitura</button><button type="button" data-go="l-agenda">Agenda</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="l-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="l-hojesub"></p>
+   <div class="chips" id="l-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="l-list"></div>
+  </div></section>
+
+  <section class="s band" id="l-camara"><div class="wrap">
+   <h2 class="sec">Na Câmara dos Vereadores</h2>
+   <p class="sub">Projetos que mexem com a vida da cidade, quem propôs e em que pé estão. Dados do sistema da Câmara (SAPL) e da imprensa local.</p>
+   <div class="scroll"><table class="stack" id="l-pautatab"></table></div>
+  </div></section>
+
+  <section class="s band" id="l-demandas"><div class="wrap">
+   <h2 class="sec">Demandas da população</h2>
+   <p class="sub">O que moradores, comerciantes e bairros pediram à Câmara ou à Prefeitura, e qual foi a resposta até agora.</p>
+   <div class="items" id="l-dem"></div>
+  </div></section>
+
+  <section class="s band" id="l-pref"><div class="wrap">
+   <h2 class="sec">Prefeitura de Lavras</h2>
+   <p class="sub" id="l-prefsub"></p>
+   <div class="items" id="l-prefl"></div>
+  </div></section>
+
+  <section class="s band" id="l-agenda"><div class="wrap">
+   <h2 class="sec">Agenda de Lavras</h2>
+   <p class="sub">Prazos, audiências e sessões com data marcada. Os que já passaram aparecem esmaecidos.</p>
+   <ul class="ag" id="l-ag"></ul>
+  </div></section>
+ </main>
+</div>
+
+<!-- ============ COMUM ============ -->
+<section class="band" id="arquivo" style="background:var(--alt)"><div class="wrap">
+ <h2 class="sec">Arquivo</h2>
+ <p class="sub">Busque em todas as edições de todas as divisões, ou abra uma edição anterior.</p>
+ <label for="q">Buscar no arquivo</label>
+ <input type="search" id="q" placeholder="Ex.: Propag, Vale, CFEM, Copasa">
+ <div class="chips" id="eds" role="group" aria-label="Edições" style="margin-top:18px"></div>
+ <div id="res"></div>
+</div></section>
+
+<section class="band" id="sobre"><div class="wrap">
+ <h2 class="sec">Sobre o observatório</h2>
+ <div class="cols">
+  <div><h3>O que é</h3><p>Um acompanhamento diário e aberto ao público da política de Minas Gerais: a dívida pública do estado, a mineração, o governo Cleitinho, o que mexe no bolso do mineiro, a segurança pública, a corrupção, para onde vai o imposto pago pelos mineiros e a política de Lavras, com atenção a quem decide, quem paga e quem ganha.</p></div>
+  <div><h3>Como é feito</h3><p>Todas as manhãs, as notícias das últimas 24 a 48 horas são coletadas em veículos públicos e órgãos oficiais, conferidas na fonte original e resumidas com auxílio de inteligência artificial. Cada nota e cada número trazem o link da fonte.</p></div>
+  <div><h3>Estimativas e divergências</h3><p>Quando um número é cálculo do observatório, ele vem marcado como estimativa. Quando duas fontes oficiais divergem, mostramos as duas. A linha “Ângulo” é leitura editorial, não parte da reportagem. Em corrupção, acusado não é culpado: cada caso traz a etapa em que está.</p></div>
+  <div><h3>Limites</h3><p>Os resumos podem conter erros. Antes de citar um número ou uma afirmação, confira sempre a fonte original no link indicado.</p></div>
+ </div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p id="foot">Observatório da Política Mineira · atualizado diariamente.</p></div></footer>
+
+<script>
+/* =====================================================================
+   DADOS. A tarefa diária mexe só nestes objetos.
+   EDICOES: mais recente primeiro (máx. 30). Cada edição tem "divida", "mineracao", "cleitinho", "bolso", "seguranca", "corrupcao", "impostos" e "lavras",
+            cada uma com manchete, resumo e itens [{tag, dossie?, titulo, resumo, angulo, fonte, url, data}].
+   DIVIDA, MINERACAO, CLEITINHO, BOLSO, SEGURANCA, CORRUPCAO, IMPOSTOS e LAVRAS: blocos fixos das seções; atualize só com fonte nova.
+   Datas sempre "AAAA-MM-DD" (ou "AAAA-MM" quando só se sabe o mês).
+   ===================================================================== */
+
+const DIVIDA = {
+ historico: [
+  {ano:1998, valor:14.8, fato:"Renegociação com a União pela Lei 9.496/97: o estado refinancia dívidas ligadas a bancos estaduais e títulos públicos."},
+  {ano:2014, valor:70.3, fato:"Lei Complementar 148 muda o indexador dos contratos e dá descontos sobre os saldos."},
+  {ano:2016, valor:87.3, fato:"Lei Complementar 156 dá até 240 meses adicionais para pagar."},
+  {ano:2017, valor:82.4, fato:"Criado o Regime de Recuperação Fiscal (RRF) para estados muito endividados."},
+  {ano:2018, valor:87.6, fato:"Liminar do STF suspende o pagamento das parcelas por Minas."},
+  {ano:2019, valor:93.6, fato:"Governo envia à ALMG projeto de adesão ao RRF."},
+  {ano:2022, valor:103.8, fato:"Governo recorre ao STF para aderir ao RRF sem aval da Assembleia."},
+  {ano:2024, valor:165, fato:"Em outubro, Minas volta a pagar parcelas. No Senado, o Propag de Rodrigo Pacheco é aprovado por 70 a 2."},
+  {ano:2025, valor:170, fato:"Em janeiro, adesão ao RRF e sanção da Lei Complementar 212 (Propag). Em junho, ALMG autoriza o Propag; em 31/12, Minas assina a adesão."},
+  {ano:2026, valor:188.2, fato:"Saldo com a União dobra desde 2019. Copasa é privatizada, teto de gastos é aprovado e o estado corre para fechar a lista de ativos até 31/12."}
+ ],
+ painel: [
+  {rotulo:"Dívida total do estado", valor:"R$ 208,9 bi", detalhe:"Inclui bancos de fomento, INSS e outros credores. Alta de 69% desde dezembro de 2019.", fonte:"SEF-MG, via Diário do Comércio", url:"https://diariodocomercio.com.br/economia/divida-minas-gerais-208-bilhoes-deficit/", periodo:"Outubro de 2026"},
+  {rotulo:"Devida à União", valor:"R$ 188,2 bi", detalhe:"90,1% do total. O Tesouro Nacional registra R$ 188,8 bi na mesma data; a SEF, em outro boletim, R$ 189,07 bi.", fonte:"SEF-MG, via TV Sim", url:"https://tvsimbrasil.com.br/mg/minas-gerais/politica/noticia/2026/12/07/divida-minas-uniao-sobe-100-por-cento-188-bilhoes", periodo:"30 de novembro de 2026"},
+  {rotulo:"Dívida líquida sobre a receita", valor:"147,1%", detalhe:"Dívida consolidada líquida sobre a receita corrente líquida. O teto legal é 200%.", fonte:"SEF-MG, via Diário do Comércio", url:"https://diariodocomercio.com.br/economia/divida-minas-gerais-208-bilhoes-deficit/", periodo:"2º quadrimestre de 2026"},
+  {rotulo:"Parcela paga em dezembro", valor:"R$ 105,7 mi", detalhe:"12ª parcela do Propag, 20% da prestação cheia. Em janeiro sobe para cerca de R$ 212 milhões (40%).", fonte:"O Fator, com dados da STN", url:"https://ofator.com.br/informacao/divida-minas-uniao-propag/", periodo:"15 de dezembro de 2026"},
+  {rotulo:"Pago à União desde a adesão", valor:"R$ 1,1 bi", detalhe:"Mesmo assim o saldo subiu R$ 9,5 bi, de R$ 179,3 bi para R$ 188,8 bi, pela correção do IPCA.", fonte:"O Fator, com dados da STN", url:"https://ofator.com.br/informacao/divida-minas-uniao-propag/", periodo:"Jan a nov de 2026"},
+  {rotulo:"Perda estimada pelo Tesouro", valor:"R$ 56 bi", detalhe:"Cerca de 30% do saldo no Propag, com nota de risco E. O Tesouro provisionou R$ 54,7 bi.", fonte:"Tesouro Nacional, via TV Sim", url:"https://tvsimbrasil.com.br/mg/minas-gerais/politica/noticia/2026/12/07/divida-minas-uniao-sobe-100-por-cento-188-bilhoes", periodo:"2026"}
+ ],
+ correcao: {mes:"Novembro de 2026", correcao:1500, paga:105.9, cheia:529.7},
+ escada: [
+  {ano:"2026", pct:20}, {ano:"2027", pct:40}, {ano:"2028", pct:60, est:true}, {ano:"2029", pct:80, est:true}, {ano:"2030", pct:100}
+ ],
+ meta: "Para manter juro real zero, Minas precisa entregar ativos que abatam 20% do saldo, cerca de R$ 36 a 38 bilhões, até 31 de dezembro de 2026. O estado ofereceu entre R$ 75 bi e R$ 88,2 bi, conforme a fonte, mas a União ainda não disse quais aceita.",
+ ativos: [
+  {ativo:"Fundo Nacional de Desenvolvimento Regional (FNDR)", valor:"R$ 30,3 bi", situacao:"Depende de regras que o TCU ainda não definiu.", st:"pend", fonte:"O Fator, 18/11/2026", url:"https://ofator.com.br/informacao/propag-minas-ativos-uniao-fila-prioridade-cemig-comprev/"},
+  {ativo:"Recebíveis de CFEM (royalties da mineração), 2027–2055", valor:"R$ 18,86 bi", situacao:"ANM aprovou a metodologia em 16/12. Não garante a arrecadação futura; o Tesouro ainda decide.", st:"pend", fonte:"ANM, via Click Petróleo e Gás", url:"https://clickpetroleoegas.com.br/anm-aprova-projecao-mineira-de-r-18-86-bilhoes-em-cfem-ate-2055-para-embasar-a-negociacao-da-divida-com-a-uniao-btl96"},
+  {ativo:"Participação na Cemig", valor:"R$ 13,5 bi", situacao:"Excluída da lista por falta de autorização da ALMG.", st:"fora", fonte:"O Fator, 18/11/2026", url:"https://ofator.com.br/informacao/propag-minas-ativos-uniao-fila-prioridade-cemig-comprev/"},
+  {ativo:"Juros do Fundef", valor:"R$ 10,9 bi", situacao:"Dependem de acordo com a AGU.", st:"pend", fonte:"O Fator, 18/11/2026", url:"https://ofator.com.br/informacao/propag-minas-ativos-uniao-fila-prioridade-cemig-comprev/"},
+  {ativo:"Compensação de hidrelétricas e royalties de Itaipu", valor:"R$ 5,6 bi", situacao:"Aneel validou em 8/12, com ressalvas sobre R$ 883,8 mi de Itaipu. Falta parecer do MME.", st:"pend", fonte:"O Fator, 8/12/2026", url:"https://ofator.com.br/informacao/aneel-aprova-royalties-hidreletricas-itaipu-minas-propag-divida-uniao/"},
+  {ativo:"Dívida ativa", valor:"R$ 2,7 bi", situacao:"Aguarda avaliação da PGFN.", st:"pend", fonte:"O Fator, 18/11/2026", url:"https://ofator.com.br/informacao/propag-minas-ativos-uniao-fila-prioridade-cemig-comprev/"},
+  {ativo:"Codemig/Codemge (ligada ao nióbio de Araxá)", valor:"R$ 1,68 bi", situacao:"Só a fatia de 5% da Codemge entra; a participação direta do estado (95%) ficou fora.", st:"pend", fonte:"O Fator, 18/11/2026", url:"https://ofator.com.br/informacao/propag-minas-ativos-uniao-fila-prioridade-cemig-comprev/"},
+  {ativo:"Créditos da Lei Kandir", valor:"R$ 952 mi", situacao:"Sétimo item da fila; pode encolher com projeto no Congresso.", st:"pend", fonte:"O Fator, 18/11/2026", url:"https://ofator.com.br/informacao/propag-minas-ativos-uniao-fila-prioridade-cemig-comprev/"},
+  {ativo:"Comprev (compensação previdenciária)", valor:"Não informado", situacao:"Recusado pelo Tesouro Nacional.", st:"fora", fonte:"O Fator, 18/11/2026", url:"https://ofator.com.br/informacao/propag-minas-ativos-uniao-fila-prioridade-cemig-comprev/"},
+  {ativo:"Copasa (privatizada em junho de 2026)", valor:"R$ 8,38 bi", situacao:"Não está na lista de ativos. O valor arrecadado na venda vai para as obrigações do Propag, segundo o governo.", st:"ok", fonte:"BNews e Estado de Minas", url:"https://www.bnews.com.br/noticias/economia-e-mercado/privatizacao-da-copasa-e-concluida-na-b3-e-rende-r-83-bilhoes-ao-governo-de-minas.html"}
+ ],
+ decide: [
+  {quando:"2024-08-14", onde:"Senado", titulo:"Senado aprova o Propag por 70 a 2", texto:"Projeto do senador mineiro Rodrigo Pacheco (PSD) cria o programa que reduz os juros das dívidas estaduais em troca de ativos e investimentos. Virou a Lei Complementar 212 em 13/01/2025.", fonte:"Senado Federal", url:"https://www25.senado.leg.br/web/atividade/materias/-/materia/164599"},
+  {quando:"2025-11-05", onde:"ALMG", titulo:"PEC dispensa referendo para privatizar a Copasa: 48 a 22", texto:"Aprovada em 2º turno, abriu caminho para vender a estatal sem consulta popular.", fonte:"IstoÉ Dinheiro", url:"https://istoedinheiro.com.br/almg-aprova-em-2o-turno-pec-que-dispensa-referendo-para-privatizar-copasa"},
+  {quando:"2025-12-17", onde:"ALMG", titulo:"Privatização da Copasa aprovada em definitivo", texto:"PL 4.380/25 aprovado em 2º turno com 19 votos contrários, quase todos de PT, PV, Rede, PSOL e PCdoB. A fonte dá dois placares para os votos a favor (47 e 53).", fonte:"Brasil de Fato", url:"https://www.brasildefato.com.br/2025/12/17/retrocesso-saiba-quem-votou-a-favor-da-privatizacao-da-copasa-aprovada-em-2o-turno-na-almg/"},
+  {quando:"2026-12-09", onde:"ALMG", titulo:"Teto de gastos aprovado por unanimidade", texto:"Última peça do pacote do Propag na Assembleia. Limita as despesas primárias de todos os Poderes à inflação, inclusive reajustes de servidores. Base e oposição votaram a favor. Aguarda sanção.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/9/teto-de-gastos-e-aprovado-pelos-deputados-e-poe-limite-em-despesas-do-governo-cleitinho"},
+  {quando:"2026-12-18", onde:"Governo eleito", titulo:"Cleitinho não descarta ir à Justiça", texto:"O governador eleito (Republicanos) negocia com Lula a aceitação dos ativos, mas sua equipe avalia auditar os valores cobrados e discutir a Lei Kandir. Ir à Justiça para suspender o pagamento não é a via preferida, diz o vice eleito.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/18/governo-cleitinho-nao-descarta-recorrer-a-justica-para-interromper-pagamento-da-divida-de-minas"},
+  {quando:"2026-09-18", onde:"Governo Simões", titulo:"Governo propõe taxar ouro e nióbio", texto:"Projetos enviados à ALMG incluem ouro e nióbio na taxa de fiscalização minerária (TRFM), com ganho estimado de até R$ 400 milhões, e criam contribuição de 1,65% sobre minério que sai do estado sem industrialização. Em tramitação.", fonte:"Jornal MG", url:"https://jornalmg.com.br/politica/mateus-simoes-protocola-tres-projetos-de-lei-na-almg-sobre-beneficios-fiscais-mineracao-e-infraestrutura/"}
+ ],
+ contrapartidas: [
+  {titulo:"Salários dos servidores", texto:"O teto de gastos limita reajustes à inflação. A equipe de transição diz que, sem medidas, Minas pode voltar a atrasar salários em 2028. A despesa com pessoal do Executivo está em 47,36% da receita, acima do limite prudencial de 46,55%.", fonte:"Estado de Minas e Diário do Comércio", url:"https://www.em.com.br/politica/2026/12/7556784-equipe-de-cleitinho-estima-rombo-de-ate-rs-14-bilhoes-em-minas-em-2027.html"},
+  {titulo:"Rombo de 2027", texto:"O orçamento aprovado prevê déficit de R$ 9,7 bilhões. A equipe de Cleitinho estima até R$ 14 bilhões e fala em R$ 40 a 45 bilhões em quatro anos.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556784-equipe-de-cleitinho-estima-rombo-de-ate-rs-14-bilhoes-em-minas-em-2027.html"},
+  {titulo:"Investimento obrigatório", texto:"O Propag exige investir por ano o equivalente a 1% do saldo devedor restante e depositar mais 1% no Fundo de Equalização Federativa.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/1/2/seis-meses-entenda-os-prazos-e-o-conteudo-do-contrato-de-adesao-de-minas-ao-propag"},
+  {titulo:"Previdência", texto:"O déficit previdenciário acumulado chegou a R$ 13,3 bilhões até o 4º bimestre de 2026, depois de R$ 19,8 bilhões em todo o ano de 2025.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/divida-minas-gerais-208-bilhoes-deficit/"},
+  {titulo:"Concursos", texto:"Nenhuma fonte consultada até agora quantifica o efeito do teto de gastos sobre concursos. O observatório acrescenta assim que houver dado oficial.", fonte:"", url:""}
+ ],
+ mineracao: [
+  {titulo:"CFEM futura como garantia", texto:"A ANM aprovou a projeção de R$ 18,86 bilhões em CFEM de 2027 a 2055 que Minas quer usar para abater a dívida. Isso dá em média cerca de R$ 650 milhões por ano (estimativa do observatório: R$ 18,86 bi ÷ 29 anos), ou 10% do saldo com a União.", fonte:"ANM, via Click Petróleo e Gás", url:"https://clickpetroleoegas.com.br/anm-aprova-projecao-mineira-de-r-18-86-bilhoes-em-cfem-ate-2055-para-embasar-a-negociacao-da-divida-com-a-uniao-btl96"},
+  {titulo:"A parte do estado é pequena", texto:"Da CFEM, a maior fatia vai aos municípios. Em novembro, o estado de Minas recebeu cerca de R$ 34 milhões, menos de um terço da parcela de R$ 105,9 milhões paga à União no mesmo mês.", fonte:"Minera Brasil e O Fator", url:"https://minerabrasil.com.br/minas-gerais-e-para-concentram-79-dos-repasses-estaduais-de-cfem/2026/12/14/"},
+  {titulo:"Cidades ricas em royalties, estado endividado", texto:"Só Conceição do Mato Dentro recebeu R$ 424,9 milhões em CFEM em 2025. Dez municípios ficam com 74% do total do estado, enquanto o caixa estadual depende de ICMS e de acordos com a União.", fonte:"Correio de Minas, com dados da ANM", url:"https://correiodeminas.com.br/2026/08/17/mg-10-cidades-concentram-74-dos-royalties-da-mineracao-no-estado/"},
+  {titulo:"Taxar mais o minério?", texto:"O governo Simões propôs cobrar taxa de fiscalização sobre ouro e nióbio (até R$ 400 milhões a mais) e 1,65% sobre minério exportado sem industrialização. As propostas ainda tramitam na ALMG.", fonte:"Jornal MG", url:"https://jornalmg.com.br/politica/mateus-simoes-protocola-tres-projetos-de-lei-na-almg-sobre-beneficios-fiscais-mineracao-e-infraestrutura/"}
+ ],
+ agenda: [
+  {data:"2026-12-31", rotulo:"31 dez 2026", evento:"Prazo para fechar com a União a lista de ativos e assinar o contrato definitivo do Propag. Sem os 20%, o estado perde o juro real zero.", fonte:"O Fator", url:"https://ofator.com.br/informacao/divida-minas-uniao-propag/"},
+  {data:"2026-12-31", rotulo:"31 dez 2026", evento:"Prazo legal para federalização de estatais no Propag.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2025/10/13/divida-de-minas-com-a-uniao-veja-como-chegou-a-r-170-bilhoes"},
+  {data:"2027-01-06", rotulo:"6 jan 2027", evento:"Posse de Cleitinho Azevedo (Republicanos) no governo de Minas.", fonte:"BH 24 Horas", url:"https://bh24horas.com.br/politica/transicao-de-cleitinho-volta-a-negociar-adesao-de-minas-ao-propag-com-a-uniao/"},
+  {data:"2027-01", rotulo:"jan 2027", evento:"Parcela do Propag sobe para 40% da prestação cheia, cerca de R$ 212 milhões por mês.", fonte:"O Fator", url:"https://ofator.com.br/informacao/divida-minas-uniao-propag/"},
+  {data:"2030", rotulo:"2030", evento:"Estado passa a pagar a prestação integral, e o saldo adiado volta à conta.", fonte:"O Fator", url:"https://ofator.com.br/informacao/divida-minas-uniao-propag/"},
+  {data:"2026-12-15", rotulo:"15 dez 2026", evento:"Pagamento da 12ª parcela do Propag, de R$ 105,7 milhões.", fonte:"O Fator", url:"https://ofator.com.br/informacao/divida-minas-uniao-propag/"},
+  {data:"2026-12-09", rotulo:"9 dez 2026", evento:"ALMG aprova o teto de gastos em 2º turno.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/9/teto-de-gastos-e-aprovado-pelos-deputados-e-poe-limite-em-despesas-do-governo-cleitinho"}
+ ]
+};
+
+const MINERACAO = {
+ dossies: [
+  {id:"vale-ouro-preto", nome:"Vale e Ouro Preto: a conta da Mina de Fábrica", descricao:"Paralisação após o rompimento na Cava Área 18 (jan/2026), retomada da mina e a cobrança de compensação e CFEM pelo município."},
+  {id:"vale-do-litio", nome:"Vale do Lítio", descricao:"Investimentos em lítio no Vale do Jequitinhonha, promessas de desenvolvimento e a disputa por refino no país."},
+  {id:"terras-raras", nome:"Corrida pelas terras raras", descricao:"Licenciamento do Projeto Caldeira, em Caldas, e o avanço do capital estrangeiro na pesquisa de terras raras."},
+  {id:"crise-ferro", nome:"Crise do minério de ferro", descricao:"Queda de preço, cortes de operação e efeitos sobre emprego e arrecadação nas cidades mineradoras."},
+  {id:"barragens", nome:"Segurança de barragens", descricao:"Barragens em alerta ou emergência, fiscalização da ANM e o legado de Mariana e Brumadinho."}
+ ],
+ indicadores: [
+  {rotulo:"Barragens em alerta ou emergência em MG", valor:"7", detalhe:"Seis da Vale e uma da Topazio Imperial; Forquilha II e III, em Ouro Preto, em nível 2. No Brasil são 75.", fonte:"ANM, via Minera Brasil", url:"https://minerabrasil.com.br/sete-barragens-de-mineracao-em-minas-gerais-seguem-em-alerta-ou-emergencia-aponta-anm/2026/12/08/", periodo:"Boletim de 2 dez 2026"},
+  {rotulo:"CFEM distribuída no mês", valor:"R$ 424,4 mi", detalhe:"R$ 339,5 milhões para municípios e R$ 84,9 milhões para estados. Minas recebeu cerca de R$ 34 milhões.", fonte:"ANM, via Minera Brasil", url:"https://minerabrasil.com.br/minas-gerais-e-para-concentram-79-dos-repasses-estaduais-de-cfem/2026/12/14/", periodo:"Repasse de novembro de 2026"},
+  {rotulo:"Exportação de minério de ferro de MG", valor:"−15,1%", detalhe:"Queda em valor; em volume, −10,4%.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/crise-minerio-ferro-minas-gerais/", periodo:"Jan a nov 2026 contra 2025"},
+  {rotulo:"Exportação de ouro de MG", valor:"+41,4%", detalhe:"Alta em valor; em volume, +3,4%.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/crise-minerio-ferro-minas-gerais/", periodo:"Jan a nov 2026 contra 2025"}
+ ],
+ /* Mapa: x,y no desenho de Minas (1000 x 797), posições aproximadas. cfem em R$ milhões (2025). */
+ mapa: {w:1000, h:797, qf:[565,420,140,185], path:"M2.3 524.6 L6.3 466.4 L17.0 450.1 L43.2 433.5 L63.5 397.5 L110.1 389.9 L148.4 391.2 L185.3 364.6 L257.5 374.3 L299.7 367.6 L333.7 344.6 L335.7 308.4 L313.0 287.4 L348.3 244.5 L323.0 198.6 L337.7 157.0 L353.6 146.4 L380.2 140.1 L372.3 101.5 L373.6 82.8 L391.6 63.9 L408.2 66.2 L412.2 35.9 L431.1 54.9 L455.8 51.9 L450.1 87.2 L482.7 76.8 L506.0 60.5 L527.9 42.9 L559.2 30.6 L588.8 8.3 L654.0 8.3 L649.0 31.3 L664.3 48.2 L707.6 40.9 L759.8 71.9 L807.1 97.1 L833.0 91.8 L871.9 151.4 L906.5 149.4 L930.8 155.0 L947.8 161.7 L1000.0 196.9 L981.0 222.6 L962.7 237.5 L941.5 265.1 L930.5 289.4 L925.8 313.4 L935.8 330.0 L957.4 371.6 L916.8 366.3 L906.2 378.6 L880.9 384.9 L884.2 411.2 L889.2 434.1 L860.9 447.4 L875.9 465.4 L884.9 491.0 L862.3 523.6 L847.3 550.2 L836.7 574.2 L796.7 585.8 L798.4 612.1 L783.4 635.7 L758.2 674.3 L743.2 701.3 L683.3 733.5 L646.4 733.9 L591.5 741.2 L561.2 746.8 L526.9 758.8 L476.0 778.4 L456.1 771.8 L446.8 790.8 L432.5 792.1 L393.9 792.4 L385.2 776.8 L371.9 750.8 L376.6 725.2 L375.6 711.2 L388.6 669.0 L361.6 652.4 L341.3 636.4 L334.3 616.1 L329.3 599.8 L335.7 573.9 L329.7 543.9 L310.0 520.0 L288.8 520.6 L269.8 532.9 L256.8 535.9 L189.6 534.9 L187.0 557.2 L178.3 540.6 L162.7 546.2 L150.7 533.9 L143.0 516.6 L99.8 511.0 L52.6 497.0 L32.3 508.0 L2.3 524.6Z", bh:[618,531.6]},
+ municipios: [
+  {nome:"Conceição do Mato Dentro", x:667.5, y:452.1, cfem:424.9, part:"11,90%", barragens:0, conflito:""},
+  {nome:"Congonhas", x:621.7, y:586.2, cfem:344.6, part:"9,65%", barragens:0, conflito:"Atingida pelo rompimento na Cava Área 18 (jan/2026); negocia compensação com a Vale.", dossie:"vale-ouro-preto"},
+  {nome:"Nova Lima", x:625.4, y:538.7, cfem:302.4, part:"8,47%", barragens:0, conflito:""},
+  {nome:"Mariana", x:660.6, y:577.4, cfem:292.1, part:"8,18%", barragens:2, conflito:"Fundão (2015): Samarco condenada no TRF6 em set/2026; quantificação dos danos em Londres a partir de abr/2027.", dossie:"barragens"},
+  {nome:"Itabira", x:681.6, y:507.4, cfem:284.4, part:"7,96%", barragens:0, conflito:""},
+  {nome:"Itabirito", x:628.3, y:563.2, cfem:265.4, part:"7,43%", barragens:1, conflito:"Barragem Maravilhas II embargada desde agosto de 2026.", dossie:"barragens"},
+  {nome:"São Gonçalo do Rio Abaixo", x:668.2, y:525.4, cfem:245.6, part:"6,88%", barragens:0, conflito:""},
+  {nome:"Ouro Preto", x:652.7, y:577.9, cfem:174.0, part:"4,87%", barragens:4, conflito:"Cobra R$ 60 mi e mais de R$ 300 mi em CFEM da Vale pela Mina de Fábrica. Forquilha II e III em nível 2.", dossie:"vale-ouro-preto"},
+  {nome:"Paracatu", x:372.5, y:267.9, cfem:164.5, part:"4,61%", barragens:0, conflito:""},
+  {nome:"Barão de Cocais", x:657.1, y:535.9, cfem:127.8, part:"3,58%", barragens:0, conflito:""},
+  {nome:"Brumadinho", x:594.1, y:550.8, cfem:null, barragens:0, conflito:"Córrego do Feijão (2019): ação penal em instrução até maio de 2027.", dossie:"barragens"},
+  {nome:"Santana de Pirapama", x:614.3, y:444.3, cfem:null, barragens:0, conflito:"WL Mineração quer extrair manganês perto da Serra do Cipó; audiência na ALMG em 15/12/2026."},
+  {nome:"Caldas", x:395.6, y:706.3, cfem:null, barragens:0, conflito:"Projeto Caldeira (terras raras): TJMG derrubou cautelar do TCE-MG e a Feam retoma a licença.", dossie:"terras-raras"},
+  {nome:"Araçuaí e Itinga", x:799.7, y:254.0, cfem:null, barragens:0, conflito:"Sigma Lithium: atividades suspensas pela Feam e retomadas por TAC em ago/2026; nova expansão em 2027.", dossie:"vale-do-litio"}
+ ],
+ decide: [
+  {quando:"2026-05-06", onde:"Câmara", titulo:"Câmara aprova a Política Nacional de Minerais Críticos", texto:"PL 2.780/2024, relatado por Arnaldo Jardim, cria fundo de até R$ 5 bilhões e um conselho ligado à Presidência com poder sobre mudanças de controle de empresas. Num destaque que tentava retirar o § 2º do art. 3º, o plenário manteve o texto por 343 a 97.", fonte:"Câmara dos Deputados (dados abertos)", url:"https://dadosabertos.camara.leg.br/api/v2/votacoes/2447259-99"},
+  {quando:"2026-09-02", onde:"Senado", titulo:"Senado aprova sem mudanças, em votação simbólica", texto:"Relator Eduardo Braga (MDB-AM). O PL retirou dois destaques após acordo com o governo. Sancionada como Lei 15.506 em 16/09/2026.", fonte:"Agência Infra", url:"https://agenciainfra.com/blog/senado-aprova-pl-de-minerais-criticos-sem-alteracoes-texto-vai-a-sancao/"},
+  {quando:"2026-12-10", onde:"ALMG", titulo:"Rejeitos de mineração para recuperar áreas degradadas", texto:"PL 807/19, de Ione Pinheiro (União), aprovado em definitivo. Também proíbe guardar em Minas rejeitos perigosos de fora do estado. Vai à sanção.", fonte:"Jornal Voz Ativa", url:"https://jornalvozativa.com/noticias/almg-aprova-uso-rejeitos-mineracao-recuperar-areas-degradadas/"},
+  {quando:"2026-04-14", onde:"ALMG", titulo:"Barreiras de contenção sob licenciamento", texto:"PL 126/23, de Doutor Jean Freire (PT), põe na política de segurança de barragens as estruturas de contenção emergenciais, hoje feitas sem licença. Aprovado na CCJ; segue na Comissão de Meio Ambiente.", fonte:"Jornal Voz Ativa", url:"https://jornalvozativa.com/noticias/projeto-de-lei-atualiza-politica-estadual-de-seguranca-de-barragens-em-minas-gerais/"},
+  {quando:"2026-09-18", onde:"ALMG", titulo:"Taxa sobre ouro e nióbio e contribuição sobre minério bruto", texto:"Projetos do governador incluem ouro e nióbio na TRFM e criam contribuição de 1,65% sobre minério que deixa Minas sem industrialização. Em tramitação.", fonte:"Jornal MG", url:"https://jornalmg.com.br/politica/mateus-simoes-protocola-tres-projetos-de-lei-na-almg-sobre-beneficios-fiscais-mineracao-e-infraestrutura/"}
+ ],
+ votos: {
+  nota:"Votação do destaque sobre o § 2º do art. 3º do PL 2.780/2024, em 6/5/2026. “Sim” manteve o texto do relator. Lista dos deputados de Minas localizados nos dados abertos da Câmara; a busca pode não ter alcançado toda a bancada de 53.",
+  url:"https://dadosabertos.camara.leg.br/api/v2/votacoes/2447259-99/votos",
+  lista:[
+   ["Zé Vitor","PL","Não"],["Nikolas Ferreira","PL","Não"],["Ana Paula Leão","PP","Não"],["Dr. Frederico","PRD","Não"],
+   ["Greyce Elias","PL","Sim"],["Eros Biondini","PL","Sim"],["Rosângela Reis","PL","Sim"],["Mauricio do Vôlei","PL","Sim"],["Domingos Sávio","PL","Sim"],
+   ["Rogério Correia","PT","Sim"],["Reginaldo Lopes","PT","Sim"],["Odair Cunha","PT","Sim"],["Dandara","PT","Sim"],["Ana Pimentel","PT","Sim"],["Leonardo Monteiro","PT","Sim"],
+   ["Rodrigo de Castro","União","Sim"],["Zé Silva","União","Sim"],["Samuel Viana","União","Sim"],["Igor Timo","União","Sim"],
+   ["Newton Cardoso Jr","MDB","Sim"],["Hercílio Coelho Diniz","MDB","Sim"],["Stefano Aguiar","PSD","Sim"],["Ilacir Bicalho","Republicanos","Sim"],["Gilberto Abramo","Republicanos","Sim"],
+   ["Weliton Prado","Solidariedade","Sim"],["Vavá","Avante","Sim"],["André Janones","Rede","Sim"],["Nely Aquino","Podemos","Sim"],["Pedro Aihara","PP","Sim"],["Fred Costa","PRD","Sim"]
+  ]
+ },
+ doacoes: [
+  {doador:"Ana Cristina Cabral", vinculo:"CEO e cofundadora da Sigma Lithium (lítio, Vale do Jequitinhonha)", valor:"R$ 100 mil", para:"Mateus Simões (PSD), governador e candidato à reeleição", quando:"2026-09-01", obs:"Feita 11 dias depois do TAC que liberou a retomada das atividades da empresa. Ela diz que doou como pessoa física, de forma legal.", fonte:"O Tempo", url:"https://www.otempo.com.br/eleicoes/2026/governadores/2026/9/23/simoes-comenta-doacao-de-ceo-de-mineradora-para-campanha-se-fosse-ilicito-nao-seria-transparente"},
+  {doador:"Erasmo Carlos Battistella", vinculo:"Sócio da BCM Brasil Concessões e Mineração (pesquisa de lítio em Alagoas e terras raras no Paraná)", valor:"R$ 500 mil", para:"Lula (PT), candidato a presidente", quando:"2026", obs:"Maior doação de pessoa física da campanha.", fonte:"Observatório da Mineração, com dados do TSE", url:"https://observatoriodamineracao.com.br/empresario-com-projetos-de-litio-e-terras-raras-e-o-maior-doador-individual-das-campanhas-de-flavio-bolsonaro-e-lula/"},
+  {doador:"Erasmo Carlos Battistella", vinculo:"Sócio da BCM Brasil Concessões e Mineração", valor:"R$ 500 mil", para:"Flávio Bolsonaro (PL), candidato a presidente", quando:"2026", obs:"Maior aporte individual da campanha.", fonte:"Observatório da Mineração, com dados do TSE", url:"https://observatoriodamineracao.com.br/empresario-com-projetos-de-litio-e-terras-raras-e-o-maior-doador-individual-das-campanhas-de-flavio-bolsonaro-e-lula/"}
+ ],
+ licenciamento: [
+  {quando:"2026-12-18", fase:"Licença de Instalação", titulo:"Projeto Caldeira, terras raras em Caldas", texto:"Liminar do TJMG suspendeu a cautelar do TCE-MG e a Feam pode retomar a análise da licença da australiana Meteoric Resources.", fonte:"Brasil Mineral", url:"https://brasilmineral.com.br/noticias/meteoric-resources-tem-aval-para-dar-continuidade-ao-licenciamento-de-caldeira"},
+  {quando:"2026-12-15", fase:"Audiência pública na ALMG", titulo:"Manganês perto da Serra do Cipó", texto:"WL Mineração quer extrair 80 mil t/ano em Santana de Pirapama, com pilhas a 300 m de um afluente do rio Cipó. Teve pedidos negados em 2022 e 2024 e aprovado em 2025; a prefeitura diz que a licença não autoriza operar.", fonte:"Portal Carlos Souto", url:"https://www.portalcarlossouto.com.br/noticias/gerais/mineracao-na-serra-do-cipo-sera-tema-de-audiencia-publica/"},
+  {quando:"2026-11-12", fase:"Audiência pública da Feam", titulo:"Minério de ferro em Antônio Pereira, Ouro Preto", texto:"Leão de Ferro Mineração (processo 17527/2026, classe 2): lavra a céu aberto, pilhas de rejeito e tratamento a seco.", fonte:"Feam", url:"https://www.feam.br/w/feam-convoca-audi%C3%AAncia-p%C3%BAblica-sobre-empreendimento-de-minera%C3%A7%C3%A3o-em-ouro-preto"},
+  {quando:"2026-11-11", fase:"Regra estadual", titulo:"Nova lei amplia dispensas de licenciamento em MG", texto:"A Lei Geral do Licenciamento Ambiental amplia as hipóteses em que não é preciso licença. A Feam ainda não detalhou o efeito sobre a mineração.", fonte:"Feam", url:"https://feam.br/w/nova-lei-geral-do-licenciamento-ambiental-amplia-hip%C3%B3teses-de-dispensa-em-minas-gerais"},
+  {quando:"2026-08-21", fase:"TAC", titulo:"Sigma Lithium volta a operar após acordo", texto:"Termo de Ajustamento de Conduta permitiu a retomada integral das atividades em Grota do Cirilo, depois de suspensão parcial pela Feam.", fonte:"O Tempo", url:"https://www.otempo.com.br/eleicoes/2026/governadores/2026/9/23/simoes-comenta-doacao-de-ceo-de-mineradora-para-campanha-se-fosse-ilicito-nao-seria-transparente"},
+  {quando:"2026-12-15", fase:"Pedidos na ANM", titulo:"Alvarás de terras raras explodem no Nordeste", texto:"Estudo da ANM: 1.448 licenças de pesquisa na área da Sudene, alta de 382,7% desde 2023, 91,6% do investimento por estrangeiras.", fonte:"Movimento Econômico", url:"https://movimentoeconomico.com.br/mineracao/2026/12/16/mineradoras-estrangeiras-bancam-916-da-busca-por-terras-raras-na-area-da-sudene/"}
+ ],
+ agenda: [
+  {data:"2027-04", rotulo:"abr 2027", evento:"Começa em Londres a fase de quantificação dos danos de Mariana no processo contra a BHP, com cerca de 380 mil autores.", fonte:"IstoÉ Dinheiro", url:"https://istoedinheiro.com.br/julgamento-da-bhp-em-londres-por-desastre-de-mariana-e-adiado-para-abril-de-2027"},
+  {data:"2027-04-22", rotulo:"22 abr 2027", evento:"Entram em vigor dois artigos da Resolução ANM 220/2025, sobre estudos de inundação de barragens.", fonte:"Brasil Acadêmico", url:"https://blog.brasilacademico.com/2026/12/mariana-e-brumadinho-situacao-anos.html"},
+  {data:"2027-05-17", rotulo:"17 mai 2027", evento:"Fim previsto das 76 audiências de instrução da ação penal de Brumadinho. Depois, o juiz decide se os réus vão a júri.", fonte:"Brasil Acadêmico", url:"https://blog.brasilacademico.com/2026/12/mariana-e-brumadinho-situacao-anos.html"},
+  {data:"2027-08-02", rotulo:"2 ago 2027", evento:"Resolução ANM 220/2025 passa a valer por inteiro e revoga a Resolução 95.", fonte:"Brasil Acadêmico", url:"https://blog.brasilacademico.com/2026/12/mariana-e-brumadinho-situacao-anos.html"},
+  {data:"2027", rotulo:"2027", evento:"Sigma Lithium prevê retomar a segunda fase de expansão em Grota do Cirilo, de 330 mil para 580 mil t/ano.", fonte:"Brasil Mineral", url:"https://brasilmineral.com.br/noticias/sigma-lithium-renova-frota-de-equipamentos-e-anuncia-r-675-milhoes-para-vale-do-jequitinhonha"},
+  {data:"2026-12-15", rotulo:"15 dez 2026", evento:"Audiência na ALMG sobre a mineração de manganês na Serra do Cipó.", fonte:"Portal Carlos Souto", url:"https://www.portalcarlossouto.com.br/noticias/gerais/mineracao-na-serra-do-cipo-sera-tema-de-audiencia-publica/"},
+  {data:"2026-09-03", rotulo:"3 set 2026", evento:"TRF6 condena a Samarco e três ex-gerentes pelo rompimento de Fundão. Cabe recurso; Vale e BHP não estavam entre os condenados.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/trf6-condena-samarco-barragem-mariana/"}
+ ]
+};
+
+const CLEITINHO = {
+ cargo: "Governador eleito de Minas Gerais (Republicanos)",
+ eleicao: "Eleito no 1º turno com 55,4% dos votos válidos; diplomado pelo TRE em 16/12/2026",
+ posse: "2027-01-06",
+ vice: "Luís Eduardo Falcão (Republicanos)",
+ fonte: "Estado de Minas", url: "https://www.em.com.br/politica/2026/12/7556457-cleitinho-e-diplomado-governador-de-minas.html",
+ /* st: "ok" cumprida, "and" em andamento, "mud" mudou ou adiada, "nao" não cumprida (só após o prazo), "ini" ainda não começou */
+ promessas: [
+  {promessa:"Reduzir o IPVA", quando:"Campanha, out/2026", situacao:"Em 17/12 disse que manda o projeto à ALMG em 2027 e que a redução só valeria em 2028. Em 2027 o carro segue pagando 4%. O vice fala em começar por motos até 125 cc e carros mais baratos.", st:"mud", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/17/cleitinho-promete-enviar-projeto-para-reduzir-ipva-em-minas-em-2027-nao-vou-desistir", atualizado:"2026-12-17"},
+  {promessa:"Renegociar a dívida com a União como primeiro ato", quando:"Campanha, out/2026", situacao:"A transição negocia com AGU e Fazenda a lista de ativos do Propag, com prazo em 31/12. O vice diz que a via preferida é negociar com Lula e que a Justiça fica como alternativa.", st:"and", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/18/o-que-o-vice-de-cleitinho-planeja-para-os-100-primeiros-dias-de-governo-em-minas", atualizado:"2026-12-18"},
+  {promessa:"Criar uma secretaria anticorrupção", quando:"07/12/2026", situacao:"Cleitinho anunciou a pasta e convidou o irmão gêmeo, Gleidson Azevedo, para comandá-la. Em 18/12 o vice disse que o plano é dar mais autonomia à Controladoria-Geral do Estado, sem criar nova secretaria.", st:"mud", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/18/o-que-o-vice-de-cleitinho-planeja-para-os-100-primeiros-dias-de-governo-em-minas", atualizado:"2026-12-18"},
+  {promessa:"Montar um secretariado técnico", quando:"Campanha, out/2026", situacao:"Até 14/12, nove secretários e 13 nomes para polícias, estatais e órgãos foram anunciados. O secretariado completo está previsto para 23/12.", st:"and", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/14/secretariado-de-cleitinho-veja-quem-ja-foi-anunciado-para-o-governo-de-minas", atualizado:"2026-12-14"},
+  {promessa:"Cortar gastos da Cemig", quando:"17 e 18/12/2026", situacao:"Mandou cancelar um patrocínio de R$ 30 milhões ao Minascentro e fechar um restaurante de diretores (R$ 3 milhões por ano). O vice quer reduzir as diretorias de 18 para 11.", st:"and", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556479-cleitinho-anuncia-que-vai-decretar-calamidade-financeira-em-2027.html", atualizado:"2026-12-17"},
+  {promessa:"Decretar calamidade financeira", quando:"17/12/2026", situacao:"Anunciado para 2027. Depende da posse e de aprovação da Assembleia.", st:"ini", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556479-cleitinho-anuncia-que-vai-decretar-calamidade-financeira-em-2027.html", atualizado:"2026-12-17"},
+  {promessa:"Não atrasar salários de servidores", quando:"18/12/2026", situacao:"Promessa do vice para o mandato. A própria transição projeta risco de atraso a partir de 2028.", st:"ini", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/18/o-que-o-vice-de-cleitinho-planeja-para-os-100-primeiros-dias-de-governo-em-minas", atualizado:"2026-12-18"},
+  {promessa:"Recompor o efetivo e os salários das polícias e dos bombeiros", quando:"Campanha, out/2026", situacao:"O futuro secretário de Segurança diz que é prioridade, mas que concursos levam tempo e que reajustes dependem do caixa do estado.", st:"ini", fonte:"Patos Hoje", url:"https://patoshoje.com.br/noticias/futuro-secretario-de-seguranca-publica-de-mg-coronel-azevedo-fala-sobre-desafios-da-nova-gestao-98665.html", atualizado:"2026-12-04"},
+  {promessa:"Recuperar estradas estaduais e melhorar a saúde", quando:"Campanha, out/2026", situacao:"Nenhum plano com valores ou prazos divulgado até agora. Na Saúde, o secretário atual, Fábio Baccheretti, foi mantido.", st:"ini", fonte:"Metrópoles", url:"https://www.metropoles.com/minas-gerais/eleito-em-mg-cleitinho-reafirma-promessas-e-vai-procurar-adversarios", atualizado:"2026-12-14"},
+  {promessa:"Não mandar à Assembleia propostas que prejudiquem servidores", quando:"05/10/2026", situacao:"Ainda sem projetos enviados. Vale acompanhar o decreto de calamidade, o teto de gastos e o pente-fino na folha anunciados para 2027.", st:"ini", fonte:"O Tempo", url:"https://www.otempo.com.br/eleicoes/2026/governadores/2026/10/5/cleitinho-cita-renegociacao-da-divida-reducao-do-ipva-e-saude-como-prioridades-do-governo", atualizado:"2026-12-18"}
+ ],
+ equipe: {
+  nota: "Nomes anunciados até 14/12/2026. O secretariado completo deve sair em 23/12. Fonte: O Tempo.",
+  url: "https://www.otempo.com.br/politica/2026/12/14/secretariado-de-cleitinho-veja-quem-ja-foi-anunciado-para-o-governo-de-minas",
+  lista: [
+   ["Fazenda", "Pedro Meneguetti", "27/11"],
+   ["Planejamento e Gestão", "Vittorio Medioli", "13/11"],
+   ["Justiça e Segurança Pública", "Coronel Emerson Rocha de Azevedo", "27/11"],
+   ["Educação", "Maísa Cláudia de Mello", "10/12"],
+   ["Saúde", "Fábio Baccheretti (mantido)", "11/12"],
+   ["Desenvolvimento Econômico", "Thiago Toscano", "29/10"],
+   ["Cultura (a ser criada)", "Daiana Castilho Dias", "11/12"],
+   ["Turismo (a ser criada)", "Daniel Nepomuceno", "11/12"],
+   ["Esportes (a ser recriada)", "Sérgio Santos Rodrigues", "26/11"],
+   ["Advocacia-Geral do Estado", "Danilo Antônio de Souza Castro", "17/11"],
+   ["Polícia Militar", "Coronel Ralfe Veiga de Oliveira", "17/11"],
+   ["Polícia Civil", "Delegado Flávio Tadeu Destro", "26/11"],
+   ["Cemig", "Otto Levy", "01/12"],
+   ["Codemge", "Leonardo Bortoletto", "02/12"],
+   ["BDMG", "Thiago Lobato", "02/12"],
+   ["Detran-MG", "Marco Antônio Monteiro de Castro", "03/12"]
+  ]
+ },
+ agenda: [
+  {data:"2026-12-16", rotulo:"16/12/2026", evento:"Diplomação pelo TRE-MG.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556457-cleitinho-e-diplomado-governador-de-minas.html"},
+  {data:"2026-12-23", rotulo:"23/12/2026", evento:"Anúncio previsto do secretariado completo.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556479-cleitinho-anuncia-que-vai-decretar-calamidade-financeira-em-2027.html"},
+  {data:"2026-12-31", rotulo:"31/12/2026", evento:"Prazo para fechar com a União a lista de ativos do Propag.", fonte:"BH 24 Horas", url:"https://bh24horas.com.br/politica/transicao-de-cleitinho-volta-a-negociar-adesao-de-minas-ao-propag-com-a-uniao/"},
+  {data:"2027-01-06", rotulo:"06/01/2027", evento:"Posse. Cleitinho diz que a cerimônia será no Vale do Jequitinhonha.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556457-cleitinho-e-diplomado-governador-de-minas.html"},
+  {data:"2027-04", rotulo:"Abril de 2027", evento:"Fim dos 100 primeiros dias (por volta de 15/4, cálculo do observatório): prazo que o vice deu para o plano do IPVA e o pente-fino de gastos.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/18/o-que-o-vice-de-cleitinho-planeja-para-os-100-primeiros-dias-de-governo-em-minas"}
+ ]
+};
+
+const BOLSO = {
+ numeros: [
+  {rotulo:"Salário mínimo em 2027", valor:"R$ 1.743", detalhe:"Previsão: alta de 7,5% sobre os R$ 1.621 atuais, pela regra do INPC mais o PIB. O valor oficial depende de decreto.", fonte:"Agência Brasil", url:"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-minimo-deve-chegar-r-1743-em-2027", periodo:"A partir de 1º/1/2027"},
+  {rotulo:"IPVA de carro em Minas", valor:"4%", detalhe:"Motos pagam 2%; picapes cabine simples e vans, 3%. Carros com 20 anos ou mais são isentos (4,66 milhões de veículos).", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.12.15_IPVA_2027/", periodo:"2027"},
+  {rotulo:"Desconto máximo no IPVA", valor:"6%", detalhe:"3% na cota única mais 3% de Bom Pagador para quem quitou 2025 e 2026 em dia.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.12.15_IPVA_2027/", periodo:"2027"},
+  {rotulo:"Jornada máxima semanal", valor:"42 horas", detalhe:"Fim da escala 6x1 pela EC 141/2026, sem redução de salário. Cai para 40 horas em 16/12/2027.", fonte:"TV Sim", url:"https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/12/fim-escala-6x1-o-que-muda-para-trabalhadores", periodo:"Desde 16/12/2026"},
+  {rotulo:"Bolsa Família mínimo", valor:"R$ 600", detalhe:"Por família, mais R$ 150 por criança até 6 anos e R$ 50 por gestante, nutriz ou jovem de 7 a 17 anos. Sem reajuste confirmado para janeiro.", fonte:"Agência GBC", url:"https://agenciagbc.com/2026/12/19/beneficiarios-do-bolsa-familia-podem-esperar-ate-39-dias-pela-proxima-parcela-em-janeiro/", periodo:"Dezembro de 2026"},
+  {rotulo:"Bandeira da conta de luz", valor:"Verde", detalhe:"Sem cobrança extra em dezembro, o terceiro mês seguido. A CCEE não projeta bandeira paga em 2027, mas isso pode mudar.", fonte:"Agência Minas", url:"https://www.agenciaminas.mg.gov.br/noticia/bandeira-verde-em-dezembro-cemig-orienta-clientes-a-evitar-desperdicios-de-energia-no-fim-do-ano", periodo:"Dezembro de 2026"}
+ ],
+ agenda: [
+  {data:"2026-12-16", rotulo:"16/12/2026", evento:"Jornada máxima cai de 44 para 42 horas semanais.", fonte:"TV Sim", url:"https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/12/fim-escala-6x1-o-que-muda-para-trabalhadores"},
+  {data:"2027-01-01", rotulo:"01/01/2027", evento:"Novo salário mínimo, previsto em R$ 1.743 (depende de decreto).", fonte:"Agência Brasil", url:"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-minimo-deve-chegar-r-1743-em-2027"},
+  {data:"2027-01-04", rotulo:"04/01/2027", evento:"Bancos começam a aceitar o pagamento do IPVA 2027.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.12.15_IPVA_2027/"},
+  {data:"2027-01-18", rotulo:"18 a 29/01/2027", evento:"Bolsa Família de janeiro, pelo final do NIS (previsão; o calendário oficial ainda não saiu).", fonte:"Agência GBC", url:"https://agenciagbc.com/2026/12/19/beneficiarios-do-bolsa-familia-podem-esperar-ate-39-dias-pela-proxima-parcela-em-janeiro/"},
+  {data:"2027-02-15", rotulo:"15/02/2027", evento:"Começam os vencimentos do IPVA 2027, em cota única ou três parcelas, pelo final da placa.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.12.15_IPVA_2027/"},
+  {data:"2027-03-31", rotulo:"31/03/2027", evento:"Vence a taxa de licenciamento (TRLAV), de R$ 36,09.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.12.15_IPVA_2027/"},
+  {data:"2027-12-16", rotulo:"16/12/2027", evento:"Jornada máxima cai para 40 horas semanais.", fonte:"TV Sim", url:"https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/12/fim-escala-6x1-o-que-muda-para-trabalhadores"}
+ ]
+};
+
+const SEGURANCA = {
+ indicadores: [
+  {rotulo:"Homicídios em 2025", valor:"2.698", detalhe:"Taxa de 12,6 por 100 mil habitantes, entre as cinco menores do país. Eram 3.124 em 2024.", fonte:"Anuário do FBSP, via Estado de Minas", url:"https://www.em.com.br/gerais/2026/09/7499693-crime-organizado-muda-o-mapa-das-mortes-violentas-em-minas.html", periodo:"2025"},
+  {rotulo:"Mortes violentas intencionais", valor:"−14,2%", detalhe:"De 3.219 em 2024 para 2.770 em 2025. A queda nacional foi de 8,2%.", fonte:"Anuário do FBSP, via Estado de Minas", url:"https://www.em.com.br/gerais/2026/09/7499693-crime-organizado-muda-o-mapa-das-mortes-violentas-em-minas.html", periodo:"2025 sobre 2024"},
+  {rotulo:"Homicídios em 2026 no estado", valor:"−11,4%", detalhe:"1.135 de janeiro a julho, contra 1.281 no mesmo período de 2025.", fonte:"Crime Brasil, via Folha de Minas", url:"https://ofolhademinas.com.br/minas-reduz-homicidios-em-11-mas-belo-horizonte-e-contagem-registram-aumento/", periodo:"Jan a jul de 2026"},
+  {rotulo:"Homicídios em Contagem", valor:"+51,1%", detalhe:"De 45 para 68, o maior número para o período desde 2019. Em BH, alta de 12,5% (de 144 para 162).", fonte:"Crime Brasil, via Folha de Minas", url:"https://ofolhademinas.com.br/minas-reduz-homicidios-em-11-mas-belo-horizonte-e-contagem-registram-aumento/", periodo:"Jan a jul de 2026"},
+  {rotulo:"Cidade mais violenta", valor:"Araguari", detalhe:"38,9 mortes violentas por 100 mil habitantes. Especialistas ligam a violência no interior à expansão de facções.", fonte:"Anuário do FBSP, via Estado de Minas", url:"https://www.em.com.br/gerais/2026/09/7499693-crime-organizado-muda-o-mapa-das-mortes-violentas-em-minas.html", periodo:"2025"}
+ ],
+ decide: [
+  {quem:"Coronel Emerson Rocha de Azevedo", cargo:"Futuro secretário de Justiça e Segurança Pública", texto:"Cerca de 30 anos na PM. Aponta as facções e a falta de vagas no sistema prisional como maiores desafios e promete priorizar a recomposição do efetivo.", fonte:"Patos Hoje", url:"https://patoshoje.com.br/noticias/futuro-secretario-de-seguranca-publica-de-mg-coronel-azevedo-fala-sobre-desafios-da-nova-gestao-98665.html", quando:"2026-12-04"},
+  {quem:"Coronel Ralfe Veiga de Oliveira", cargo:"Futuro comandante-geral da PM", texto:"Anunciado com o coronel Israel Calixto como chefe do Estado-Maior.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/14/secretariado-de-cleitinho-veja-quem-ja-foi-anunciado-para-o-governo-de-minas", quando:"2026-11-17"},
+  {quem:"Delegado Flávio Tadeu Destro", cargo:"Futuro chefe da Polícia Civil", texto:"Terá Júlio Wilke como chefe-adjunto. O delegado César Colombari será secretário-adjunto de Segurança.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/14/secretariado-de-cleitinho-veja-quem-ja-foi-anunciado-para-o-governo-de-minas", quando:"2026-11-26"}
+ ]
+};
+
+const CORRUPCAO = {
+ /* st: "inv" investigação, "op" operação deflagrada, "den" denúncia apresentada, "reu" réus, "cond" condenação, "abs" absolvição ou arquivamento */
+ casos: [
+  {caso:"Intrafortis e Contrassabotagem (mineração na Serra do Curral e em Ouro Preto)", quem:"MPF (Gaeco-MPF/6ª Região)", acusacao:"Organização criminosa, corrupção, lavagem e obstrução de investigações. Entre os denunciados, um ex-deputado estadual e um delegado da PF, ex-superintendente em Minas. As defesas contestam.", estagio:"Denúncia apresentada contra 18 pessoas", st:"den", valor:"R$ 1,04 bi pedidos de reparação", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/mpf-minas-gerais-mineracao/", atualizado:"2026-12-03"},
+  {caso:"Órbita Oculta (licitações no Triângulo e no Alto Paranaíba)", quem:"MPMG e Polícia Civil", acusacao:"Fraude em licitações de prefeituras como Frutal, Itapagipe, Fronteira e Ibiá, falsidade ideológica e lavagem.", estagio:"Operação deflagrada; 28 mandados de busca e 1 prisão preventiva", st:"op", valor:"Até R$ 96,5 mi bloqueados", fonte:"Estado de Minas", url:"https://www.em.com.br/gerais/2026/12/7556875-operacao-mira-fraude-em-licitacoes-e-bloqueia-rs-965-mi-em-quatro-estados.html", atualizado:"2026-12-18"},
+  {caso:"Tratamento Fantasma (SUS em Uberlândia)", quem:"MPMG (Gaeco e Patrimônio Público)", acusacao:"Desvio do programa Tratamento Fora do Domicílio com pacientes falsos; segundo o MPMG, liderado por uma servidora municipal.", estagio:"2ª fase deflagrada; 5 prisões preventivas", st:"op", valor:"Mais de R$ 7 mi desviados, segundo o MPMG", fonte:"Estado de Minas", url:"https://www.em.com.br/gerais/2026/12/7556679-operacao-cumpre-mandados-por-desvio-de-rs-7-milhoes-da-saude-em-uberlandia.html", atualizado:"2026-12-18"}
+ ]
+};
+
+const IMPOSTOS = {
+ receitas: [
+  {rotulo:"Arrecadação do estado em 2026", valor:"R$ 98,5 bi", detalhe:"4% a mais que no mesmo período de 2025 (R$ 94,7 bi). Descontada a inflação, queda de cerca de 0,3%.", fonte:"SEF-MG, via Diário do Comércio", url:"https://diariodocomercio.com.br/economia/arrecadacao-minas-gerais-2026-crescimento-icms/", periodo:"Jan a out de 2026"},
+  {rotulo:"ICMS arrecadado", valor:"R$ 73,7 bi", detalhe:"Cerca de três quartos de tudo o que o estado arrecada. Alta nominal de 4,7%.", fonte:"SEF-MG, via Diário do Comércio", url:"https://diariodocomercio.com.br/economia/arrecadacao-minas-gerais-2026-crescimento-icms/", periodo:"Jan a out de 2026"},
+  {rotulo:"IPVA arrecadado", valor:"R$ 11,6 bi", detalhe:"Concentrado no começo do ano, quando vencem as parcelas. Para 2027, o estado prevê R$ 13,22 bi.", fonte:"SEF-MG, via Diário do Comércio", url:"https://diariodocomercio.com.br/economia/arrecadacao-minas-gerais-soma-r-80-bilhoes/", periodo:"Jan a ago de 2026"},
+  {rotulo:"Receita prevista para 2027", valor:"R$ 145 bi", detalhe:"Previsão do orçamento aprovado pela Assembleia. O ICMS responde por R$ 95,25 bi. Pela primeira vez aparece o IBS, o novo imposto da reforma tributária, com R$ 257,65 mi.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/almg-aprova-orcamento-minas-2027-deficit/", periodo:"Orçamento de 2027"}
+ ],
+ tributos: [
+  {nome:"ICMS", oque:"Imposto sobre a circulação de mercadorias e alguns serviços, como energia, combustível, telefonia e transporte.", paga:"Está embutido no preço de quase tudo que se compra. Quem recolhe é a empresa; quem paga é o consumidor.", destino:"25% vão para as prefeituras. Do que sobra ao estado e às cidades, 20% vão para o Fundeb, fundo da educação básica.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.10.08_balanco_Repasses_Municipios/index.html"},
+  {nome:"IPVA", oque:"Imposto anual sobre a propriedade de carros, motos e outros veículos.", paga:"O dono do veículo. Carros com 20 anos ou mais são isentos em Minas.", destino:"50% vão para a cidade onde o veículo está registrado. Também há desconto de 20% para o Fundeb.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.10.08_balanco_Repasses_Municipios/index.html"},
+  {nome:"ITCD", oque:"Imposto sobre herança e doação de bens e dinheiro.", paga:"Quem recebe a herança ou a doação.", destino:"Fica com o estado, com desconto de 20% para o Fundeb. Não tem parte das prefeituras.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.10.08_balanco_Repasses_Municipios/index.html"},
+  {nome:"IBS (a partir de 2027)", oque:"Novo imposto da reforma tributária, que vai substituir o ICMS e o ISS aos poucos até 2033.", paga:"Também vai embutido no preço, como o ICMS.", destino:"Dividido entre estados e municípios por um comitê nacional. Em 2027 o valor ainda é pequeno, de teste.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/almg-aprova-orcamento-minas-2027-deficit/"}
+ ],
+ aplicacao: [
+  {rotulo:"Saúde (mínimo de 12%)", valor:"14,4% ou 11,5%", detalhe:"14,4% pelo valor empenhado (reservado para gastar). Pelo valor liquidado (serviço entregue), 11,5%, e o próprio relatório marca “limite não cumprido” até agosto. A conta fecha no fim do ano.", fonte:"SEF-MG, RREO do 4º bimestre", url:"https://www.fazenda.mg.gov.br/export/sites/fazenda/governo/contadoria_geral/lrf/2026/4-bimestre/anexo12.pdf", periodo:"Jan a ago de 2026"},
+  {rotulo:"Educação (mínimo de 25%)", valor:"24,67% ou 25,01%", detalhe:"24,67% pela metodologia do Tesouro Nacional, abaixo do mínimo; 25,01% pela do Tribunal de Contas do Estado, acima. A diferença está no que cada um aceita contar como gasto em educação.", fonte:"SEF-MG, RREO do 4º bimestre", url:"https://www.fazenda.mg.gov.br/export/sites/fazenda/governo/contadoria_geral/lrf/2026/4-bimestre/anexo8.pdf", periodo:"Jan a ago de 2026"},
+  {rotulo:"Pessoal no orçamento de 2027", valor:"54,1%", detalhe:"Salários, aposentadorias e encargos são a maior despesa do estado, com alta prevista de 4,7%.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/almg-aprova-orcamento-minas-2027-deficit/", periodo:"Orçamento de 2027"},
+  {rotulo:"Juros e amortização da dívida", valor:"+20,5%", detalhe:"Alta prevista para 2027 no pagamento da dívida, sobretudo com a União. Veja a aba Dívida de Minas.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/almg-aprova-orcamento-minas-2027-deficit/", periodo:"Orçamento de 2027"},
+  {rotulo:"Déficit previsto para 2027", valor:"R$ 9,68 bi", detalhe:"O estado prevê gastar R$ 154,68 bi e arrecadar cerca de R$ 145 bi. A Assembleia cortou R$ 815 mi de despesas duplicadas no DER antes de aprovar.", fonte:"O Fator", url:"https://ofator.com.br/informacao/assembleia-aprova-orcamento-de-mg-para-2027-e-valida-mudanca-que-faz-deficit-cair-quase-r-1-bi/", periodo:"Aprovado em 16/12/2026"}
+ ],
+ cidades: {
+  texto: "Parte do imposto pago em Minas nem passa pelo governo do estado: vai direto às prefeituras. São 25% do ICMS, divididos pelos critérios da tabela abaixo, e 50% do IPVA, que vai para a cidade onde o veículo está registrado. O repasse do ICMS é semanal, com base no que foi arrecadado na semana anterior. Antes de chegar à prefeitura, 20% ficam retidos para o Fundeb, fundo que volta às redes de ensino pelo número de alunos.",
+  kpis: [
+   {rotulo:"Repasse bruto às prefeituras", valor:"R$ 16,64 bi", detalhe:"Soma da parte das cidades no ICMS (25%) e no IPVA (50%).", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.10.08_balanco_Repasses_Municipios/index.html", periodo:"1º semestre de 2026"},
+   {rotulo:"Retido para o Fundeb", valor:"R$ 3,33 bi", detalhe:"Volta às redes municipais e estadual de ensino básico, pelo número de matrículas. Há ainda R$ 117,8 mi retidos para a saúde.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.10.08_balanco_Repasses_Municipios/index.html", periodo:"1º semestre de 2026"},
+   {rotulo:"Repasse líquido às prefeituras", valor:"R$ 13,19 bi", detalhe:"O que de fato caiu no caixa dos 853 municípios.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.10.08_balanco_Repasses_Municipios/index.html", periodo:"1º semestre de 2026"},
+   {rotulo:"Maiores fatias do ICMS", valor:"Betim 7,3%", detalhe:"Betim, com a refinaria, recebe a maior fatia. Uberlândia (5,7%) e Belo Horizonte (5,6%) vêm depois. Uma liminar obrigou o estado a recalcular os índices a favor de Uberlândia, o que tira um pouco de todas as outras cidades.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/sef-mg-icms-uberlandia/", periodo:"Índices de 2025"}
+  ],
+  criterios: [
+   {criterio:"Valor Adicionado Fiscal (VAF)", peso:"75%", explica:"O movimento econômico da cidade: quanto mais indústria, comércio e serviço, maior a fatia. Por isso cidades com refinaria, montadora ou mina recebem muito."},
+   {criterio:"Educação", peso:"10%", explica:"Desempenho, rendimento e atendimento escolar da rede municipal, e a gestão das escolas."},
+   {criterio:"Mínimo per capita", peso:"3,75%", explica:"Garante um valor mínimo por habitante às cidades que receberiam pouco."},
+   {criterio:"População dos 50 maiores municípios", peso:"2%", explica:"Parcela extra para as cidades mais populosas."},
+   {criterio:"ICMS Solidário", peso:"1,89%", explica:"Distribuído pela população, para reduzir a distância entre cidades ricas e pobres."},
+   {criterio:"Cota mínima", peso:"1,5%", explica:"Parte igual para todos os 853 municípios."},
+   {criterio:"Meio ambiente", peso:"1,1%", explica:"Áreas de conservação e saneamento (tratamento de lixo e esgoto)."},
+   {criterio:"Área, produção de alimentos e patrimônio cultural", peso:"1% cada", explica:"Tamanho do território, agricultura familiar e preservação do patrimônio histórico."},
+   {criterio:"Penitenciárias, esportes e turismo", peso:"0,5% cada", explica:"Cidades que abrigam presídios e que investem em esporte e turismo."},
+   {criterio:"Recursos hídricos e municípios mineradores", peso:"0,25% e 0,01%", explica:"Cidades com área alagada por usinas e cidades com mineração."}
+  ],
+  fonte:"Lei 18.030/2009, Anexo I", url:"https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/leis/2009/l18030_2009.html"
+ }
+};
+
+const LAVRAS = {
+ /* st da pauta: "tram" em tramitação, "vista" pedido de vista, "apr" aprovado, "vetd" veto derrubado, "arq" arquivado ou veto mantido */
+ quem: "Prefeita: Jussara Menicucci. Presidente da Câmara em 2026: Bira Rocha; a partir de 2/1/2027: Gil do Itirapuan (PSD).",
+ pauta: [
+  {projeto:"Orçamento de 2027", autor:"Prefeitura", oque:"Lei do orçamento do município. Emenda de Zé Cherem remaneja R$ 5 milhões, ligados no debate ao piso das auxiliares de creche; outras reforçam o Conselho Municipal de Saúde.", st:"apr", situacao:"Aprovado em 2º turno em 14/12", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
+  {projeto:"Planta Genérica de Valores (PL 33/2026)", autor:"Prefeitura", oque:"Atualiza o valor dos imóveis que serve de base para o IPTU.", st:"tram", situacao:"Saiu da pauta após emenda da CCJ; aguarda parecer da Comissão de Finanças desde 15/12", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
+  {projeto:"Critérios de avaliação de imóveis (PL 29/2026)", autor:"Prefeitura", oque:"Regras para calcular o valor dos imóveis no IPTU.", st:"vista", situacao:"Pedido de vista em 14/12, com prazo até 21/12", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
+  {projeto:"Regularização de construções (PLC 5/2026)", autor:"Prefeitura, com emendas de Ana Paula (Delegada), Jaqueline Fráguas e Rose Oliveira", oque:"Regulariza imóveis construídos fora das regras. As emendas isentam de taxas famílias de baixa renda do CadÚnico e permitem parcelar multas em até 24 vezes.", st:"tram", situacao:"Em tramitação", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
+  {projeto:"Fundo de bolsas de estudo FMIQE (PL 46/2026)", autor:"João Paulo Felizardo", oque:"Cria um fundo municipal para bolsas educacionais.", st:"tram", situacao:"Em tramitação", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
+  {projeto:"Isenção de IPTU no Nova Era II e III (PLL 32/2025)", autor:"Legislativo", oque:"Isenta e perdoa o IPTU de moradores atingidos por enchente e pela queda de uma ponte ainda não totalmente refeita.", st:"vetd", situacao:"Veto da prefeita derrubado por 15 a 1 em 7/12", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/camara-analisa-e-derruba-veto-e-faz-homenagem-a-padre-da-matriz-de-santana", atualizado:"2026-12-08"},
+  {projeto:"Passagem Integração no ônibus (PLL 03/2026)", autor:"Jaqueline Fráguas, com emenda de Zé Cherem", oque:"Permitiria trocar de linha em até 120 minutos pagando uma só passagem.", st:"arq", situacao:"Veto da prefeita mantido: 8 votos para derrubar, mas eram precisos 9. Projeto arquivado; a tarifa segue em R$ 5,00", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/mesmo-com-maioria-dos-vereadores-contra-veto-da-prefeita-prevalece-e-derruba-projeto-de-integracao-no-transporte-coletivo", atualizado:"2026-11-24"}
+ ],
+ demandas: [
+  {titulo:"Comércio do centro pede plano contra a queda nas vendas", texto:"Em audiência pedida por João Paulo Felizardo, lojistas relataram a pior fase em dez anos, com aluguéis de R$ 8 mil a R$ 10 mil por 50 m² no centro. A CDL levou 11 propostas. A Prefeitura anunciou o programa Lavras de Oportunidades, com um centro de compras para ambulantes em 2027. Nova audiência em 26/1.", quem:"Comerciantes e CDL", quando:"2026-12-15", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-comercio-relata-queda-de-vendas.html"},
+  {titulo:"Moradores do Nova Era querem isenção do IPTU", texto:"Bairros atingidos por enchente e pela queda de uma ponte pediram alívio no imposto. A prefeita vetou; a Câmara derrubou o veto por 15 a 1.", quem:"Moradores do Nova Era II e III", quando:"2026-12-07", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/camara-analisa-e-derruba-veto-e-faz-homenagem-a-padre-da-matriz-de-santana"},
+  {titulo:"Integração no transporte coletivo", texto:"A proposta de pagar uma só passagem para trocar de linha teve maioria na Câmara, mas não os 9 votos para derrubar o veto da prefeita. Para voltar, precisa de um novo projeto.", quem:"Usuários de ônibus", quando:"2026-11-24", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/mesmo-com-maioria-dos-vereadores-contra-veto-da-prefeita-prevalece-e-derruba-projeto-de-integracao-no-transporte-coletivo"},
+  {titulo:"Cratera na Rua Benedito Valadares", texto:"O asfalto cedeu perto da esquina com a Rua Saturnino de Pádua e prendeu a roda de um carro. A suspeita é de vazamento na rede de esgoto. A reportagem não traz resposta da Prefeitura ou da Copasa.", quem:"Moradores e motoristas do centro", quando:"2026-12-15", fonte:"Jornal de Lavras", url:"https://www.jornaldelavras.com.br/index.php?p=10&tc=4&c=39926&catn=1"},
+  {titulo:"Melhorias no Bairro Niterói e na “pontinha”", texto:"A prefeita e uma vereadora de Ribeirão Vermelho pediram ao DER, por ofício, obras de infraestrutura e segurança viária na divisa entre as cidades. Não há prazo nem resposta do DER.", quem:"Moradores do Bairro Niterói", quando:"2026-12-15", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-e-ribeirao-vermelho-jussara-e.html"}
+ ],
+ prefeitura: {
+  nota: "Atos, anúncios e disputas da Prefeitura Municipal de Lavras, comandada pela prefeita Jussara Menicucci.",
+  lista: [
+   {titulo:"Nova empresa de água e esgoto: Consórcio Lavras Saneamento", texto:"Único concorrente, o consórcio liderado pela Sanea promete R$ 257 milhões em investimentos em 35 anos, tarifa 7,5% menor que a da Copasa e pagará R$ 121,9 milhões de outorga à cidade. A Copasa segue operando até a transição.", quando:"2026-11-16", fonte:"O Fator", url:"https://ofator.com.br/informacao/comissao-da-prefeitura-de-lavras-da-aval-para-contratacao-de-nova-concessionaria-de-saneamento/"},
+   {titulo:"Prefeitura contesta indenização de R$ 150 milhões à Copasa", texto:"A Prefeitura diz que o valor devido à Copasa pelos investimentos não amortizados é menor, mas não divulgou o próprio cálculo. Por ordem do STF, o TJMG terá de decidir de novo levando a indenização em conta.", quando:"2026-12-16", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-prefeitura-contesta-indenizacao.html"},
+   {titulo:"Câmara devolve R$ 3,27 milhões ao caixa da Prefeitura", texto:"Sobra do repasse anual e rendimentos de aplicações voltaram ao Executivo no dia do pagamento do 13º dos servidores. A Câmara não disse onde o dinheiro deve ser usado.", quando:"2026-12-18", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/camara-de-lavras-devolve-mais-de-r-3-2-milhoes-ao-municipio"},
+   {titulo:"Selo Prata por políticas para a primeira infância", texto:"O Ministério Público de Minas premiou Lavras pelo plano municipal para crianças de zero a seis anos. 284 cidades mineiras foram reconhecidas.", quando:"2026-12-09", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-recebe-selo-prata-por-politicas.html"}
+  ]
+ },
+ agenda: [
+  {data:"2026-12-21", rotulo:"21 dez 2026", evento:"Vence o pedido de vista do projeto que muda os critérios de avaliação de imóveis para o IPTU (PL 29/2026).", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html"},
+  {data:"2027-01-02", rotulo:"2 jan 2027", evento:"Posse da nova Mesa Diretora da Câmara, presidida por Gil do Itirapuan (PSD).", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/vereador-gil-do-itirapuan-assume.html"},
+  {data:"2027-01-26", rotulo:"26 jan 2027", evento:"Nova audiência pública sobre o comércio, às 18h30, na Câmara, para apresentar um plano de ação com metas.", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-comercio-relata-queda-de-vendas.html"}
+ ]
+};
+
+const EDICOES = [
+{
+ data: "2026-12-20",
+ cleitinho: {
+  manchete: "Diplomado, Cleitinho anuncia calamidade financeira e adia o IPVA mais barato para 2028",
+  resumo: "A pouco mais de duas semanas da posse, o governador eleito diz que vai decretar calamidade financeira, manda cortar gastos da Cemig e admite que a redução do IPVA, sua principal bandeira, só deve valer em 2028. A promessa de uma secretaria anticorrupção virou reforço da Controladoria.",
+  itens: [
+   {tag:"Anúncios", titulo:"Cleitinho vai decretar calamidade financeira em 2027", resumo:"A medida, que precisa passar pela Assembleia, suspende prazos da Lei de Responsabilidade Fiscal para gastos com pessoal e dívida. Ele cita a dívida de mais de R$ 200 bilhões e o déficit de R$ 9,7 bilhões previsto para 2027.", angulo:"A calamidade dá fôlego ao novo governo, mas também afrouxa os freios que a lei impõe a qualquer governante.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556479-cleitinho-anuncia-que-vai-decretar-calamidade-financeira-em-2027.html", data:"2026-12-17"},
+   {tag:"Mudou de posição", titulo:"Redução do IPVA fica para 2028", resumo:"O projeto vai à ALMG em 2027, mas o imposto de 2027 não muda. Em outubro, Cleitinho não apoiou o projeto de Mateus Simões que reduziria o IPVA já em 2027.", angulo:"A bandeira mais popular da campanha esbarra no caixa; a dúvida é se o adiamento é prudência fiscal ou cálculo político.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/17/cleitinho-promete-enviar-projeto-para-reduzir-ipva-em-minas-em-2027-nao-vou-desistir", data:"2026-12-17"},
+   {tag:"Anúncios", titulo:"Vice apresenta plano para os 100 primeiros dias", resumo:"Pente-fino em gastos e estatais, Cemig de 18 para 11 diretorias, auditoria da folha e dos benefícios fiscais, energia solar em prédios públicos e um plano de redução gradual do IPVA, a começar por motos até 125 cc.", angulo:"Cortes na máquina rendem aplauso; o teste vem quando o pente-fino chegar à folha dos servidores.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/18/o-que-o-vice-de-cleitinho-planeja-para-os-100-primeiros-dias-de-governo-em-minas", data:"2026-12-18"},
+   {tag:"Mudou de posição", titulo:"Secretaria anticorrupção com o irmão no comando", resumo:"Em 7/12, Cleitinho anunciou uma secretaria para fiscalizar o próprio governo e convidou o irmão gêmeo, Gleidson Azevedo, para chefiá-la. Onze dias depois, o vice falou em reforçar a Controladoria-Geral do Estado em vez de criar a pasta.", angulo:"Combater corrupção com um parente no comando do órgão de controle levanta a pergunta que a mudança de plano ainda não respondeu.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7550300-cleitinho-anuncia-criacao-de-secretaria-anticorrupcao-e-convida-irmao.html", data:"2026-12-07"},
+   {tag:"Atos e decisões", titulo:"Diplomado pelo TRE, Cleitinho marca posse no Jequitinhonha", resumo:"A diplomação foi em 16/12, com o vice Luís Eduardo Falcão. A posse é em 6 de janeiro, e ele diz que a cerimônia será no Vale do Jequitinhonha, a região mais pobre do estado.", angulo:"Posse longe do Palácio é gesto simbólico; o Jequitinhonha vai cobrar mais que símbolos.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556457-cleitinho-e-diplomado-governador-de-minas.html", data:"2026-12-17"},
+   {tag:"Equipe", titulo:"Secretariado tem nove secretários e mantém o titular da Saúde", resumo:"Já foram anunciados nomes para Fazenda, Planejamento, Segurança, Educação, Saúde e três pastas a criar ou recriar (Cultura, Turismo e Esportes). Casa Civil, Governo e Meio Ambiente seguem sem nome oficial.", angulo:"Criar secretarias enquanto prega corte de gastos é uma tensão que a oposição deve explorar.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/14/secretariado-de-cleitinho-veja-quem-ja-foi-anunciado-para-o-governo-de-minas", data:"2026-12-14"}
+  ]
+ },
+ bolso: {
+  manchete: "IPVA 2027 começa a vencer em fevereiro e salário mínimo deve ir a R$ 1.743",
+  resumo: "O calendário do IPVA mantém a alíquota de 4% para carros e desconto de até 6%. O salário mínimo deve subir 7,5% em janeiro, a jornada máxima já caiu para 42 horas e o Bolsa Família de janeiro pode demorar até 39 dias.",
+  itens: [
+   {tag:"Impostos", titulo:"IPVA 2027 vence a partir de 15 de fevereiro", resumo:"Dá para pagar em cota única, com 3% de desconto, ou em três parcelas. Quem quitou 2025 e 2026 em dia ganha mais 3%. Carros com 20 anos ou mais são isentos, e o estado prevê arrecadar R$ 13,22 bilhões, 9,6% a mais que em 2026.", angulo:"A arrecadação sobe mesmo sem mudar a alíquota: a redução prometida pelo novo governo só viria em 2028.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.12.15_IPVA_2027/", data:"2026-12-15"},
+   {tag:"Renda e trabalho", titulo:"Salário mínimo deve chegar a R$ 1.743 em janeiro", resumo:"A alta prevista é de 7,5%, ou R$ 122, pela regra que soma o INPC (4,89%) ao crescimento do PIB de dois anos antes. O valor ainda depende de decreto presidencial.", angulo:"Ganho real do mínimo mexe com aposentadorias e com o caixa de prefeituras pequenas, onde ele é a base da folha.", fonte:"Agência Brasil", url:"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/salario-minimo-deve-chegar-r-1743-em-2027", data:"2026-12-18"},
+   {tag:"Renda e trabalho", titulo:"Fim da escala 6x1: jornada máxima cai para 42 horas", resumo:"Desde 16/12, a semana tem no máximo 42 horas, com dois dias de descanso e sem corte de salário. Em dezembro de 2027 cai para 40 horas. Servidores públicos dependem de lei própria.", angulo:"Os dois campos disputam a paternidade da mudança; o comércio mineiro diz que vai sentir no custo.", fonte:"TV Sim", url:"https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/12/fim-escala-6x1-o-que-muda-para-trabalhadores", data:"2026-12-12"},
+   {tag:"Benefícios", titulo:"Bolsa Família de janeiro pode levar até 39 dias", resumo:"Como dezembro foi pago no dia 10 para todos, quem recebe no fim do calendário pode esperar até 18 a 29 de janeiro. As datas ainda são previsão, e não há reajuste confirmado.", angulo:"Antecipar pagamento em dezembro alivia as festas e aperta o começo do ano.", fonte:"Agência GBC", url:"https://agenciagbc.com/2026/12/19/beneficiarios-do-bolsa-familia-podem-esperar-ate-39-dias-pela-proxima-parcela-em-janeiro/", data:"2026-12-19"},
+   {tag:"Contas da casa", titulo:"Conta de luz segue sem taxa extra em dezembro", resumo:"A Aneel manteve a bandeira verde pelo terceiro mês seguido, por causa das chuvas. A Cemig recomenda o chuveiro no modo verão e o ar-condicionado entre 23 e 24 °C.", angulo:"A bandeira verde não baixa a tarifa: só evita a cobrança extra.", fonte:"Agência Minas", url:"https://www.agenciaminas.mg.gov.br/noticia/bandeira-verde-em-dezembro-cemig-orienta-clientes-a-evitar-desperdicios-de-energia-no-fim-do-ano", data:"2026-11-30"}
+  ]
+ },
+ seguranca: {
+  manchete: "MPMG mira dinheiro do Comando Vermelho e PRF apreende 2,8 toneladas de maconha em Betim",
+  resumo: "As operações da semana miram o braço financeiro das facções, que especialistas apontam como motor da violência no interior. O futuro secretário de Segurança diz que o combate às facções e a falta de vagas nos presídios serão as prioridades.",
+  itens: [
+   {tag:"Crime organizado", titulo:"Operação Casa de Eli bloqueia R$ 8,47 milhões ligados ao Comando Vermelho", resumo:"O MPMG e a PM cumpriram 12 mandados de busca em Juiz de Fora. Segundo a investigação, a cúpula da facção usaria igrejas, açougues e negócios com gado e cavalos de raça para lavar dinheiro em Minas e no Espírito Santo.", angulo:"Seguir o dinheiro das facções é a estratégia que especialistas defendem; o resultado se mede nas condenações, não nas buscas.", fonte:"BH 24 Horas", url:"https://www.sistemampa.com.br/noticias/bh-24-horas/operacao-casa-de-eli-apura-lavagem-de-dinheiro-ligada-ao-comando-vermelho-em-minas-gerais-e-no-espirito-santo/", data:"2026-12-19"},
+   {tag:"Operações", titulo:"2,8 toneladas de maconha escondidas em carreta na BR-262", resumo:"PRF, Gaeco e PM pararam a carreta em Betim e acharam a droga entre ferragens, com uma pistola de numeração raspada. O motorista, de 47 anos, disse que receberia R$ 15 mil pelo frete.", angulo:"Apreensões recordes mostram a rota, mas o motorista preso raramente leva a quem manda.", fonte:"Portal G37", url:"https://portalg37.com.br/policia/megaoperacao-da-prf-gaeco-e-pm-apreende-28-toneladas-de-maconha-e-pistola-em-carreta-na-br-262-em-minas-gerais/", data:"2026-12-18"},
+   {tag:"Política de segurança", titulo:"Futuro secretário põe facções e presídios no topo da lista", resumo:"O coronel Emerson Rocha de Azevedo diz que vai priorizar o trabalho integrado das polícias, mais vagas no sistema prisional e a recomposição do efetivo. Reajustes, segundo ele, dependem do caixa do estado.", angulo:"Recompor salários das polícias foi promessa de campanha; o decreto de calamidade anunciado pelo governador torna a conta mais difícil.", fonte:"Patos Hoje", url:"https://patoshoje.com.br/noticias/futuro-secretario-de-seguranca-publica-de-mg-coronel-azevedo-fala-sobre-desafios-da-nova-gestao-98665.html", data:"2026-12-04"},
+   {tag:"Indicadores", titulo:"Homicídios caem em Minas, mas sobem em BH e Contagem", resumo:"De janeiro a julho, o estado teve 11,4% menos homicídios que em 2025. Em Belo Horizonte a alta foi de 12,5% e em Contagem, de 51,1%, o pior número desde 2019.", angulo:"A média estadual boa esconde a piora na região metropolitana, onde mora quase um quarto dos mineiros.", fonte:"Folha de Minas", url:"https://ofolhademinas.com.br/minas-reduz-homicidios-em-11-mas-belo-horizonte-e-contagem-registram-aumento/", data:"2026-10-21"}
+  ]
+ },
+ corrupcao: {
+  manchete: "Operações em Uberlândia e no Triângulo miram desvio na saúde e fraude em licitações",
+  resumo: "Em dois dias, o MPMG foi às ruas contra um suposto desvio de R$ 7 milhões do SUS em Uberlândia e contra fraudes em licitações de prefeituras do Triângulo, com até R$ 96,5 milhões bloqueados. No caso da mineração na Serra do Curral, a denúncia do MPF aguarda a Justiça Federal.",
+  itens: [
+   {tag:"Saúde", titulo:"Operação apura desvio de R$ 7 milhões do SUS em Uberlândia", resumo:"Segundo o MPMG, uma servidora municipal liderava um esquema que incluía pessoas que não eram pacientes no programa Tratamento Fora do Domicílio. Foram 5 prisões preventivas e 12 buscas. A prefeitura abriu auditoria.", angulo:"Programa pequeno e pouco fiscalizado, dinheiro de paciente pobre: é onde o desvio costuma passar despercebido.", fonte:"Estado de Minas", url:"https://www.em.com.br/gerais/2026/12/7556679-operacao-cumpre-mandados-por-desvio-de-rs-7-milhoes-da-saude-em-uberlandia.html", data:"2026-12-18"},
+   {tag:"Prefeituras e licitações", titulo:"Órbita Oculta bloqueia até R$ 96,5 milhões por fraude em licitações", resumo:"MPMG e Polícia Civil cumpriram 28 mandados em 12 cidades de quatro estados. A suspeita é de fraude em licitações de prefeituras como Frutal, Itapagipe, Fronteira e Ibiá. Um suposto líder teve prisão preventiva decretada.", angulo:"Fraude em licitação de cidade pequena raramente vira escândalo estadual, mas soma valores de grande obra.", fonte:"Estado de Minas", url:"https://www.em.com.br/gerais/2026/12/7556875-operacao-mira-fraude-em-licitacoes-e-bloqueia-rs-965-mi-em-quatro-estados.html", data:"2026-12-18"},
+   {tag:"Mineração", titulo:"MPF denuncia 18 pessoas por corrupção e espionagem ligada à mineração", resumo:"As denúncias das operações Intrafortis e Contrassabotagem falam em suborno para acelerar licenças na Semad e espionagem de testemunhas e juízes. Entre os acusados estão um ex-deputado estadual e um delegado da PF. As defesas contestam, e a Justiça ainda não decidiu se aceita.", angulo:"O caso junta os dois eixos do observatório: mineração e Estado, e mostra o custo de um licenciamento que depende de quem conhece quem.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/mpf-minas-gerais-mineracao/", data:"2026-12-03"}
+  ]
+ },
+ lavras: {
+  manchete: "Câmara de Lavras fecha o ano com IPTU pendente, orçamento aprovado e comércio pedindo socorro",
+  resumo: "A Câmara fechou o ano sem votar a nova Planta Genérica do IPTU, mas aprovou o orçamento de 2027 e derrubou o veto da prefeita à isenção de IPTU no Nova Era. Lojistas do centro relataram a pior fase em dez anos, e a Prefeitura briga com a Copasa pelo valor da indenização do saneamento.",
+  itens: [
+   {tag:"Câmara", titulo:"Câmara fecha 2026 com IPTU pendente e orçamento de 2027 aprovado", resumo:"A nova Planta Genérica de Valores, base do IPTU, saiu da pauta depois de emenda da CCJ, e o projeto dos critérios de avaliação teve pedido de vista. O orçamento passou em 2º turno com emenda de R$ 5 milhões ligada ao piso das auxiliares de creche.", angulo:"Mexer no IPTU é impopular em qualquer cidade; empurrar a votação também empurra a decisão sobre quem paga mais.", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", data:"2026-12-19"},
+   {tag:"Demandas da população", titulo:"Comerciantes relatam queda de vendas e aluguéis altos", resumo:"Em audiência pedida pelo vereador João Paulo Felizardo, lojistas falaram na pior fase em dez anos e em aluguéis de até R$ 10 mil por 50 m². A CDL apresentou 11 propostas, e a Prefeitura anunciou o programa Lavras de Oportunidades. Nova reunião em 26 de janeiro.", angulo:"Comércio de rua contra vendas online: o que a prefeitura pode fazer além de ouvir?", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-comercio-relata-queda-de-vendas.html", data:"2026-12-15"},
+   {tag:"Prefeitura", titulo:"Prefeitura contesta indenização de R$ 150 milhões à Copasa", resumo:"A Prefeitura diz que deve menos à Copasa pelos investimentos não amortizados, sem divulgar o próprio número. O novo consórcio, liderado pela Sanea, promete R$ 257 milhões em investimentos e tarifa 7,5% menor.", angulo:"A troca da Copasa por empresa privada só fecha a conta se a indenização não comer a outorga de R$ 121,9 milhões.", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-prefeitura-contesta-indenizacao.html", data:"2026-12-16"},
+   {tag:"Câmara", titulo:"Câmara devolve R$ 3,27 milhões à Prefeitura", resumo:"A sobra do repasse e os rendimentos de aplicações voltaram ao caixa do município no dia do pagamento do 13º dos servidores. O presidente Bira Rocha diz que a Câmara cortou custos sem cortar investimento.", angulo:"Devolver sobra é gesto de economia; a pergunta é se o repasse anual à Câmara não está acima do necessário.", fonte:"Jornal de Lavras", url:"https://www.jornaldelavras.com.br/index.php?p=10&tc=4&c=39949&catn=1", data:"2026-12-18"},
+   {tag:"Serviços e obras", titulo:"Cratera abre na Rua Benedito Valadares", resumo:"O asfalto cedeu perto da esquina com a Rua Saturnino de Pádua e prendeu a roda de um carro. A suspeita é de vazamento na rede de esgoto.", angulo:"Buraco de esgoto em plena transição da Copasa: quem responde pelo conserto?", fonte:"Jornal de Lavras", url:"https://www.jornaldelavras.com.br/index.php?p=10&tc=4&c=39926&catn=1", data:"2026-12-15"},
+   {tag:"Câmara", titulo:"Vereadores derrubam veto e garantem isenção de IPTU no Nova Era", resumo:"Por 15 a 1, a Câmara derrubou o veto da prefeita ao projeto que isenta e perdoa o IPTU de moradores do Nova Era II e III, atingidos por enchente e pela queda de uma ponte.", angulo:"Placar folgado contra a prefeita mostra que a base do governo na Câmara tem limites quando o tema é o bolso do eleitor.", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/camara-analisa-e-derruba-veto-e-faz-homenagem-a-padre-da-matriz-de-santana", data:"2026-12-08"}
+  ]
+ },
+ impostos: {
+  manchete: "Minas aprova orçamento de 2027 com R$ 9,7 bilhões a mais de gasto do que de receita",
+  resumo: "A Assembleia aprovou em 16 de dezembro um orçamento que prevê arrecadar cerca de R$ 145 bilhões e gastar R$ 154,7 bilhões. A arrecadação cresce no papel, mas, descontada a inflação, ficou praticamente parada em 2026. Pessoal e dívida são as despesas que mais pesam.",
+  itens: [
+   {tag:"Orçamento", titulo:"Assembleia aprova orçamento de 2027 com déficit de R$ 9,68 bilhões", resumo:"A Comissão de Fiscalização Financeira achou recursos duplicados para o DER e cortou R$ 815 milhões, o que baixou o déficit de R$ 10,5 bi. O texto vai à sanção do governador. Pessoal é 54% da despesa, e o gasto com a dívida sobe 20,5%.", angulo:"Quem assina o orçamento é o governo que sai; quem vai executá-lo, ou decretar calamidade sobre ele, é o que entra.", fonte:"O Fator", url:"https://ofator.com.br/informacao/assembleia-aprova-orcamento-de-mg-para-2027-e-valida-mudanca-que-faz-deficit-cair-quase-r-1-bi/", data:"2026-12-16"},
+   {tag:"Arrecadação", titulo:"IPVA 2027 deve render R$ 13,22 bilhões, metade para as prefeituras", resumo:"A previsão é 9,6% maior que a de 2026, sem mudança nas alíquotas. Metade do valor vai para a cidade onde cada veículo está registrado.", angulo:"Corte de IPVA, se vier, tira dinheiro também das prefeituras, não só do estado.", fonte:"SEF-MG", url:"https://www.fazenda.mg.gov.br/noticias/2026/2026.12.15_IPVA_2027/", data:"2026-12-15"},
+   {tag:"Cidades", titulo:"Liminar obriga Fazenda a refazer a divisão do ICMS a favor de Uberlândia", resumo:"A Justiça mandou incluir o IPI no cálculo do valor adicionado de Uberlândia desde 2022. A SEF recalculou os índices de 2024 e 2025. Como o bolo é fixo em 25% do ICMS, Belo Horizonte, Betim, Contagem e as demais cidades perdem um pouco. A decisão é provisória.", angulo:"Na divisão do ICMS, o que uma cidade ganha outra perde: briga de prefeitura é jogo de soma zero.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/sef-mg-icms-uberlandia/", data:"2026-11-24"},
+   {tag:"Arrecadação", titulo:"Arrecadação chega a R$ 98,5 bilhões até outubro, mas não vence a inflação", resumo:"O ICMS respondeu por R$ 73,67 bilhões, cerca de três quartos do total. A alta nominal foi de 4%; descontada a inflação, houve leve queda de 0,32%.", angulo:"Receita parada com despesa subindo é a conta que explica o déficit de 2027.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/arrecadacao-minas-gerais-2026-crescimento-icms/", data:"2026-11-18"}
+  ]
+ },
+ divida: {
+  manchete: "Dívida de Minas passa de R$ 188 bilhões e o prazo dos ativos vence em dez dias",
+  resumo: "Mesmo com as parcelas em dia, a correção fez a dívida com a União subir R$ 9,5 bilhões desde a adesão ao Propag. O estado tem até 31 de dezembro para fechar quais ativos a União aceita, e o governo eleito de Cleitinho já fala em auditoria e não descarta a Justiça.",
+  itens: [
+   {tag:"Contas do estado", titulo:"Dívida com a União dobra desde 2019 e passa de R$ 188 bilhões", resumo:"Boletim da Fazenda mostra R$ 188,2 bilhões devidos à União em novembro, ante R$ 94 bilhões em 2019. A dívida total do estado é de R$ 208,9 bilhões, e a União já responde por 90,1% dela.", angulo:"Cada governo culpa o anterior; os números mostram um problema que atravessa gestões de partidos diferentes.", fonte:"TV Sim", url:"https://tvsimbrasil.com.br/mg/minas-gerais/politica/noticia/2026/12/07/divida-minas-uniao-sobe-100-por-cento-188-bilhoes", data:"2026-12-07"},
+   {tag:"Negociação com a União", titulo:"Correção supera parcelas e dívida sobe R$ 9,5 bilhões no Propag", resumo:"Em novembro, a atualização pelo IPCA somou R$ 1,5 bilhão enquanto a parcela paga foi de R$ 105,9 milhões: R$ 14,50 de correção para cada R$ 1 pago. A parcela sobe para cerca de R$ 212 milhões em janeiro.", angulo:"O alívio de curto prazo empurra a conta para 2030, quando outro governo vai pagá-la.", fonte:"O Fator", url:"https://ofator.com.br/informacao/divida-minas-uniao-propag/", data:"2026-12-17"},
+   {tag:"Negociação com a União", titulo:"Governo Cleitinho não descarta ir à Justiça contra o pagamento", resumo:"O vice eleito, Luís Eduardo Falcão, diz que a via preferida é negociar com Lula, mas que a equipe avalia auditar os valores cobrados e discutir a Lei Kandir. A transição projeta déficit de R$ 45 bilhões em quatro anos.", angulo:"Um governador de oposição ao PT que negocia com Lula: pragmatismo ou contradição com a própria base?", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/18/governo-cleitinho-nao-descarta-recorrer-a-justica-para-interromper-pagamento-da-divida-de-minas", data:"2026-12-18"},
+   {tag:"Contas do estado", titulo:"Transição estima rombo de até R$ 14 bilhões em 2027", resumo:"O orçamento aprovado prevê déficit de R$ 9,7 bilhões, mas a equipe do governo eleito fala em até R$ 14 bilhões e alerta para risco de atraso de salários a partir de 2028.", angulo:"Diagnóstico pessimista no início do mandato também é estratégia política para justificar cortes.", fonte:"Estado de Minas", url:"https://www.em.com.br/politica/2026/12/7556784-equipe-de-cleitinho-estima-rombo-de-ate-rs-14-bilhoes-em-minas-em-2027.html", data:"2026-12-18"},
+   {tag:"Mineração e dívida", titulo:"ANM valida R$ 18,86 bilhões em CFEM futura para abater a dívida", resumo:"A agência aprovou por unanimidade a projeção dos royalties de mineração de Minas de 2027 a 2055, que o estado quer usar no Propag. A ANM avisa que só analisou a metodologia e que os valores podem variar.", angulo:"Hipotecar royalties de três décadas resolve hoje e tira receita de governos futuros.", fonte:"Click Petróleo e Gás", url:"https://clickpetroleoegas.com.br/anm-aprova-projecao-mineira-de-r-18-86-bilhoes-em-cfem-ate-2055-para-embasar-a-negociacao-da-divida-com-a-uniao-btl96", data:"2026-12-16"},
+   {tag:"Negociação com a União", titulo:"Aneel valida R$ 5,6 bilhões de hidrelétricas, com ressalvas sobre Itaipu", resumo:"A agência validou a metodologia dos royalties de hidrelétricas oferecidos por Minas, mas fez ressalvas a R$ 883,8 milhões de Itaipu, que dependem do tratado com o Paraguai. Ainda falta parecer do Ministério de Minas e Energia.", angulo:"A cada ativo validado com ressalva, cresce a dúvida se Minas chega aos 20% exigidos.", fonte:"O Fator", url:"https://ofator.com.br/informacao/aneel-aprova-royalties-hidreletricas-itaipu-minas-propag-divida-uniao/", data:"2026-12-08"},
+   {tag:"Assembleia e Congresso", titulo:"ALMG aprova teto de gastos, última peça do pacote do Propag", resumo:"O teto limita à inflação as despesas primárias de todos os Poderes, inclusive reajustes de servidores. Base e oposição votaram a favor. O texto vai à sanção.", angulo:"Unanimidade rara: a oposição de esquerda votou com o governo para não perder o acordo da dívida.", fonte:"O Tempo", url:"https://www.otempo.com.br/politica/2026/12/9/teto-de-gastos-e-aprovado-pelos-deputados-e-poe-limite-em-despesas-do-governo-cleitinho", data:"2026-12-09"},
+   {tag:"Negociação com a União", titulo:"Transição retoma negociação dos ativos com AGU e Fazenda", resumo:"A meta é abater 20% da dívida, cerca de R$ 38 bilhões, com bens e recebíveis até 31 de dezembro. A União ainda não disse quais itens aceita.", angulo:"Dez dias para fechar um acordo que se arrasta há um ano.", fonte:"BH 24 Horas", url:"https://bh24horas.com.br/politica/transicao-de-cleitinho-volta-a-negociar-adesao-de-minas-ao-propag-com-a-uniao/", data:"2026-12-09"}
+  ]
+ },
+ mineracao: {
+  manchete: "Minas cobra a Vale enquanto o ferro perde fôlego e o lítio avança",
+  resumo: "Ouro Preto e a AMIG pedem R$ 60 milhões à Vale pela paralisação da Mina de Fábrica, a crise de preço do minério de ferro já fecha operações no estado e o Vale do Jequitinhonha recebe novos investimentos em lítio. Na Justiça, o projeto de terras raras de Caldas volta a andar.",
+  itens: [
+   {tag:"Política e regulação", dossie:"vale-ouro-preto", titulo:"AMIG e Ouro Preto cobram R$ 60 milhões da Vale", resumo:"A Vale retomou a Mina de Fábrica sem compensar Ouro Preto pelas perdas da paralisação após o rompimento na Cava Área 18, em janeiro. O município também cobra mais de R$ 300 milhões em CFEM e reclama que Congonhas, atingida pelo mesmo desastre, avançou mais nas negociações.", angulo:"Prefeituras mineradoras contra a maior empresa do estado: tensão entre arrecadação local e poder de barganha da mineradora.", fonte:"Brasil Mineral", url:"https://brasilmineral.com.br/noticias/amig-brasil-cobra-r-60-milhoes-da-vale-para-reparar-ouro-preto", data:"2026-12-18"},
+   {tag:"Minerais críticos", dossie:"terras-raras", titulo:"TJMG libera licenciamento de terras raras em Caldas", resumo:"Liminar do Tribunal de Justiça suspendeu a cautelar do TCE-MG e permite que a Feam retome a análise da Licença de Instalação do Projeto Caldeira, da australiana Meteoric Resources.", angulo:"Disputa entre órgãos de controle e o licenciamento estadual num projeto estrangeiro de mineral estratégico.", fonte:"Brasil Mineral", url:"https://brasilmineral.com.br/noticias/meteoric-resources-tem-aval-para-dar-continuidade-ao-licenciamento-de-caldeira", data:"2026-12-18"},
+   {tag:"Minerais críticos", dossie:"vale-do-litio", titulo:"Sigma Lithium anuncia R$ 675 milhões no Vale do Jequitinhonha", resumo:"A empresa recebeu 15 caminhões fora de estrada da chinesa SANY em Grota do Cirilo. A segunda fase, que leva a capacidade de 330 mil para 580 mil toneladas por ano de concentrado de lítio, deve ser retomada em 2027.", angulo:"O “Vale do Lítio” como vitrine de desenvolvimento numa das regiões mais pobres de Minas.", fonte:"Brasil Mineral", url:"https://brasilmineral.com.br/noticias/sigma-lithium-renova-frota-de-equipamentos-e-anuncia-r-675-milhoes-para-vale-do-jequitinhonha", data:"2026-12-18"},
+   {tag:"Minerais críticos", dossie:"vale-do-litio", titulo:"ABDI estuda refinaria de lítio no Jequitinhonha", resumo:"A ABDI contratou o CETEM para estudar uma refinaria de lítio na região e mapear plantas químicas capazes de produzir materiais para baterias, inclusive de terras raras. A ABIQUIM entra por protocolo de intenções.", angulo:"Sai da exportação de concentrado para o refino no país? É a velha pergunta da industrialização com recurso mineral.", fonte:"Brasil Mineral", url:"https://brasilmineral.com.br/noticias/parceria-quer-ampliar-processamento-de-litio-e-terras-raras-para-baterias", data:"2026-12-18"},
+   {tag:"Mercado", dossie:"crise-ferro", titulo:"Crise do minério de ferro pode levar a novos cortes em Minas", resumo:"Cortes e paralisações já atingem cerca de seis associadas do Sindiextra, como Usiminas, CSN Mineração e Itaminas. De janeiro a novembro, a exportação de minério de ferro do estado caiu 15,1% em valor, enquanto a de ouro subiu 41,4%.", angulo:"Queda de preço vira desemprego e menos CFEM nas cidades mineradoras.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/crise-minerio-ferro-minas-gerais/", data:"2026-12-10"},
+   {tag:"Política e regulação", titulo:"MG e Pará ficam com 79% da CFEM estadual de novembro", resumo:"A ANM distribuiu R$ 424,4 milhões em royalties de mineração: R$ 84,9 milhões a estados e R$ 339,5 milhões a municípios. Minas recebeu cerca de R$ 34 milhões; Canaã dos Carajás (PA) lidera entre os municípios.", angulo:"Quem fica com a renda mineral: estado, município ou União.", fonte:"Minera Brasil", url:"https://minerabrasil.com.br/minas-gerais-e-para-concentram-79-dos-repasses-estaduais-de-cfem/2026/12/14/", data:"2026-12-14"},
+   {tag:"Minerais críticos", dossie:"terras-raras", titulo:"Estrangeiras bancam 91,6% da pesquisa de terras raras no Nordeste", resumo:"Estudo da ANM mostra que mineradoras estrangeiras responderam por R$ 79,55 milhões da pesquisa na área da Sudene em 2025. A Bahia concentra um terço dos alvarás do país, e os pedidos na região cresceram 382,7% desde 2023.", angulo:"Soberania mineral contra capital externo: tema que divide esquerda e direita de formas inesperadas.", fonte:"Movimento Econômico", url:"https://movimentoeconomico.com.br/mineracao/2026/12/16/mineradoras-estrangeiras-bancam-916-da-busca-por-terras-raras-na-area-da-sudene/", data:"2026-12-16"},
+   {tag:"Barragens e meio ambiente", dossie:"barragens", titulo:"Sete barragens em Minas seguem em alerta ou emergência", resumo:"Boletim da ANM aponta seis barragens da Vale e uma da Topazio Imperial nessa situação. As mais críticas, Forquilha II e III, em Ouro Preto, estão em nível 2. No país são 75, ante 77 no mês anterior.", angulo:"Quase oito anos depois de Brumadinho, a fiscalização de barragens segue como pauta permanente.", fonte:"Minera Brasil", url:"https://minerabrasil.com.br/sete-barragens-de-mineracao-em-minas-gerais-seguem-em-alerta-ou-emergencia-aponta-anm/2026/12/08/", data:"2026-12-08"},
+   {tag:"Barragens e meio ambiente", dossie:"barragens", titulo:"Samarco reaproveita 15 milhões de toneladas de estéril", resumo:"Desde a volta das operações em 2020, a Samarco vendeu 11,8 milhões de toneladas de estéril do Complexo de Germano e usou 3,2 milhões nas próprias usinas, reduzindo a necessidade de novas pilhas.", angulo:"A empresa do desastre de Mariana tenta reconstruir a imagem com economia circular.", fonte:"Brasil Mineral", url:"https://brasilmineral.com.br/noticias/samarco-aproveita-15-milhoes-de-toneladas-de-esteril-de-germano", data:"2026-12-18"}
+  ]
+ }
+}
+];
+
+{
+ const $ = id => document.getElementById(id);
+ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const dia = s => { const [y,m,d] = String(s).split("-").map(Number); return new Date(y, (m||1)-1, d||1); };
+ const longa = s => dia(s).toLocaleDateString("pt-BR", {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+ const curta = s => /^\d{4}-\d{2}-\d{2}$/.test(s) ? dia(s).toLocaleDateString("pt-BR", {day:"2-digit", month:"2-digit", year:"2-digit"}) : String(s);
+ const url = u => /^https?:\/\//.test(u||"") ? u : "";
+ const a = (u, t) => url(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);
+ const src = (f, u) => f ? `<span class="src">Fonte: ${a(u, f)}</span>` : "";
+ const hoje = new Date(); hoje.setHours(0,0,0,0);
+ const fim = s => { const p = String(s).split("-").map(Number); return p.length===3 ? new Date(p[0],p[1]-1,p[2]) : p.length===2 ? new Date(p[0],p[1],0) : new Date(p[0],11,31); };
+ let ed = 0;
+ const DIVS = [
+  {k:"lavras", p:"l", nome:"Lavras em Foco", kick:"Lavras em Foco"},
+  {k:"cleitinho", p:"c", nome:"De Olho no Cleitinho", kick:"De Olho no Cleitinho"},
+  {k:"impostos", p:"i", nome:"Para onde vai o seu imposto", kick:"Receitas e gastos de Minas"},
+  {k:"bolso", p:"b", nome:"No seu bolso", kick:"No seu bolso"},
+  {k:"divida", p:"d", nome:"Dívida", kick:"Dívida pública de Minas"},
+  {k:"seguranca", p:"s", nome:"Segurança", kick:"Segurança pública"},
+  {k:"corrupcao", p:"x", nome:"Corrupção", kick:"Corrupção"},
+  {k:"mineracao", p:"m", nome:"Mineração", kick:"Mineração"}
+ ];
+ const tag = Object.fromEntries(DIVS.map(D => [D.k, "Todas"]));
+
+ /* ---------- notícias ---------- */
+ function noticias(k, p){
+  const E = EDICOES[ed], D = DIVS.find(x => x.k === k);
+  const e = E[k] || {manchete: D.kick, resumo: "Esta edição é anterior à criação desta seção. Volte à edição mais recente no Arquivo.", itens: []};
+  $(p+"-kick").textContent = D.kick + " · " + (ed ? "edição de " : "edição de hoje, ") + longa(E.data);
+  $(p+"-head").textContent = e.manchete;
+  $(p+"-lead").textContent = e.resumo;
+  const tags = [...new Set(e.itens.map(i => i.tag))];
+  if (tag[k] !== "Todas" && !tags.includes(tag[k])) tag[k] = "Todas";
+  $(p+"-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "Selecionadas e resumidas esta manhã, com link para a fonte original.";
+  $(p+"-tags").innerHTML = ["Todas", ...tags].map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tag[k]}">${esc(t)}</button>`).join("");
+  $(p+"-list").innerHTML = e.itens.filter(i => tag[k]==="Todas" || i.tag===tag[k]).map(i => `<article>
+   <span class="tag">${esc(i.tag)}</span>
+   <h3>${a(i.url, i.titulo)}</h3>
+   <p>${esc(i.resumo)}</p>
+   <span class="src">${esc(i.fonte)} · ${esc(curta(i.data))}</span>
+   ${i.angulo ? `<p class="ang">Ângulo: ${esc(i.angulo)}</p>` : ""}
+  </article>`).join("");
+ }
+
+ const kpis = L => L.map(x => `<div class="kpi"><b>${esc(x.valor)}</b><span>${esc(x.rotulo)}</span><p>${esc(x.detalhe)}</p><span class="src">${a(x.url, x.fonte)} · ${esc(x.periodo)}</span></div>`).join("");
+ const cards = (L, head) => L.map(x => `<div>${head ? `<span class="when">${esc(head(x))}</span>` : ""}<h3>${esc(x.titulo)}</h3><p>${esc(x.texto)}</p>${src(x.fonte, x.url)}</div>`).join("");
+ const agenda = L => [...L].sort((x, y) => {
+   const px = fim(x.data) < hoje, py = fim(y.data) < hoje;
+   return px !== py ? (px ? 1 : -1) : (px ? fim(y.data) - fim(x.data) : fim(x.data) - fim(y.data));
+  }).map(x => `<li class="${fim(x.data) < hoje ? "past" : ""}"><span class="d">${esc(x.rotulo)}${fim(x.data) < hoje ? "<small>já passou</small>" : ""}</span><div><p>${esc(x.evento)}</p>${src(x.fonte, x.url)}</div></li>`).join("");
+
+ /* ---------- dívida ---------- */
+ function divida(){
+  const H = DIVIDA.historico, mx = Math.max(...H.map(h => h.valor));
+  $("d-chart").innerHTML = H.map((h, n) => `<div class="bar"><span>${h.ano}</span><i class="${n===H.length-1?"hi":""}" style="width:${(h.valor/mx*100).toFixed(1)}%"></i><span>${h.valor.toLocaleString("pt-BR")}</span></div>`).join("");
+  const P = DIVIDA.painel;
+  $("d-meta").innerHTML = P.slice(0,3).map(x => `<span><b>${esc(x.valor)}</b>${esc(x.rotulo)}</span>`).join("");
+  $("d-kpis").innerHTML = kpis(P);
+  const c = DIVIDA.correcao, cm = Math.max(c.correcao, c.cheia, c.paga);
+  $("d-cmp").innerHTML = [["Correção da dívida no mês", c.correcao, "r"], ["Prestação cheia", c.cheia, ""], ["Parcela efetivamente paga", c.paga, ""]]
+   .map(([l, v, cl]) => `<div><span>${esc(l)}: <b>R$ ${v.toLocaleString("pt-BR")} mi</b></span><i class="${cl}" style="width:${Math.max(1.5, v/cm*100).toFixed(1)}%"></i></div>`).join("");
+  $("d-steps").innerHTML = DIVIDA.escada.map(s => `<div><b>${s.pct}%</b><i class="${s.est?"e":""}" style="height:${s.pct}%"></i><span>${esc(s.ano)}</span></div>`).join("");
+  $("d-tl").innerHTML = H.map(h => `<li><span class="y">${h.ano}</span><div><span class="v"><i style="width:${(h.valor/mx*160).toFixed(0)}px"></i>R$ ${h.valor.toLocaleString("pt-BR")} bi</span>${esc(h.fato)}</div></li>`).join("");
+  $("d-ativossub").textContent = DIVIDA.meta;
+  const stl = {ok:"Resolvido", pend:"Em análise", fora:"Fora da conta"};
+  $("d-ativtab").innerHTML = `<thead><tr><th>Ativo</th><th>Valor</th><th>Situação</th><th>Fonte</th></tr></thead><tbody>` + DIVIDA.ativos.map(x => `<tr><td><b>${esc(x.ativo)}</b></td><td>${esc(x.valor)}</td><td><span class="st ${x.st}">${stl[x.st]}</span> ${esc(x.situacao)}</td><td>${a(x.url, x.fonte)}</td></tr>`).join("") + `</tbody>`;
+  $("d-dec").innerHTML = cards([...DIVIDA.decide].sort((x, y) => dia(y.quando) - dia(x.quando)), x => `${x.onde} · ${curta(x.quando)}`);
+  $("d-ctr").innerHTML = cards(DIVIDA.contrapartidas);
+  $("d-min").innerHTML = cards(DIVIDA.mineracao);
+  $("d-ag").innerHTML = agenda(DIVIDA.agenda);
+ }
+
+ /* ---------- mineração ---------- */
+ let sel = -1;
+ function mapa(){
+  const M = MINERACAO.mapa, L = MINERACAO.municipios, [qx, qy, qw, qh] = M.qf;
+  const mxc = Math.max(...L.map(m => m.cfem || 0));
+  const dots = (k) => L.map((m, n) => {
+   const r = (m.cfem ? 5 + 9*Math.sqrt(m.cfem/mxc) : 6) * k;
+   const inQ = m.x>=qx && m.x<=qx+qw && m.y>=qy && m.y<=qy+qh;
+   const lab = (k<1 || !inQ) ? `<text x="${m.x}" y="${m.y + 4*k}" font-size="${11*k}" text-anchor="middle" class="${m.cfem?"w":""}">${n+1}</text>` : "";
+   return `<circle data-n="${n}" class="${m.cfem?"":"c"}${n===sel?" on":""}" cx="${m.x}" cy="${m.y}" r="${r}" stroke-width="${2*k}"><title>${esc(m.nome)}</title></circle>${lab}`;
+  }).join("");
+  const uf = $("mapa-uf");
+  uf.setAttribute("viewBox", `0 0 ${M.w} ${M.h}`);
+  uf.innerHTML = `<path class="uf" d="${M.path}"/><rect class="box" x="${qx}" y="${qy}" width="${qw}" height="${qh}"/>${dots(1.6)}`;
+  /* no mapa do estado, mostra número só fora do Quadrilátero */
+  const qf = $("mapa-qf");
+  qf.setAttribute("viewBox", `${qx} ${qy} ${qw} ${qh}`);
+  qf.innerHTML = `<path class="uf" d="${M.path}" stroke-width="0.6"/><rect x="${M.bh[0]-2}" y="${M.bh[1]-2}" width="4" height="4" fill="var(--ink)"/><text x="${M.bh[0]-4}" y="${M.bh[1]+1.5}" font-size="4.5" text-anchor="end" style="font-weight:600">BH</text>` +
+   L.map((m, n) => { const r = m.cfem ? 2.2 + 3.2*Math.sqrt(m.cfem/mxc) : 2.6; return `<circle data-n="${n}" class="${m.cfem?"":"c"}${n===sel?" on":""}" cx="${m.x}" cy="${m.y}" r="${r}" stroke-width="0.7"><title>${esc(m.nome)}</title></circle><text x="${m.x}" y="${m.y+1.4}" font-size="${m.cfem?3.6:3.4}" text-anchor="middle" class="${m.cfem?"w":""}">${n+1}</text>`; }).join("");
+  $("mun").innerHTML = `<thead><tr><th>Município</th><th>CFEM 2025</th><th>Barragens em alerta</th><th>Conflito em curso</th></tr></thead><tbody>` + L.map((m, n) => `<tr data-n="${n}" class="${n===sel?"on":""}" tabindex="0"><td><span class="num ${m.cfem?"":"c"}">${n+1}</span><b>${esc(m.nome)}</b></td><td>${m.cfem ? `<span class="cb"><i style="width:${(m.cfem/mxc*80).toFixed(0)}px"></i>R$ ${m.cfem.toLocaleString("pt-BR",{minimumFractionDigits:1})} mi · ${esc(m.part)}</span>` : "fora do top 10"}</td><td>${m.barragens || "–"}</td><td>${esc(m.conflito) || "–"}</td></tr>`).join("") + `</tbody>`;
+ }
+ function pick(n){ sel = (sel === n ? -1 : n); mapa(); }
+ for (const id of ["mapa-uf", "mapa-qf", "mun"]) {
+  $(id).addEventListener("click", ev => { const t = ev.target.closest("[data-n]"); if (t) pick(+t.dataset.n); });
+ }
+ $("mun").addEventListener("keydown", ev => { const t = ev.target.closest("tr[data-n]"); if (t && (ev.key==="Enter" || ev.key===" ")) { ev.preventDefault(); pick(+t.dataset.n); } });
+
+ function todos(k){ const seen = new Set(), out = []; for (const E of EDICOES) for (const i of (E[k]?.itens||[])) if (!seen.has(i.url)) { seen.add(i.url); out.push(i); } return out; }
+
+ function mineracao(){
+  const I = MINERACAO.indicadores;
+  $("m-meta").innerHTML = I.slice(0,3).map(x => `<span><b>${esc(x.valor)}</b>${esc(x.rotulo)}</span>`).join("");
+  $("m-kpis").innerHTML = kpis(I);
+  const all = todos("mineracao");
+  $("m-dossies").innerHTML = MINERACAO.dossies.map(d => {
+   const its = all.filter(i => i.dossie === d.id).sort((x, y) => dia(y.data) - dia(x.data));
+   return `<div><h3>${esc(d.nome)}</h3><p>${esc(d.descricao)}</p><ul style="margin:0;padding-left:18px">${its.map(i => `<li style="margin-bottom:6px">${a(i.url, i.titulo)} <span class="src">· ${esc(i.fonte)}, ${esc(curta(i.data))}</span></li>`).join("") || "<li>Sem notícias ainda.</li>"}</ul></div>`;
+  }).join("");
+  $("m-dec").innerHTML = cards([...MINERACAO.decide].sort((x, y) => dia(y.quando) - dia(x.quando)), x => `${x.onde} · ${curta(x.quando)}`);
+  const V = MINERACAO.votos, ns = V.lista.filter(v => v[2]==="Não").length, ss = V.lista.filter(v => v[2]==="Sim").length;
+  $("m-votosub").innerHTML = `${esc(V.nota)} Encontrados: <b>${ss} Sim</b> e <b>${ns} Não</b>. ${a(V.url, "Ver a votação completa")}.`;
+  $("m-votos").innerHTML = `<thead><tr><th>Deputado</th><th>Partido</th><th>Voto</th></tr></thead><tbody>` + V.lista.map(v => `<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td><td class="${v[2]==="Sim"?"v-sim":"v-nao"}">${esc(v[2])}</td></tr>`).join("") + `</tbody>`;
+  $("m-doa").innerHTML = `<thead><tr><th>Doador</th><th>Ligação com mineração</th><th>Valor</th><th>Para quem</th><th>Observação</th></tr></thead><tbody>` + MINERACAO.doacoes.map(x => `<tr><td><b>${esc(x.doador)}</b></td><td>${esc(x.vinculo)}</td><td>${esc(x.valor)}</td><td>${esc(x.para)}</td><td>${esc(x.obs)} ${src(x.fonte, x.url)}</td></tr>`).join("") + `</tbody>`;
+  $("m-licen").innerHTML = cards([...MINERACAO.licenciamento].sort((x, y) => dia(y.quando) - dia(x.quando)), x => `${x.fase} · ${curta(x.quando)}`);
+  $("m-ag").innerHTML = agenda(MINERACAO.agenda);
+  mapa();
+ }
+
+ /* ---------- de olho no cleitinho ---------- */
+ const PST = {ok:"Cumprida", and:"Em andamento", mud:"Mudou ou adiada", nao:"Não cumprida", ini:"Ainda não começou"};
+ function cleitinho(){
+  const C = CLEITINHO, posse = dia(C.posse), n = Math.round((posse - hoje) / 864e5);
+  const big = n > 0 ? `${n} dia${n===1?"":"s"}` : `Dia ${1 - n}`;
+  const leg = n > 0 ? "para a posse" : "de governo";
+  const cargo = n > 0 ? C.cargo : C.cargo.replace("Governador eleito", "Governador");
+  const cont = Object.keys(PST).map(k => [k, C.promessas.filter(x => x.st === k).length]).filter(x => x[1]);
+  $("c-status").innerHTML = `<h2>Situação</h2><div><span class="big">${esc(big)}</span> ${esc(leg)}</div>
+   <dl><dt>Cargo</dt><dd>${esc(cargo)}</dd><dt>Posse</dt><dd>${esc(longa(C.posse))}</dd><dt>Vice</dt><dd>${esc(C.vice)}</dd><dt>Eleição</dt><dd>${esc(C.eleicao)}</dd></dl>
+   <div class="tally">${cont.map(([k, v]) => `<span>${v} ${esc(PST[k].toLowerCase())}</span>`).join("")}</div>
+   <p class="src" style="margin:0">Fonte: ${a(C.url, C.fonte)}. Promessas: veja o placar abaixo.</p>`;
+  $("c-tally").innerHTML = cont.map(([k, v]) => `<span class="st ${k}">${v} · ${esc(PST[k])}</span>`).join("");
+  $("c-promtab").innerHTML = `<thead><tr><th>Promessa</th><th>Quando</th><th>Situação</th><th>Fonte</th></tr></thead><tbody>` + C.promessas.map(x => `<tr><td><b>${esc(x.promessa)}</b></td><td>${esc(x.quando)}</td><td><span class="st ${x.st}">${esc(PST[x.st])}</span> ${esc(x.situacao)}</td><td>${a(x.url, x.fonte)}<br><span class="src">atualizado em ${esc(curta(x.atualizado))}</span></td></tr>`).join("") + `</tbody>`;
+  $("c-equipesub").innerHTML = `${esc(C.equipe.nota.replace(/ Fonte: .*$/, ""))} Fonte: ${a(C.equipe.url, "O Tempo")}.`;
+  $("c-eqtab").innerHTML = `<thead><tr><th>Pasta ou órgão</th><th>Nome</th><th>Anunciado em</th></tr></thead><tbody>` + C.equipe.lista.map(r => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td></tr>`).join("") + `</tbody>`;
+  $("c-ag").innerHTML = agenda(C.agenda);
+ }
+
+ /* ---------- no seu bolso ---------- */
+ function bolso(){
+  $("b-kpis").innerHTML = kpis(BOLSO.numeros);
+  $("b-ag").innerHTML = agenda(BOLSO.agenda);
+  const prox = BOLSO.agenda.filter(x => fim(x.data) >= hoje).sort((x, y) => fim(x.data) - fim(y.data)).slice(0, 4);
+  $("b-prox").innerHTML = prox.map(x => `<li><span class="d">${esc(x.rotulo)}</span><div><p>${esc(x.evento)}</p></div></li>`).join("") || "<li><div><p>Sem datas marcadas.</p></div></li>";
+ }
+
+ /* ---------- segurança ---------- */
+ function seguranca(){
+  const I = SEGURANCA.indicadores;
+  $("s-meta").innerHTML = I.slice(0,3).map(x => `<span><b>${esc(x.valor)}</b>${esc(x.rotulo)}</span>`).join("");
+  $("s-kpis").innerHTML = kpis(I);
+  $("s-dec").innerHTML = SEGURANCA.decide.map(x => `<div><span class="when">${esc(x.cargo)} · ${esc(curta(x.quando))}</span><h3>${esc(x.quem)}</h3><p>${esc(x.texto)}</p>${src(x.fonte, x.url)}</div>`).join("");
+ }
+
+ /* ---------- corrupção ---------- */
+ const XST = {inv:"Investigação", op:"Operação deflagrada", den:"Denúncia apresentada", reu:"Réus", cond:"Condenação", abs:"Absolvição ou arquivamento"};
+ function corrupcao(){
+  const L = CORRUPCAO.casos;
+  $("x-tally").innerHTML = Object.keys(XST).map(k => [k, L.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span>${v} · ${esc(XST[k].toLowerCase())}</span>`).join("");
+  $("x-casotab").innerHTML = `<thead><tr><th>Caso</th><th>Quem investiga</th><th>Acusação</th><th>Estágio</th><th>Valores</th><th>Fonte</th></tr></thead><tbody>` + L.map(x => `<tr><td><b>${esc(x.caso)}</b></td><td>${esc(x.quem)}</td><td>${esc(x.acusacao)}</td><td><span class="st ${x.st}">${esc(XST[x.st])}</span> ${esc(x.estagio)}</td><td>${esc(x.valor)}</td><td>${a(x.url, x.fonte)}<br><span class="src">atualizado em ${esc(curta(x.atualizado))}</span></td></tr>`).join("") + `</tbody>`;
+ }
+
+ /* ---------- impostos ---------- */
+ function impostos(){
+  const I = IMPOSTOS, C = I.cidades;
+  $("i-meta").innerHTML = I.receitas.slice(0,3).map(x => `<span><b>${esc(x.valor)}</b>${esc(x.rotulo)} (${esc(x.periodo)})</span>`).join("");
+  $("i-kpis").innerHTML = kpis(I.receitas);
+  $("i-tribtab").innerHTML = `<thead><tr><th>Imposto</th><th>O que é</th><th>Quem paga</th><th>Para onde vai</th><th>Fonte</th></tr></thead><tbody>` + I.tributos.map(x => `<tr><td><b>${esc(x.nome)}</b></td><td>${esc(x.oque)}</td><td>${esc(x.paga)}</td><td>${esc(x.destino)}</td><td>${a(x.url, x.fonte)}</td></tr>`).join("") + `</tbody>`;
+  $("i-apkpis").innerHTML = kpis(I.aplicacao);
+  $("i-cidsub").textContent = C.texto;
+  $("i-cidkpis").innerHTML = kpis(C.kpis);
+  $("i-crittab").innerHTML = `<thead><tr><th>Critério</th><th>Peso</th><th>O que mede</th></tr></thead><tbody>` + C.criterios.map(x => `<tr><td><b>${esc(x.criterio)}</b></td><td>${esc(x.peso)}</td><td>${esc(x.explica)}</td></tr>`).join("") + `</tbody><tfoot><tr><td colspan="3">${src(C.fonte, C.url)}</td></tr></tfoot>`;
+ }
+
+ /* ---------- lavras ---------- */
+ const LST = {tram:"Em tramitação", vista:"Pedido de vista", apr:"Aprovado", vetd:"Veto derrubado", arq:"Arquivado"};
+ function lavras(){
+  const L = LAVRAS, P = L.pauta;
+  $("l-tally").innerHTML = Object.keys(LST).map(k => [k, P.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span>${v} · ${esc(LST[k].toLowerCase())}</span>`).join("");
+  $("l-quem").textContent = L.quem;
+  $("l-pautatab").innerHTML = `<thead><tr><th>Projeto</th><th>Autor</th><th>O que muda</th><th>Situação</th><th>Fonte</th></tr></thead><tbody>` + P.map(x => `<tr><td><b>${esc(x.projeto)}</b></td><td>${esc(x.autor)}</td><td>${esc(x.oque)}</td><td><span class="st ${x.st}">${esc(LST[x.st])}</span> ${esc(x.situacao)}</td><td>${a(x.url, x.fonte)}<br><span class="src">atualizado em ${esc(curta(x.atualizado))}</span></td></tr>`).join("") + `</tbody>`;
+  $("l-dem").innerHTML = cards(L.demandas, x => `${x.quem} · ${curta(x.quando)}`);
+  $("l-prefsub").textContent = L.prefeitura.nota;
+  $("l-prefl").innerHTML = cards(L.prefeitura.lista, x => curta(x.quando));
+  $("l-ag").innerHTML = agenda(L.agenda);
+ }
+
+ /* ---------- arquivo ---------- */
+ function arquivo(){
+  $("eds").innerHTML = EDICOES.map((x, n) => `<button type="button" class="chip" data-e="${n}" aria-pressed="${n===ed}">${esc(curta(x.data))}</button>`).join("");
+  $("foot").textContent = "Observatório da Política Mineira · atualizado diariamente · última edição: " + longa(EDICOES[0].data) + ".";
+ }
+ function busca(){
+  const q = $("q").value.trim().toLowerCase();
+  if (!q) { $("res").innerHTML = ""; return; }
+  const r = DIVS.flatMap(D => todos(D.k).map(i => [D.nome, i]))
+   .filter(([, i]) => [i.titulo, i.resumo, i.angulo, i.fonte, i.tag].join(" ").toLowerCase().includes(q));
+  $("res").innerHTML = `<p class="src">${r.length} resultado${r.length===1?"":"s"}</p>` + r.map(([d, i]) => `<div class="row">${a(i.url, i.titulo)}<div class="src">${d} · ${esc(i.tag)} · ${esc(i.fonte)} · ${esc(curta(i.data))}</div></div>`).join("");
+ }
+
+ /* ---------- divisões ---------- */
+ function rota(){
+  const h = location.hash.slice(1), k = DIVS.some(D => D.k === h) ? h : "lavras";
+  for (const D of DIVS) { $(D.k).hidden = D.k !== k; $("t-"+D.k).setAttribute("aria-current", D.k===k ? "page" : "false"); }
+  const t = $("t-"+k), T = t.parentElement; T.scrollLeft = Math.max(0, t.offsetLeft - T.offsetLeft - 8);
+ }
+ addEventListener("hashchange", () => { rota(); scrollTo({top:0}); });
+ for (const D of DIVS) $(D.p+"-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag[D.k] = b.dataset.t; noticias(D.k, D.p); } });
+ document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) $(b.dataset.go)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+ $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; for (const D of DIVS) { tag[D.k] = "Todas"; noticias(D.k, D.p); } arquivo(); scrollTo({top:0}); } });
+ $("q").addEventListener("input", busca);
+ addEventListener("claude:export", ev => {
+  const D = DIVS.find(x => !$(x.k).hidden) || DIVS[0];
+  ev.detail.setRows("#"+D.p+"-list", (EDICOES[ed][D.k]?.itens || []).map(i => ({Tema:i.tag, Título:i.titulo, Resumo:i.resumo, Ângulo:i.angulo||"", Fonte:i.fonte, Data:i.data, Link:i.url})));
+ });
+ addEventListener("load", () => { if (location.hash) scrollTo({top:0}); });
+ rota(); for (const D of DIVS) noticias(D.k, D.p); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); lavras(); arquivo(); busca();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
