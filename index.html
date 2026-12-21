@@ -131,6 +131,8 @@ article .tag{font-size:13px;font-weight:600;color:var(--rust)}
 article h3{font-size:20px;line-height:1.2;margin:0}
 article p{margin:0}
 article .ang{font-size:15px;color:var(--teal);border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+article .selo{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+article.apura .docs{font-size:14px;color:var(--soft);margin:0}
 .src{font-size:14px;color:var(--soft)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 32px}
 .kpi b{display:block;font-size:clamp(32px,4.2vw,46px);line-height:1;font-weight:800;color:var(--rust)}
@@ -660,9 +662,18 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
   <div class="fig"><h2>Na Câmara de Lavras</h2><p style="margin:0 0 10px">Projetos que acompanhamos e a etapa de cada um.</p><div class="tally" id="l-tally"></div><p class="src" style="margin:12px 0 0" id="l-quem"></p></div>
  </div></header>
  <nav class="secnav" aria-label="Seções de Lavras em Foco"><div class="wrap band scroll" style="padding-block:6px">
-  <button type="button" data-go="l-hoje">Notícias</button><button type="button" data-go="l-camara">Na Câmara</button><button type="button" data-go="l-demandas">Demandas da população</button><button type="button" data-go="l-pref">Prefeitura</button><button type="button" data-go="l-agenda">Agenda</button>
+  <button type="button" data-go="l-apura">Apuração própria</button><button type="button" data-go="l-hoje">Notícias</button><button type="button" data-go="l-camara">Na Câmara</button><button type="button" data-go="l-demandas">Demandas da população</button><button type="button" data-go="l-pref">Prefeitura</button><button type="button" data-go="l-agenda">Agenda</button>
  </div></nav>
  <main>
+  <!-- apuração própria: notícias escritas pelo Observatório a partir de documentos públicos (LAVRAS.apuracao) -->
+  <section class="s band" id="l-apura"><div class="wrap">
+   <h2 class="sec">Apuração própria</h2>
+   <p class="sub" id="l-apurasub"></p>
+   <div class="chips" id="l-eixos" role="group" aria-label="Filtrar por eixo"></div>
+   <div class="grid" id="l-apuralist"></div>
+   <p class="src" id="l-apuranota" style="margin-top:18px"></p>
+  </div></section>
+
   <section class="s band" id="l-hoje"><div class="wrap">
    <h2 class="sec">Notícias do dia</h2>
    <p class="sub" id="l-hojesub"></p>
@@ -1067,6 +1078,20 @@ const IMPOSTOS = {
 
 const LAVRAS = {
  /* st da pauta: "tram" em tramitação, "vista" pedido de vista, "apr" aprovado, "vetd" veto derrubado, "arq" arquivado ou veto mantido */
+ /* apuracao: notícias escritas pelo Observatório a partir de documentos públicos (Câmara/SAPL, Prefeitura, PNCP, TCE-MG, MPMG). Mais recente primeiro, até 20 itens.
+    eixo: "Câmara", "Prefeitura", "Dinheiro público" ou "Fiscalização". doc/url: o documento original; docs: outros documentos [{doc, url}]. semfato: frase sobre eixos sem fato novo. */
+ apuracao: {
+  nota: "Notícias escritas pelo Observatório a partir de documentos oficiais: pautas, projetos e requerimentos da Câmara (sistema SAPL), atos e compras da Prefeitura (Portal Nacional de Contratações Públicas) e processos do TCE-MG e do Ministério Público. Cada uma traz o link do documento original. Atualizada toda manhã.",
+  eixos: ["Câmara", "Prefeitura", "Dinheiro público", "Fiscalização"],
+  semfato: "TCE-MG e Ministério Público: nenhum ato novo sobre a Prefeitura ou a Câmara de Lavras encontrado entre 7 e 21 de dezembro.",
+  itens: [
+   {eixo:"Dinheiro público", titulo:"Empréstimo de R$ 55 milhões para obras contra enchentes espera 36 respostas da Prefeitura", resumo:"A prefeita Jussara Menicucci pediu à Câmara, em regime de urgência, autorização para tomar até R$ 55 milhões da Caixa pelo programa Finisa: R$ 45 milhões para drenagem, com nove bacias de contenção de cheias, e R$ 10 milhões para pavimentação. A proposta da Caixa prevê 10 anos para pagar, um de carência, e juros de CDI + 1,25% ao ano, cerca de 14,9% ao ano com o CDI de novembro (cálculo do Observatório). Em 14/12, a Comissão de Justiça mandou 36 perguntas à Prefeitura, sobre custo total, garantias e obras; desde 17/12, o projeto aguarda a resposta.", porque:"É dívida que atravessa as próximas gestões e pode ter como garantia os repasses de ICMS e FPM da cidade; do outro lado, os alagamentos da Zona Norte são a justificativa da Prefeitura. A própria comissão notou que a proposta da Caixa anexada valia só até 30 de novembro.", doc:"Requisição nº 37/2026 da CCJ", url:"https://sapl.lavras.mg.leg.br/media/sapl/public/documentoacessorio/2026/8508/requerimento_ccj.pdf", docs:[{doc:"Projeto (PLC 7/2026), proposta da Caixa e estudo das bacias", url:"https://sapl.lavras.mg.leg.br/materia/981"}], data:"2026-12-17"},
+   {eixo:"Dinheiro público", titulo:"Saúde concentra as maiores compras abertas pela Prefeitura em dezembro", resumo:"Em 17/12 a Prefeitura publicou um pregão de até R$ 7,3 milhões em dietas enterais, fórmulas infantis e suplementos para a Secretaria de Saúde, com propostas até 11 de janeiro. Em 8/12 abriu outro, de até R$ 5,56 milhões, em cilindros de oxigênio para pacientes em casa, que fecha em 28/12. São registros de preço: valores máximos, gastos conforme a necessidade.", porque:"São compras contínuas para pacientes que dependem delas; quantas empresas disputam e o preço que sai do pregão dizem se a cidade vai pagar caro em 2027.", doc:"Pregão 104/2026 no PNCP", url:"https://pncp.gov.br/app/editais/18244376000107/2026/242", docs:[{doc:"Pregão 121/2026 (oxigênio)", url:"https://pncp.gov.br/app/editais/18244376000107/2026/239"}], data:"2026-12-17"},
+   {eixo:"Câmara", titulo:"Vereadores cobram auxílio de R$ 70 prometido a aposentados do Lavrasprev", resumo:"A Lei 4.979, de 10 de setembro, criou o Auxílio-Bem-Estar, de R$ 70 por mês, para aposentados e pensionistas do instituto de previdência dos servidores (Lavrasprev). Numa indicação de Tide (PT), assinada por 12 vereadores, a Câmara pede que a Prefeitura pague de uma vez as quatro parcelas pendentes, de setembro a dezembro, se preciso em folha suplementar.", porque:"Indicação é só sugestão, e a Prefeitura não é obrigada a seguir. Segundo os vereadores, um benefício criado por lei há três meses ainda não chegou a quem tem direito.", doc:"Indicação nº 16/2026", url:"https://sapl.lavras.mg.leg.br/materia/1004", data:"2026-12-15"},
+   {eixo:"Câmara", titulo:"Ano legislativo termina com seis projetos urgentes da Prefeitura sem votação", resumo:"Na última reunião ordinária de 2026, seguiam pendentes a nova Planta Genérica do IPTU (PL 33) e os critérios de avaliação de imóveis (PL 29), o empréstimo do Finisa (PLC 7), o Fundo Municipal de Habitação de Interesse Social (PL 34), o plano de subvenções a entidades em 2027 (PL 32) e a mudança nas regras de imóveis cedidos por direito real de uso (PLC 6). Todos chegaram em regime de urgência. O orçamento de 2027 foi à segunda votação com as quatro emendas já aprovadas.", porque:"Urgência pede votação rápida, mas sem acordo nas comissões os projetos ficam parados. Quando eles voltam à pauta passa a depender da nova Mesa, presidida por Gil do Itirapuan a partir de 2 de janeiro.", doc:"Pauta da 42ª Reunião Ordinária", url:"https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", data:"2026-12-14"},
+   {eixo:"Fiscalização", titulo:"Cinco vereadores pedem relatório das emendas que eles mesmos indicaram", resumo:"Em dezembro, João da Saúde, Vani Mezenga, Vânia Sales, Alisson Mattioli e Caçapa pediram à Prefeitura relatórios sobre as emendas impositivas de 2025, que deveriam virar obra ou serviço em 2026. Emenda impositiva é a parte do orçamento que cada vereador destina e que a Prefeitura é obrigada a executar, salvo impedimento técnico.", porque:"Se até os autores precisam pedir relatório, o morador tem ainda menos como saber; a resposta mostra quanto do dinheiro indicado chegou aos bairros.", doc:"Pauta da 42ª Reunião Ordinária", url:"https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", docs:[{doc:"Pauta da 41ª Reunião Ordinária", url:"https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3381/pauta/informativo_41a_reuniao_ordinaria_07_12_2026.pdf"}], data:"2026-12-14"}
+  ]
+ },
  quem: "Prefeita: Jussara Menicucci. Presidente da Câmara em 2026: Bira Rocha; a partir de 2/1/2027: Gil do Itirapuan (PSD).",
  pauta: [
   {projeto:"Orçamento de 2027", autor:"Prefeitura", oque:"Lei do orçamento do município. Emenda de Zé Cherem remaneja R$ 5 milhões, ligados no debate ao piso das auxiliares de creche; outras reforçam o Conselho Municipal de Saúde.", st:"apr", situacao:"Aprovado em 2º turno em 14/12", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
@@ -1075,6 +1100,9 @@ const LAVRAS = {
   {projeto:"Regularização de construções (PLC 5/2026)", autor:"Prefeitura, com emendas de Ana Paula (Delegada), Jaqueline Fráguas e Rose Oliveira", oque:"Regulariza imóveis construídos fora das regras. As emendas isentam de taxas famílias de baixa renda do CadÚnico e permitem parcelar multas em até 24 vezes.", st:"tram", situacao:"Em tramitação", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
   {projeto:"Fundo de bolsas de estudo FMIQE (PL 46/2026)", autor:"João Paulo Felizardo", oque:"Cria um fundo municipal para bolsas educacionais.", st:"tram", situacao:"Em tramitação", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-fecha-2026-com-iptu.html", atualizado:"2026-12-19"},
   {projeto:"Isenção de IPTU no Nova Era II e III (PLL 32/2025)", autor:"Legislativo", oque:"Isenta e perdoa o IPTU de moradores atingidos por enchente e pela queda de uma ponte ainda não totalmente refeita.", st:"vetd", situacao:"Veto da prefeita derrubado por 15 a 1 em 7/12", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/camara-analisa-e-derruba-veto-e-faz-homenagem-a-padre-da-matriz-de-santana", atualizado:"2026-12-08"},
+  {projeto:"Empréstimo de R$ 55 milhões da Caixa, programa Finisa (PLC 7/2026)", autor:"Prefeitura", oque:"Autoriza tomar até R$ 55 milhões para drenagem (R$ 45 milhões) e pavimentação (R$ 10 milhões), em até 10 anos, com juros de CDI + 1,25% ao ano.", st:"tram", situacao:"Urgência. A CCJ enviou 36 perguntas à Prefeitura em 14/12; aguarda resposta desde 17/12", fonte:"Câmara de Lavras (SAPL)", url:"https://sapl.lavras.mg.leg.br/materia/981", atualizado:"2026-12-17"},
+  {projeto:"Fundo Municipal de Habitação de Interesse Social (PL 34/2026)", autor:"Prefeitura", oque:"Cria um fundo para financiar moradia popular.", st:"tram", situacao:"Urgência; aguardava parecer das comissões na última reunião de 2026", fonte:"Câmara de Lavras (SAPL)", url:"https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", atualizado:"2026-12-14"},
+  {projeto:"Subvenções a entidades em 2027 (PL 32/2026)", autor:"Prefeitura", oque:"Define quanto a Prefeitura repassa a entidades e associações no ano que vem.", st:"tram", situacao:"Urgência; aguardava parecer das comissões, com emenda da CCJ, na última reunião de 2026", fonte:"Câmara de Lavras (SAPL)", url:"https://sapl.lavras.mg.leg.br/media/sapl/public/sessaoplenaria/3382/pauta/informativo_42a_reuniao_ordinaria_14_12_2026.pdf", atualizado:"2026-12-14"},
   {projeto:"Passagem Integração no ônibus (PLL 03/2026)", autor:"Jaqueline Fráguas, com emenda de Zé Cherem", oque:"Permitiria trocar de linha em até 120 minutos pagando uma só passagem.", st:"arq", situacao:"Veto da prefeita mantido: 8 votos para derrubar, mas eram precisos 9. Projeto arquivado; a tarifa segue em R$ 5,00", fonte:"Câmara de Lavras", url:"https://www.lavras.mg.leg.br/institucional/noticias/mesmo-com-maioria-dos-vereadores-contra-veto-da-prefeita-prevalece-e-derruba-projeto-de-integracao-no-transporte-coletivo", atualizado:"2026-11-24"}
  ],
  demandas: [
@@ -1155,11 +1183,12 @@ const EDICOES = [
   ]
  },
  lavras: {
-  manchete: "Ramal ferroviário de Lavras vai a leilão por R$ 300 mil e Câmara prepara a troca de comando",
-  resumo: "O trecho Varginha-Lavras, parado desde 2011, foi arrematado sem concorrência por um consórcio que tem dois anos para decidir se recupera a linha. A Câmara, em recesso, fez a transição para Gil do Itirapuan, que assume em 2 de janeiro, e a UFLA anunciou 92 vagas novas na educação infantil. Não houve fato novo sobre o IPTU nem sobre a Copasa desde a última edição.",
+  manchete: "Ramal ferroviário de Lavras vai a leilão por R$ 300 mil e empréstimo de R$ 55 milhões trava na Câmara",
+  resumo: "O trecho Varginha-Lavras, parado desde 2011, foi arrematado sem concorrência por um consórcio que tem dois anos para decidir se recupera a linha. Na Câmara, um empréstimo de R$ 55 milhões pedido pela Prefeitura para obras contra enchentes espera respostas a 36 perguntas dos vereadores, e a UFLA anunciou 92 vagas novas na educação infantil. Não houve fato novo sobre o IPTU nem sobre a Copasa desde a última edição.",
   itens: [
    {tag:"Serviços e obras", titulo:"Ramal ferroviário Varginha-Lavras é arrematado por R$ 300 mil", resumo:"O Consórcio Logístico Integrado Minas Angra, liderado pela Aliseo, deu o único lance pelo lote que inclui o ramal e 626 km de trilhos entre Iguatama e Barra Mansa (RJ), parados desde 2011. O grupo tem dois anos para estudar a viabilidade e decidir se investe; todo o investimento fica por conta dele.", angulo:"Trilho reativado pode baratear o frete do café e de fertilizantes no Sul de Minas, mas um lance único e baixo mostra o tamanho da dúvida sobre a volta do trem.", fonte:"O Lavrense", url:"https://olavrense.com.br/ramal-varginha-lavras-corredor-ferroviario-leilao/", img:"https://olavrense.com.br/wp-content/uploads/2025/09/trem-capa.webp", credito:"Seinfra/Divulgação", data:"2026-12-17"},
-   {tag:"Câmara", titulo:"Câmara faz transição para Gil do Itirapuan, presidente em 2027", resumo:"A reunião de transição foi em 14/12. A nova Mesa tem João da Saúde na vice-presidência, Bira Rocha como 1º secretário depois de cinco mandatos na presidência, Rose Oliveira, Zeca do Salão e Vânia Sales. O mandato vai de 2 de janeiro a 31 de dezembro de 2027.", angulo:"A troca de comando chega com o IPTU pendente: caberá à nova Mesa decidir quando a Planta Genérica volta à pauta.", fonte:"O Corvo-Veloz", url:"https://www.ocorvoveloz.com.br/2026/12/lavras-camara-faz-reuniao-de-transicao.html", img:"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBOZV8IAZYXQ-CygIWIQ8ag17alHqBlq0GDxZgPdlO6QFHPy-KLcYZjzYadxiSMZ24leDVHlkC4jndEZ_Mc1cg2UhyIlT99SMHQlJ6UALmKd9hUENDn8sRSuvrU1QGDDyzLLl8WPxsFHUJKbARCD4k96mgeGLCqus0NtyjagxedwfXqzc-G4zz8v4HKFHZ/w1200-h630-p-k-no-nu/camara-lavras-transicao.jpg", credito:"Reprodução/@birarocha_", data:"2026-12-14"},
+   {tag:"Câmara", titulo:"Empréstimo de R$ 55 milhões para obras contra enchentes espera 36 respostas da Prefeitura", resumo:"A Prefeitura pede autorização para tomar até R$ 55 milhões da Caixa (Finisa), R$ 45 milhões deles para drenagem, em 10 anos e com juros de CDI + 1,25% ao ano. A Comissão de Justiça da Câmara mandou 36 perguntas sobre custo, garantias e obras, e o projeto espera a resposta desde 17/12.", angulo:"Os alagamentos da Zona Norte justificam a obra; a dúvida dos vereadores é o tamanho da dívida e o que a cidade dá em garantia.", fonte:"Apuração do Observatório (Câmara de Lavras)", url:"https://sapl.lavras.mg.leg.br/media/sapl/public/documentoacessorio/2026/8508/requerimento_ccj.pdf", data:"2026-12-17"},
+   {tag:"Demandas da população", titulo:"Vereadores cobram auxílio de R$ 70 prometido a aposentados do Lavrasprev", resumo:"Lei de setembro criou o Auxílio-Bem-Estar para aposentados e pensionistas do Lavrasprev. Indicação assinada por 12 vereadores pede que a Prefeitura pague de uma vez as parcelas de setembro a dezembro.", angulo:"Indicação não obriga a Prefeitura, mas expõe um benefício aprovado que, segundo a Câmara, ainda não foi pago.", fonte:"Apuração do Observatório (Câmara de Lavras)", url:"https://sapl.lavras.mg.leg.br/materia/1004", data:"2026-12-15"},
    {tag:"Serviços e obras", titulo:"UFLA abre 92 vagas novas na educação infantil em 2027", resumo:"O Colégio de Aplicação da universidade terá seis turmas novas, para crianças de 3 e 4 anos, e vai de 12 para 23 professores. O ensino fundamental deve começar em 2028, quando o sorteio passa a ter cotas sociais.", angulo:"Vagas federais ajudam a cidade, mas a educação infantil é dever do município: o anúncio não diz quanto reduz a fila da rede municipal.", fonte:"O Lavrense", url:"https://olavrense.com.br/ufla-vai-dobrar-vagas-educacao-infantil-em-2027/", img:"https://olavrense.com.br/wp-content/uploads/2026/12/ufla-nedi.jpg", data:"2026-12-14"}
   ]
  },
@@ -1499,7 +1528,27 @@ const EDICOES = [
 
  /* ---------- lavras ---------- */
  const LST = {tram:"Em tramitação", vista:"Pedido de vista", apr:"Aprovado", vetd:"Veto derrubado", arq:"Arquivado"};
+ let eixo = "Todos";
+ function apuracao(){
+  const A = LAVRAS.apuracao;
+  if (!A) return;
+  const eixos = A.eixos.filter(e => A.itens.some(i => i.eixo === e));
+  if (eixo !== "Todos" && !eixos.includes(eixo)) eixo = "Todos";
+  $("l-apurasub").textContent = A.nota;
+  $("l-eixos").innerHTML = ["Todos", ...eixos].map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===eixo}">${esc(t)}</button>`).join("");
+  $("l-apuralist").innerHTML = A.itens.filter(i => eixo === "Todos" || i.eixo === eixo).map(i => `<article class="apura">
+   <span class="selo">Apuração do Observatório</span>
+   <span class="tag">${esc(i.eixo)}</span>
+   <h3>${a(i.url, i.titulo)}</h3>
+   <p>${esc(i.resumo)}</p>
+   <span class="src">${esc(curta(i.data))} · Documento: ${a(i.url, i.doc)}</span>
+   ${(i.docs || []).length ? `<p class="docs">Veja também: ${i.docs.map(d => a(d.url, d.doc)).join(" · ")}</p>` : ""}
+   <p class="ang">Por que importa: ${esc(i.porque)}</p>
+  </article>`).join("");
+  $("l-apuranota").textContent = A.semfato || "";
+ }
  function lavras(){
+  apuracao();
   const L = LAVRAS, P = L.pauta;
   $("l-tally").innerHTML = Object.keys(LST).map(k => [k, P.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span>${v} · ${esc(LST[k].toLowerCase())}</span>`).join("");
   $("l-quem").textContent = L.quem;
@@ -1547,7 +1596,7 @@ const EDICOES = [
    sec.innerHTML = `<div class="wrap"><h2 class="sec">No canal André Pádua</h2><p class="sub">Vídeo-ensaios do canal que aprofundam os temas desta aba.</p><div class="vgrid">` + L.map(v => `<a class="vcard" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-v="${esc(v.id)}"><div class="vthumb" style="background:${bg}"><span class="ph">Canal André Pádua · YouTube</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" onerror="this.remove()">${PLAY}</div><div class="vbody"><p class="vt">${esc(v.titulo)}</p><p class="vwhy">${esc(v.porque)}</p><span class="vgo">${INLINE ? "Assistir aqui" : "Assistir no YouTube"}</span></div></a>`).join("") + `</div><p class="vmore"><a href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Ver todos os vídeos do canal</a></p></div>`;
    h.after(sec);
    const nav = $(D.k).querySelector(".secnav .wrap");
-   if (nav) { const b = document.createElement("button"); b.type = "button"; b.dataset.go = D.p+"-videos"; b.textContent = "Vídeos"; nav.children[0].after(b); }
+   if (nav) { const b = document.createElement("button"); b.type = "button"; b.dataset.go = D.p+"-videos"; b.textContent = "Vídeos"; (nav.querySelector(`[data-go="${D.p}-hoje"]`) || nav.children[0]).after(b); }
   }
   if (INLINE) document.addEventListener("click", ev => {
    const c = ev.target.closest(".vcard"); if (!c || ev.ctrlKey || ev.metaKey) return;
@@ -1580,6 +1629,7 @@ const EDICOES = [
  function jnbEmbeds(){ if ($("jnb").hidden) return; if (window.instgrm) { instgrm.Embeds.process(); return; } if (document.getElementById("ig-embed")) return; const sc = document.createElement("script"); sc.id = "ig-embed"; sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
  addEventListener("hashchange", () => { rota(); jnbEmbeds(); scrollTo({top:0}); });
  setTimeout(jnbEmbeds, 0);
+ $("l-eixos").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { eixo = b.dataset.t; apuracao(); } });
  for (const D of DIVS) $(D.p+"-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag[D.k] = b.dataset.t; noticias(D.k, D.p); } });
  document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) $(b.dataset.go)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
  $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; for (const D of DIVS) { tag[D.k] = "Todas"; noticias(D.k, D.p); } destaques(); arquivo(); scrollTo({top:0}); } });
