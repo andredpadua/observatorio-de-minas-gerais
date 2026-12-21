@@ -32,7 +32,7 @@ def gnews(q):
 # (url, nome da fonte ou None para usar a <source> do item, o feed já é de MG?)
 # Estado de Minas, O Tempo e Itatiaia não abrem RSS para robôs; chegam pelas buscas do Google Notícias.
 FEEDS = [
-    ("https://g1.globo.com/rss/g1/minas-gerais/", "g1 Minas", True),
+    ("https://g1.globo.com/rss/g1/mg/minas-gerais/", "g1 Minas", True),
     ("https://g1.globo.com/rss/g1/mg/sul-de-minas/", "g1 Sul de Minas", True),
     ("https://www.agenciaminas.mg.gov.br/rss", "Agência Minas", True),
     (gnews('Cleitinho governador'), None, True),
@@ -83,7 +83,7 @@ MG = re.compile(r"\bminas\b|mineir|\bmg\b|belo horizonte|\bbh\b|\balmg\b|cleitin
 # Assuntos fora dos temas do site, mesmo quando uma palavra bate.
 FORA = re.compile(r"futebol|cruzeiro|atletico|america-mg|campeonato|brasileirao|libertadores|novela|\bbbb\b|"
                   r"horoscopo|receita de|show\b|festival|loteria|mega-sena|quina|previsao do tempo|"
-                  r"acidente (de|na|no) (transito|br|rodovia)|batida|capotou|atropel")
+                  r"acidente (de|na|no) (transito|br|rodovia)|batida|capotou|atropel|\braios?\b|tempestade|apreensao de drogas")
 
 
 def baixar(url):
