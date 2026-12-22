@@ -5,23 +5,23 @@
 .cm-lista li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
 .cm-lista p,.cm-caixa .cm-lista p{margin:0 0 6px}.cm-txt{white-space:pre-line;overflow-wrap:anywhere}
 .cm-form{display:grid;gap:10px;max-width:760px}
-.cm-form label{font-weight:700;font-size:28px}
-.cm-form input,.cm-form textarea{width:100%;min-width:0;box-sizing:border-box;font:400 28px/1.4 "Libre Franklin",sans-serif;padding:10px 14px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink)}
+.cm-form label{font-weight:700;font-size:16px}
+.cm-form input,.cm-form textarea{width:100%;min-width:0;box-sizing:border-box;font:400 16px/1.4 "Libre Franklin",sans-serif;padding:10px 14px;border:1px solid var(--soft);border-radius:8px;background:var(--card);color:var(--ink)}
 .cm-form textarea{resize:vertical}
-.cm-form p{margin:0;font-size:24px;line-height:1.4}.cm-form .cm-aviso{font-weight:700;font-size:26px}.cm-form .cm-aviso:empty{display:none}
+.cm-form p{margin:0;font-size:14px;line-height:1.4}.cm-form .cm-aviso{font-weight:700;font-size:15px}.cm-form .cm-aviso:empty{display:none}
 .cm-form .cm-isca{position:absolute;left:-9999px;width:1px;height:1px}
-.cm-form button{justify-self:start;min-height:52px;padding:0 26px;border:1px solid var(--ink);border-radius:26px;background:var(--ink);color:var(--bg);font:700 26px "Libre Franklin",sans-serif;cursor:pointer}
+.cm-form button{justify-self:start;min-height:48px;padding:0 26px;border:1px solid var(--ink);border-radius:26px;background:var(--ink);color:var(--bg);font:700 15px "Libre Franklin",sans-serif;cursor:pointer}
 .cm-form button:disabled{opacity:.6}
 .cm-caixa{width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
-.cm-lista .cm-resp{min-height:44px;padding:0 18px;border:1px solid var(--soft);border-radius:22px;background:none;color:var(--ink);font:600 24px "Libre Franklin",sans-serif;cursor:pointer}
+.cm-lista .cm-resp{min-height:44px;padding:0 18px;border:1px solid var(--soft);border-radius:22px;background:none;color:var(--ink);font:600 14px "Libre Franklin",sans-serif;cursor:pointer}
 .cm-filhos{margin-top:14px;padding-left:16px;border-left:4px solid var(--line)}.cm-filhos li{padding:10px 14px}
 .cm-form.resposta{margin-top:14px}
 @media print{.cm-form{display:none}}
 .cm-anexo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;position:relative}
 .cm-form .cm-arq{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0}
-.cm-form .cm-bt-arq{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:24px;font-weight:600;font-size:26px;cursor:pointer}
+.cm-form .cm-bt-arq{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:24px;font-weight:600;font-size:15px;cursor:pointer}
 .cm-arq:focus-visible+.cm-bt-arq{outline:3px solid var(--rust);outline-offset:3px}
 .cm-mini{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.cm-mini[hidden]{display:none}
-.cm-mini img{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.cm-mini img{width:96px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .cm-form .cm-mini button{background:none;color:var(--ink);font-weight:600}
 .cm-foto img{display:block;max-width:100%;max-height:70vh;height:auto;border-radius:8px;margin:6px 0 10px}

@@ -1,4 +1,4 @@
-.cc-bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:22px;background:none;color:var(--ink);font:600 26px "Libre Franklin",sans-serif;cursor:pointer;vertical-align:middle;align-self:flex-start;justify-self:start}
+.cc-bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;padding:0 8px;border:0;border-radius:22px;background:none;color:var(--ink);font:600 15px "Libre Franklin",sans-serif;cursor:pointer;vertical-align:middle;align-self:flex-start;justify-self:start}
 .cc-bt:not(.largo){border:1px solid var(--line)}
 .cc-bt.largo{border:1px solid currentColor;padding:0 18px 0 14px;margin-top:8px}
 .cc-bt svg{flex:none;width:26px;height:26px}
@@ -10,11 +10,11 @@ h2 .cc-bt{margin-left:12px}.vcard .cc-bt{color:inherit;margin-top:8px}
 .cc-caixa{border:0;border-radius:14px;padding:0;width:min(620px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
 .cc-caixa::backdrop{background:rgb(0 0 0/.55)}
 .cc-caixa>div{padding:24px;display:grid;gap:16px}
-.cc-caixa h2{margin:0;font-size:36px}.cc-caixa p{margin:0;font-size:28px;line-height:1.35}
+.cc-caixa h2{margin:0;font-size:21px}.cc-caixa p{margin:0;font-size:16px;line-height:1.35}
 .cc-op{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.cc-caixa a,.cc-caixa button{display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 14px;border:1px solid var(--ink);border-radius:26px;background:none;color:var(--ink);font:600 26px "Libre Franklin",sans-serif;text-decoration:none;cursor:pointer}
+.cc-caixa a,.cc-caixa button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 14px;border:1px solid var(--ink);border-radius:26px;background:none;color:var(--ink);font:600 15px "Libre Franklin",sans-serif;text-decoration:none;cursor:pointer}
 .cc-caixa a:hover,.cc-caixa button:hover{background:var(--ink);color:var(--bg)}
-.cc-caixa input{min-width:0;width:100%;font-size:22px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cc-caixa input{min-width:0;width:100%;font-size:16px;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 @media print{.cc-bt{display:none}}
 .ult li:has(.cc-bt){grid-template-columns:4.2em auto minmax(0,1fr) auto}
 @media(max-width:640px){.ult li:has(.cc-bt){grid-template-columns:auto minmax(0,1fr) auto}.ult li .cc-bt{grid-column:3;grid-row:1}}
