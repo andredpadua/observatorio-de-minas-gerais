@@ -265,7 +265,7 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 .canal .go:hover{background:#a52520}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
-/* top5: cinco notícias em destaque lado a lado (pedido do André); não remover */
+/* top5: 15 notícias em destaque lado a lado (pedido do André, eram 5 até 2026-12-22); não remover */
 .top5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:14px}
 .top5 article{padding:0;gap:0;overflow:hidden;position:relative}
 .top5 .foto{margin:0;border-radius:0}
@@ -279,8 +279,8 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 .top5 h3 a:hover{text-decoration:underline}
 .top5 .pq{font-size:13.5px;line-height:1.4;color:var(--soft);margin:0}
 .top5 .src{font-size:12px;margin-top:auto}
-@media (max-width:1279px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(240px,36%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.top5 article{scroll-snap-align:start}}
-@media (max-width:640px){.top5{grid-auto-columns:78%}}
+@media (max-width:1279px){.top5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:699px){.top5{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.top5 article{scroll-snap-align:start}}
 /* /top5 */
 /* ultimas: faixa de manchetes automáticas (pedido do André); não remover */
 #ultimas .sec{display:flex;align-items:center;gap:10px}
@@ -337,7 +337,7 @@ matchMedia("(min-width:1000px)").addEventListener("change",()=>abre(false));})()
 
 <!-- ============ PRINCIPAIS DO DIA ============ -->
 <div id="destaques" class="div" hidden>
-  <!-- top5: cinco notícias em destaque lado a lado, tiradas dos destaques da edição (pedido do André); não remover -->
+  <!-- top5: 15 notícias em destaque lado a lado: primeiro os destaques da edição, depois as principais de cada aba (pedido do André); não remover -->
   <section class="s band" id="p-top5" style="padding-block:24px 8px"><div class="wrap">
    <h2 class="sec">Em destaque</h2>
    <div class="top5" id="p-top5list"></div>
@@ -1807,6 +1807,7 @@ const EDICOES = [
  const PLAY = `<svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#c4302b"/><path d="M27 34V14l18 10z" fill="#fff"/></svg>`;
  const INLINE = /github\.io$/.test(location.hostname);
  /* ---------- principais do dia ---------- */
+ const TOP = 15; /* quantas notícias ficam em "Em destaque" */
  function destaques(){
   const E = EDICOES[ed];
   let d = E.destaques;
@@ -1819,7 +1820,13 @@ const EDICOES = [
   $("p-lead").textContent = d.resumo;
   $("p-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "As notícias que mais pesam hoje, de todas as pautas do Observatório, em ordem de importância. Cada uma leva à aba onde o assunto é acompanhado.";
   $("p-pautas").innerHTML = DIVS.filter(D => E[D.k]).map(D => `<li><a href="#${D.k}"><b>${esc($("t-"+D.k).textContent)}:</b> ${esc(E[D.k].manchete)}</a></li>`).join("");
-  const T = L.slice(0, 5), R = L.slice(5);
+  /* Completa até 15 com a próxima notícia de cada aba, uma aba por vez, sem repetir link. */
+  const vistos = new Set(L.map(x => x[1].url)), filas = DIVS.map(D => [D.k, [...(E[D.k]?.itens || [])]]);
+  while (L.length < TOP && filas.some(f => f[1].length)) for (const [k, f] of filas) {
+   let i; while ((i = f.shift()) && vistos.has(i.url));
+   if (i && L.length < TOP) { vistos.add(i.url); L.push([k, i, i.angulo || ""]); }
+  }
+  const T = L.slice(0, TOP), R = L.slice(TOP);
   $("p-top5list").innerHTML = T.map(([k, i, why], n) => `<article>
    <div class="capa"><span class="n">${n + 1}</span>${foto(i)}</div>
    <div class="txt">
@@ -1832,7 +1839,7 @@ const EDICOES = [
   $("p-top5").hidden = !T.length;
   $("p-hoje").hidden = !R.length;
   $("p-hojetit").textContent = "Outras notícias importantes de hoje";
-  $("p-list").style.counterReset = "r 5";
+  $("p-list").style.counterReset = "r " + TOP;
   $("p-list").innerHTML = R.map(([k, i, why]) => { const nome = $("t-"+k).textContent; return `<article class="${url(i.img) ? "com-foto" : ""}">
    ${foto(i)}
    <a class="tag" href="#${k}">${esc(nome)}</a>
