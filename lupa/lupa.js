@@ -54,7 +54,7 @@
     for (const i of v.itens) {
      if (!i.titulo || iguais.has(i.url + i.titulo) || novas.has(aba + i.url)) continue; /* a edição mais nova da mesma notícia é a que vale */
      iguais.add(i.url + i.titulo); vistas.push(aba + i.url);
-     L.push({tipo: "noticias", aba, onde: i.tag, titulo: i.titulo, texto: i.resumo, extra: i.angulo && "Ângulo: " + i.angulo, url: i.url, fonte: i.fonte, data: i.data, cod: n ? "" : "n" + resumo(i.url || "")});
+     L.push({tipo: "noticias", aba: aba === "formiga" ? "lavras" : aba, onde: i.tag, titulo: i.titulo, texto: i.resumo, extra: i.angulo && "Ângulo: " + i.angulo, url: i.url, fonte: i.fonte, data: i.data, cod: n ? "" : "n" + resumo(i.url || "")});
     }
    }
    vistas.forEach(x => novas.add(x));
