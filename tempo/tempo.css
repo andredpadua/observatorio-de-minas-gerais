@@ -1,0 +1,22 @@
+/* Aba Previsão do tempo (pedida pelo André em 2026-12-22); igual nos dois observatórios */
+#tempo{--t-sol:light-dark(#d98a00,#ffd166);--t-nuvem:light-dark(#8a99a6,#b9c6d1);--t-agua:light-dark(#1f7bb8,#7cc4f2)}
+#tempo .hero{background:#1b4a72;--t-sol:#ffd166;--t-nuvem:#d5e1ea;--t-agua:#8fd0ff}
+#tempo .hero .src{color:#fff8f0;opacity:.85}#tempo .hero a{color:inherit}
+.t-ic{flex:none;width:64px;height:64px;display:block;fill:none}
+#t-agora{display:flex;align-items:center;gap:20px;flex-wrap:wrap}#t-agora .t-ic{width:110px;height:110px}#t-agora small{display:block;font-size:.55em;font-weight:600}
+.t-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t-horas{position:relative;display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.t-horas>div{position:relative;flex:1 0 100px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;font-size:26px;background:rgba(255,255,255,.08);border-radius:8px}.t-horas strong{font-size:34px}
+.t-dias{position:relative;list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+.t-dias li{position:relative;display:grid;grid-template-columns:64px minmax(0,1.3fr) auto minmax(0,1fr);gap:8px 22px;align-items:center;padding:16px 20px;border-top:1px solid var(--line);font-size:30px}.t-dias li:first-child{border-top:0}
+.t-dias li>div>span{display:block;font-size:26px;color:var(--soft)}.t-dias small{font-size:26px;font-weight:400;color:var(--soft)}
+.t-temp{white-space:nowrap}.t-dias .t-temp b{font-size:40px}.t-dias .t-temp>span:not(.t-sr){display:inline;font-size:32px}
+.t-chuva>i{display:block;height:10px;margin:4px 0;border-radius:5px;background:var(--alt);overflow:hidden}.t-chuva>i>i{display:block;height:100%;background:var(--t-agua)}
+.t-aviso{border:2px solid var(--warn);border-radius:6px;background:var(--card);padding:18px 22px;margin-bottom:22px}.t-aviso h3{margin:0;font-size:34px;color:var(--warn)}.t-aviso ul{margin:6px 0;padding-left:1.1em}.t-aviso p{margin:0}
+.t-sem{margin:0 0 22px;padding:12px 18px;border-left:6px solid var(--ok);background:var(--card)}.t-h3{font-size:36px;margin:32px 0 10px}
+.t-aviso ul.t-lav,.t-lav{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}.t-lav li{padding:12px 18px;border-left:8px solid #e0b400;background:var(--card)}.t-lav li.perigo{border-color:#e07a00}.t-lav li.grande{border-color:#d02a2a}.t-lav li>*{display:block}.t-lav span{font-size:28px}
+.t-busca>div{display:flex;flex-wrap:wrap;gap:12px}.t-busca input{flex:1 1 280px}.t-busca label{margin-top:16px}
+.t-estado{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:14px}
+.t-estado button{display:flex;align-items:center;gap:16px;min-width:0;padding:14px 18px;text-align:left;font:26px/1.35 "Libre Franklin",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer}.t-estado button:hover b{text-decoration:underline}
+.t-estado button>span>*{display:block}.t-estado b{font-size:31px}
+@media(max-width:699px){.t-dias li{grid-template-columns:56px minmax(0,1fr);padding:16px 14px}.t-dias .t-ic{width:56px;height:56px}.t-temp,.t-chuva{grid-column:1/-1}#t-agora .t-ic{width:84px;height:84px}}
