@@ -17,3 +17,11 @@
 .cm-filhos{margin-top:14px;padding-left:16px;border-left:4px solid var(--line)}.cm-filhos li{padding:10px 14px}
 .cm-form.resposta{margin-top:14px}
 @media print{.cm-form{display:none}}
+.cm-anexo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;position:relative}
+.cm-form .cm-arq{position:absolute;width:1px;height:1px;padding:0;border:0;opacity:0}
+.cm-form .cm-bt-arq{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:24px;font-weight:600;font-size:26px;cursor:pointer}
+.cm-arq:focus-visible+.cm-bt-arq{outline:3px solid var(--rust);outline-offset:3px}
+.cm-mini{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.cm-mini[hidden]{display:none}
+.cm-mini img{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.cm-form .cm-mini button{background:none;color:var(--ink);font-weight:600}
+.cm-foto img{display:block;max-width:100%;max-height:70vh;height:auto;border-radius:8px;margin:6px 0 10px}

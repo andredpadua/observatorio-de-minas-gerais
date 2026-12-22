@@ -2,7 +2,7 @@
    passo a passo ilustrado para pôr o site como aplicativo na tela do iPhone e do Android. data-site diz qual é o site. */
 (() => {
  const caixa = document.getElementById("instalar"); if (!caixa) return;
- const BASE = "https://andredpadua.github.io/", MG = {url: BASE + "observatorio-de-minas-gerais/", app: "Observatório MG", nome: "Observatório da Política Mineira"}, LAVRAS = {url: BASE + "observatorio-da-politica-em-lavras/", app: "Política Lavras", nome: "Observatório da Política em Lavras"};
+ const BASE = "https://andredpadua.github.io/", MG = {url: BASE + "observatorio-de-minas-gerais/", app: "Minas", nome: "Observatório da Política Mineira"}, LAVRAS = {url: BASE + "observatorio-da-politica-em-lavras/", app: "Lavras", nome: "Observatório da Política em Lavras"};
  const [S, OUTRO] = caixa.dataset.site === "mg" ? [MG, LAVRAS] : [LAVRAS, MG];
  const $ = id => document.getElementById(id), UA = navigator.userAgent;
  const IPHONE = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), ANDROID = /Android/.test(UA);
