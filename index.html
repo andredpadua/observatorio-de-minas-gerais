@@ -45,7 +45,8 @@ html{scroll-padding-top:140px}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.35 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-a{color:inherit}
+/* sem palavras sublinhadas (pedido do André em 2026-12-22): nome da fonte em negrito */
+a{color:inherit;text-decoration:none}:is(p,td,dd,small,.src) a{font-weight:600}a:focus-visible{text-decoration:underline}@media(hover:hover){a:hover{text-decoration:underline}}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .scroll{overflow-x:auto}
 /* masthead */
@@ -111,7 +112,7 @@ a{color:inherit}
 #lavras .hero{background:#1d4f4f}
 .lavras-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:14px max(5vw,16px);background:#ffd23f;color:#1d1510;text-align:center;font-size:17px;border-bottom:3px solid #1d1510}.lavras-topo a{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px;border-radius:24px;background:#1d1510;color:#ffd23f;font-size:18px;font-weight:700;line-height:1.2;text-decoration:none}.lavras-topo a:hover,.lavras-topo a:focus-visible{background:#4a2c6d;color:#fff}
 .cid-mapa svg{display:block;width:100%;max-height:420px}.cid-mapa path{fill:rgba(255,255,255,.12);stroke:#fff8f0;stroke-width:2}.cid-mapa text{fill:#fff8f0;font-size:44px;font-weight:800}.cid-mapa text.bh{font-size:34px;font-weight:500}.cid-mapa circle{fill:#fff8f0}.cid-mapa circle.cid{fill:#ffd23f}
-.cid-mapa ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.cid-mapa button{font:inherit;font-weight:800;min-height:44px;padding:0 6px 0 0;background:none;border:0;color:#ffd23f;text-decoration:underline;cursor:pointer}
+.cid-mapa ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.cid-mapa button{font:inherit;font-weight:800;min-height:44px;padding:0 6px 0 0;background:none;border:0;color:#ffd23f;cursor:pointer}
 .cid-todas{font:inherit;font-weight:700;margin-top:18px;min-height:48px;padding:6px 22px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.cid-todas:hover{text-decoration:underline}
 .cidade>.wrap>.kick{margin:0;color:var(--soft)}.cid-man{font-size:clamp(23px,2vw,27px);line-height:1.15;margin:14px 0 8px}.cid-res{margin:0 0 22px;max-width:72ch}.cid-obs{margin:32px 0 12px}#formiga{background:var(--alt)}
 .lavras-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.lavras-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}.lavras-links a:hover{text-decoration:underline}
