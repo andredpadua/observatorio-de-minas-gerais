@@ -3,39 +3,39 @@
 #lupa:not([hidden])~#arquivo{display:none}
 #t-lupa svg{flex:none;width:24px;height:24px;margin-right:10px}
 #lp-form{margin-block:22px;max-width:980px}
-#lp-form label{font-size:28px}
+#lp-form label{font-size:16px}
 #lp-form>div{display:flex;flex-wrap:wrap;gap:12px}
-#lp-form input{flex:1 1 320px;max-width:none;min-height:60px;border:0;border-radius:8px;background:#fff;color:#1d1510;color-scheme:light}
+#lp-form input{flex:1 1 320px;max-width:none;min-height:48px;border:0;border-radius:8px;background:#fff;color:#1d1510;color-scheme:light}
 #lp-form input::placeholder{color:#6b5a4c}
-#lp-form button{min-height:60px;padding:0 30px;border:0;border-radius:30px;background:#ffd23f;color:#1d1510;font:700 30px "Libre Franklin",sans-serif;cursor:pointer}
+#lp-form button{min-height:48px;padding:0 30px;border:0;border-radius:30px;background:#ffd23f;color:#1d1510;font:700 17px "Libre Franklin",sans-serif;cursor:pointer}
 #lp-form button:hover{background:#ffdf73}
 #lp-form :focus-visible{outline-color:#ffd23f}
-.lp-h{margin:0 0 14px;font-size:clamp(36px,3.2vw,44px);line-height:1.15}
+.lp-h{margin:0 0 14px;font-size:clamp(23px,2vw,27px);line-height:1.15}
 .lp-h small{font-size:.65em;font-weight:600;color:var(--soft)}
 #lp-inicio .chips{margin-bottom:36px}
 .lp-dicas{display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:72ch}
 .lp-dicas i{font-style:normal;font-weight:600;color:var(--teal)}
 #lp-n{margin:0 0 18px;scroll-margin-top:90px;max-width:72ch}#lp-n:empty{display:none}
 .lp-sel{display:flex;flex-wrap:wrap;gap:14px 20px;margin-bottom:28px}
-.lp-sel label{flex:0 1 380px;margin:0;font-size:26px}
-.lp-sel select{display:block;width:100%;min-height:52px;margin-top:6px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:400 28px "Libre Franklin",sans-serif}
+.lp-sel label{flex:0 1 380px;margin:0;font-size:15px}
+.lp-sel select{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:400 16px "Libre Franklin",sans-serif}
 .lp-grupo{margin-bottom:40px}
 .lp-grupo ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .lp-item{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:8px}
-.lp-item p{margin:0 0 8px;font-size:30px;line-height:1.45;max-width:72ch}
-.lp-item h3{margin:0 0 8px;font-size:34px;line-height:1.25;max-width:40em}
-.lp-item .lp-onde{font-size:26px;color:var(--soft)}
-.lp-item .lp-dia{font-weight:800;font-size:32px}
+.lp-item p{margin:0 0 8px;font-size:17px;line-height:1.35;max-width:72ch}
+.lp-item h3{margin:0 0 8px;font-size:20px;line-height:1.25;max-width:40em}
+.lp-item .lp-onde{font-size:15px;color:var(--soft)}
+.lp-item .lp-dia{font-weight:800;font-size:18px}
 .lp-item .lp-voto{font-weight:700}.lp-voto.sim{color:var(--ok)}.lp-voto.nao{color:var(--bad)}
 .lp-item mark{background:light-dark(#ffe58a,#6b5200);color:inherit;border-radius:3px;padding:0 2px}
-.lp-item .lp-links{display:flex;flex-wrap:wrap;gap:4px 28px;margin:6px 0 0;font-size:28px}
+.lp-item .lp-links{display:flex;flex-wrap:wrap;gap:4px 28px;margin:6px 0 0;font-size:16px}
 .lp-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.lp-item details{margin:4px 0}.lp-item summary{min-height:44px;padding:4px 0;font-size:28px;font-weight:600;cursor:pointer}
-.lp-item details p{font-size:28px;max-width:none}
-.lp-mais,#lp-comp,#lp-denovo{min-height:52px;margin-top:14px;padding:6px 24px;border:2px solid var(--ink);border-radius:26px;background:none;color:var(--ink);font:700 28px "Libre Franklin",sans-serif;cursor:pointer}
+.lp-item details{margin:4px 0}.lp-item summary{min-height:44px;padding:4px 0;font-size:16px;font-weight:600;cursor:pointer}
+.lp-item details p{font-size:16px;max-width:none}
+.lp-mais,#lp-comp,#lp-denovo{min-height:48px;margin-top:14px;padding:6px 24px;border:2px solid var(--ink);border-radius:26px;background:none;color:var(--ink);font:700 16px "Libre Franklin",sans-serif;cursor:pointer}
 .lp-mais:hover,#lp-comp:hover,#lp-denovo:hover{background:var(--ink);color:var(--bg)}
 #lp-denovo{margin:0}
 .lp-fim{margin:0 0 14px}
-@media(max-width:699px){.lp-item{padding:16px}.lp-item h3{font-size:31px}.lp-item p{font-size:28px}}
+@media(max-width:699px){.lp-item{padding:16px}.lp-item h3{font-size:19px}.lp-item p{font-size:16px}}
 @media print{#lp-form,#lp-filtros,.lp-mais,.lp-fim{display:none}}
 @media(max-width:699px){#lp-tipos{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}#lp-tipos .chip{flex:none;max-width:none}#lp-form button{flex:1}}

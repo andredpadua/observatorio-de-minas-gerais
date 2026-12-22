@@ -6,7 +6,7 @@ h2 .ct-par{margin-left:12px}h2 .ct-par .cc-bt{margin-left:0}
 .ct-bt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ct-bt[aria-pressed=true] svg{fill:currentColor}
 .hero .ct-bt[aria-pressed=true],.vcard .ct-bt[aria-pressed=true]{background:#fff;color:#1b1512}
-.ct-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;padding:14px 20px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 24px/1.35 "Libre Franklin",sans-serif}
+.ct-aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;width:max-content;max-width:calc(100vw - 48px);box-sizing:border-box;padding:14px 20px;border-radius:10px;background:var(--ink);color:var(--bg);font:600 14px/1.35 "Libre Franklin",sans-serif}
 .ct-aviso[hidden]{display:none}
 @media(max-width:640px){.ult li .ct-par{grid-column:1/-1;grid-row:3}}
 @media print{.ct-bt{display:none}}
