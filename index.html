@@ -256,19 +256,19 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 .canal{background:#fff8f0;color:#1d1510;border-bottom:1px solid var(--line)}
 :root[data-theme=dark] .canal{background:#2a1d14;color:#f3e9de}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .canal{background:#2a1d14;color:#f3e9de}}
-.canal .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 22px;align-items:center}
-@media(max-width:640px){.canal .wrap{grid-template-columns:auto minmax(0,1fr)}.canal .go{grid-column:1/-1}}
-.canal svg{width:56px;height:56px;display:block}
-.canal h2{font-size:39.2px;line-height:1.15;margin:0 0 4px}
-.canal p{margin:0;font-size:32px;max-width:70ch}
-.canal .go{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:#c4302b;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.canal .wrap{display:flex;align-items:center;gap:8px 14px;padding-block:8px}
+.canal svg{flex:none;width:34px;height:34px;display:block}
+.canal b{white-space:nowrap}
+.canal p{margin:0;font-size:26px;line-height:1.2;min-width:0;hyphens:none}
+.canal .go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:22px;background:#c4302b;color:#fff;font-size:24px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media(max-width:480px){.canal p{font-size:21px}.canal .wrap{gap:8px 10px}}
 .canal .go:hover{background:#a52520}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:26px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:26px}.stack td:empty{display:none}}
 /* letras-grandes: textos com o dobro do tamanho (pedido do André em 2026-12-22); ajustes para caberem na tela */
 body{overflow-wrap:break-word}
 p,h1,h2,h3,h4,li,dd,dt,td,summary{overflow-wrap:anywhere}
-@media(max-width:699px){p,li,dd{hyphens:auto}.canal .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:699px){p,li,dd{hyphens:auto}}
 @media(max-width:1399px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
 .top5{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -340,13 +340,10 @@ matchMedia("(min-width:1000px)").addEventListener("change",()=>abre(false));})()
 <!-- /menu -->
 
 <!-- ============ ABERTURA: CANAL ============ -->
-<aside class="canal band" style="padding-block:18px" aria-label="Canal no YouTube"><div class="wrap">
+<aside class="canal band" style="padding-block:0" aria-label="Canal no YouTube"><div class="wrap">
  <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="8" width="52" height="40" rx="11" fill="#c4302b"/><path d="M23 19 L38 28 L23 37Z" fill="#fff"/></svg>
- <div>
-  <h2>Canal André Pádua no YouTube</h2>
-  <p>Vídeo-ensaios sobre política brasileira. Os temas acompanhados aqui, da dívida de Minas à mineração, viram análise em vídeo no canal <b>@andredpadua</b>.</p>
- </div>
- <a class="go" href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Assistir no YouTube</a>
+ <p><b>@andredpadua</b> no YouTube</p>
+ <a class="go" href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Assistir</a>
 </div></aside>
 
 <!-- ============ PRINCIPAIS DO DIA ============ -->
@@ -1929,7 +1926,7 @@ const EDICOES = [
  /* ---------- divisões ---------- */
  const INICIO = "destaques"; /* aba que abre quando o link não tem # */
  function rota(){
-  const h = location.hash.slice(1), k = ["destaques","estaduais","federais","senadores","tempo","jnb"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
+  const h = location.hash.slice(1).split("/")[0], k = ["destaques","estaduais","federais","senadores","tempo","jnb"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
   for (const x of ["destaques", ...DIVS.map(D => D.k), "estaduais", "federais", "senadores", "tempo", "jnb"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
   const t = $("t-"+k), T = t.parentElement; T.scrollTop = Math.max(0, t.offsetTop - T.clientHeight / 2);
  }
@@ -1950,6 +1947,10 @@ const EDICOES = [
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- compartilhar: botão de compartilhar em cada notícia e informação (pedido do André, 2026-12-22); não remover -->
+<link rel="stylesheet" href="compartilhar/compartilhar.css">
+<script src="compartilhar/compartilhar.js" data-site="https://andredpadua.github.io/observatorio-de-minas-gerais/" defer></script>
+<!-- /compartilhar -->
 <!-- voltar-topo: seta fixa no meio da borda direita que volta ao topo da página (pedido do André, 2026-12-21); não remover -->
 <style>
 #voltar-topo{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);box-shadow:0 2px 10px rgb(0 0 0/.35);cursor:pointer}
