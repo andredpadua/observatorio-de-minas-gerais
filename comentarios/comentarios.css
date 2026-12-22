@@ -22,6 +22,6 @@
 .cm-form .cm-bt-arq{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--ink);border-radius:24px;font-weight:600;font-size:15px;cursor:pointer}
 .cm-arq:focus-visible+.cm-bt-arq{outline:3px solid var(--rust);outline-offset:3px}
 .cm-mini{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.cm-mini[hidden]{display:none}
-.cm-mini img{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.cm-mini img{width:96px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .cm-form .cm-mini button{background:none;color:var(--ink);font-weight:600}
 .cm-foto img{display:block;max-width:100%;max-height:70vh;height:auto;border-radius:8px;margin:6px 0 10px}
