@@ -32,6 +32,8 @@
   if (e.matches("tr")) { const t = texto(e.cells[0].querySelector("b") || e.cells[0]), s = texto(e.closest("section")?.querySelector("h2")); return {aba, titulo: s ? `${t} (${s})` : t, cod: "i" + resumo(dono + t), onde: e.lastElementChild}; }
   const h = e.querySelector("h3"); return h && {aba, titulo: texto(h), cod: "i" + resumo(dono + texto(h)), onde: e};
  }
+ /* botão do início da página: compartilha o endereço do site, sem aba */
+ for (const b of document.querySelectorAll(".cc-site")) b._item = {titulo: NOME, site: true};
  const itens = new WeakMap();
  function decorar() {
   for (const e of document.querySelectorAll(ALVOS)) {
@@ -64,7 +66,7 @@
  document.addEventListener("click", async ev => {
   const x = ev.target.closest(".cc-bt, #lp-comp")?._item; if (!x) return;
   ev.preventDefault(); ev.stopPropagation(); /* o botão do vídeo fica dentro do link do vídeo */
-  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
+  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = x.site ? SITE : x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
    try { await navigator.share({text: t, url: u}); return; } catch (e) { if (e.name === "AbortError") return; }
   }
