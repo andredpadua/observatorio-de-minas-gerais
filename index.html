@@ -316,6 +316,7 @@ button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
  <div class="topo"><strong>Observatório da Política Mineira</strong><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Tópicos</button></div>
  <nav class="tabs" id="menu" aria-label="Divisões">
   <a href="#destaques" id="t-destaques">Principais do dia</a>
+  <a href="#lupa" id="t-lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Lupa</a>
   <a href="#lavras" id="t-lavras">Lavras em Foco</a>
   <a href="#cleitinho" id="t-cleitinho">De Olho no Cleitinho</a>
   <a href="#impostos" id="t-impostos">Para onde vai o seu imposto</a>
@@ -826,6 +827,12 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 <link rel="stylesheet" href="comentarios/comentarios.css">
 <div id="comentarios" class="div" hidden></div>
 <!-- /comentarios -->
+
+<!-- lupa: aba Lupa, pesquisa por assunto em todo o site (pedida pelo André em 2026-12-22); código na pasta lupa/; não remover -->
+<link rel="stylesheet" href="lupa/lupa.css">
+<div id="lupa" class="div" data-site="mg" hidden></div>
+<script src="lupa/lupa.js" defer></script>
+<!-- /lupa -->
 
 <!-- instalar: aba Instale no celular, tutorial para pôr o site como aplicativo no iPhone e no Android (pedida pelo André em 2026-12-22); código na pasta instalar/; não remover -->
 <link rel="stylesheet" href="instalar/instalar.css">
@@ -1957,8 +1964,8 @@ const EDICOES = [
  /* ---------- divisões ---------- */
  const INICIO = "destaques"; /* aba que abre quando o link não tem # */
  function rota(){
-  const h = location.hash.slice(1).split("/")[0], k = ["destaques","estaduais","federais","senadores","tempo","jnb","comentarios","instalar"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
-  for (const x of ["destaques", ...DIVS.map(D => D.k), "estaduais", "federais", "senadores", "tempo", "jnb", "comentarios", "instalar"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
+  const h = location.hash.slice(1).split("/")[0], k = ["destaques","lupa","estaduais","federais","senadores","tempo","jnb","comentarios","instalar"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
+  for (const x of ["destaques", "lupa", ...DIVS.map(D => D.k), "estaduais", "federais", "senadores", "tempo", "jnb", "comentarios", "instalar"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
   const t = $("t-"+k), T = t.parentElement; T.scrollTop = Math.max(0, t.offsetTop - T.clientHeight / 2);
  }
  function jnbEmbeds(){ if ($("jnb").hidden) return; if (window.instgrm) { instgrm.Embeds.process(); return; } if (document.getElementById("ig-embed")) return; const sc = document.createElement("script"); sc.id = "ig-embed"; sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
