@@ -12,7 +12,7 @@
 
  /* título, código e lugar do botão de cada tipo de item; null = item sem botão */
  function ler(e) {
-  const aba = e.closest(".div").id;
+  const aba = e.closest(".div").id; if (aba === "lupa") return null; /* a Lupa tem um botão só, para a pesquisa inteira */
   if (e.matches(".hero .wrap > div:first-child")) { const h = texto(e.querySelector("h1")); return h ? {aba, titulo: aba === "tempo" ? "Previsão do tempo: agora, próximas horas e 7 dias" : h, cod: "topo", onde: e, largo: true} : null; }
   if (e.matches(".fig")) { const h = e.querySelector("h2"), t = texto(h); return h && {aba, titulo: `${t} (${texto(document.getElementById("t-" + aba))})`, cod: "f" + resumo(t), onde: h}; }
   if (e.matches("h2.sec")) { const t = texto(e); return t ? {aba, titulo: `${t} (${texto(document.getElementById("t-" + aba))})`, cod: "s" + resumo(t), onde: e} : null; }
@@ -62,7 +62,7 @@
   caixa.showModal();
  }
  document.addEventListener("click", async ev => {
-  const x = ev.target.closest(".cc-bt")?._item; if (!x) return;
+  const x = ev.target.closest(".cc-bt, #lp-comp")?._item; if (!x) return;
   ev.preventDefault(); ev.stopPropagation(); /* o botão do vídeo fica dentro do link do vídeo */
   const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
@@ -83,7 +83,7 @@
  function abrirLink() {
   const n = ++vez, [aba, cod] = location.hash.slice(1).split("/"); mexeu = false;
   document.querySelector(".cc-alvo")?.classList.remove("cc-alvo"); document.getElementById("cc-aviso")?.remove();
-  const D = cod && document.getElementById(aba); if (!D?.matches(".div")) return;
+  const D = cod && document.getElementById(aba); if (!D?.matches(".div") || aba === "lupa") return;
   const ini = Date.now();
   (function procura() {
    if (n !== vez) return; decorar();

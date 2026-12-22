@@ -3,7 +3,7 @@
 
 Uso: python3 parlamentares/gerar.py [estaduais] [federais] [senadores]     (sem nada, faz os três)
 Só usa a biblioteca padrão, o curl e o pdftotext. Fontes: dados abertos da ALMG, da Câmara e do Senado.
-Grava <casa>.json, projetos/<casa>-<id>.json e fotos/<casa>-<id>.jpg. Se uma casa falhar, os arquivos dela ficam como estavam.
+Grava <casa>.json, busca-<casa>.json (aba Lupa), projetos/<casa>-<id>.json e fotos/<casa>-<id>.jpg. Se uma casa falhar, os arquivos dela ficam como estavam.
 """
 import collections, csv, datetime, json, pathlib, re, shutil, subprocess, sys, tempfile, time, unicodedata
 from concurrent.futures import ThreadPoolExecutor
@@ -85,6 +85,15 @@ def foto(casa, k, url):
             if b[:2] == b"\xff\xd8": f.write_bytes(b)
         except RuntimeError as e: print("sem foto:", k, e)
     return f"parlamentares/fotos/{f.name}" if f.exists() else ""
+def indice(casa, perfis):
+    """busca-<casa>.json, usado pela aba Lupa: cada projeto uma vez só, [número, título, data, situação, [ids dos autores], total de autores, link]."""
+    P = {}
+    for p in perfis:
+        for x in json.loads((AQUI / "projetos" / f"{casa}-{p['id']}.json").read_text(encoding="utf-8")):
+            P.setdefault(x["u"], [x["r"], x["t"], x["d"], x["st"], [], x["n"], x["u"]])[4].append(p["id"])
+    L = sorted(P.values(), key=lambda x: x[2], reverse=True)
+    (AQUI / f"busca-{casa}.json").write_text("[\n" + ",\n".join(json.dumps(x, ensure_ascii=False, separators=(",", ":")) for x in L) + "\n]\n", encoding="utf-8")
+
 def gravar(casa, d, projetos, minimo):
     """minimo: {'perfis': n, 'votacoes': n}; abaixo disso, a fonte falhou e nada é gravado."""
     if len(d["perfis"]) < minimo["perfis"] or len(d["votacoes"]) < minimo["votacoes"]:
@@ -99,6 +108,7 @@ def gravar(casa, d, projetos, minimo):
     vivos = {f"{casa}-{p['id']}.json" for p in d["perfis"]}
     for f in pasta.glob(f"{casa}-*.json"):
         if f.name not in vivos: f.unlink()
+    indice(casa, d["perfis"])
     d = {"atualizado": HOJE, "inicio": INICIO, **d}
     (AQUI / f"{casa}.json").write_text("{\n" + ",\n".join(enxuto(k) + ":" + ("[\n" + ",\n".join(map(enxuto, v)) + "\n]" if isinstance(v, list) else enxuto(v)) for k, v in d.items()) + "\n}\n", encoding="utf-8")
     print(f"{casa}: {len(d['perfis'])} perfis, {len(d['votacoes'])} votações, {sum(p['np'] for p in d['perfis'])} projetos, {d['semNome']} sem voto individual.")
