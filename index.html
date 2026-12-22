@@ -358,6 +358,7 @@ button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
   <a href="#seguranca" id="t-seguranca">Segurança</a>
   <a href="#corrupcao" id="t-corrupcao">Corrupção</a>
   <a href="#mineracao" id="t-mineracao">Mineração</a>
+  <a href="#secretarias" id="t-secretarias">Secretarias de Minas</a>
   <a href="#estaduais" id="t-estaduais">Deputados estaduais</a>
   <a href="#federais" id="t-federais">Deputados federais</a>
   <a href="#senadores" id="t-senadores">Senadores</a>
@@ -875,6 +876,13 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
  </main>
 </div>
 <!-- /cidades -->
+
+<!-- secretarias: aba Secretarias de Minas (pedida pelo André em 2026-12-22); dados e código na pasta secretarias/; não remover -->
+<link rel="stylesheet" href="secretarias/painel.css">
+<div id="secretarias" class="div" hidden></div>
+<script src="secretarias/dados.js" defer></script>
+<script src="secretarias/painel.js" defer></script>
+<!-- /secretarias -->
 
 <!-- parlamentares: abas Deputados estaduais, Deputados federais e Senadores (pedidas pelo André em 2026-12-22); dados e código na pasta parlamentares/; não remover -->
 <link rel="stylesheet" href="parlamentares/painel.css">
@@ -2051,8 +2059,8 @@ const EDICOES = [
  /* ---------- divisões ---------- */
  const INICIO = "destaques"; /* aba que abre quando o link não tem # */
  function rota(){
-  const g = location.hash.slice(1).split("/")[0], h = NA_ABA[g] || g, k = ["destaques","lupa","estaduais","federais","senadores","tempo","jnb","comentarios","instalar"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
-  for (const x of ["destaques", "lupa", ...DIVS.map(D => D.k), "estaduais", "federais", "senadores", "tempo", "jnb", "comentarios", "instalar"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
+  const g = location.hash.slice(1).split("/")[0], h = NA_ABA[g] || g, k = ["destaques","lupa","secretarias","estaduais","federais","senadores","tempo","jnb","comentarios","instalar"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
+  for (const x of ["destaques", "lupa", ...DIVS.map(D => D.k), "secretarias", "estaduais", "federais", "senadores", "tempo", "jnb", "comentarios", "instalar"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
   const t = $("t-"+k), T = t.parentElement; T.scrollTop = Math.max(0, t.offsetTop - T.clientHeight / 2);
  }
  function jnbEmbeds(){ if ($("jnb").hidden) return; if (window.instgrm) { instgrm.Embeds.process(); return; } if (document.getElementById("ig-embed")) return; const sc = document.createElement("script"); sc.id = "ig-embed"; sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
