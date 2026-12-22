@@ -41,7 +41,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fbf6ef,#17110d);--ink:light-dark(#1d1510,#f3e9de);--soft:light-dark(#6b5a4c,#bfae9c);--rust:light-dark(#a8401f,#e8845a);--teal:light-dark(#0d6b73,#5cc3c9);--navy:light-dark(#173b5c,#8fb8dd);--card:light-dark(#fff,#221912);--line:light-dark(#e6d9c9,#3a2b20);--alt:light-dark(#f2e6d6,#1f1610);--ok:light-dark(#2f7a3a,#7fcf8a);--warn:light-dark(#9a6a00,#e8b84a);--bad:light-dark(#a8401f,#e8845a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
+html{scroll-padding-top:140px}
 body{margin:0;background:var(--bg);color:var(--ink);font:32px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -50,10 +50,23 @@ a{color:inherit}
 .scroll{overflow-x:auto}
 /* masthead */
 /* menu à esquerda, um tópico abaixo do outro (pedido do André em 2026-12-22): fixo no computador, gaveta no celular */
-.mast{position:sticky;top:0;z-index:6;background:var(--ink);color:var(--bg)}
-.mast .topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
-.mast strong{font-size:26px;line-height:1.25;font-weight:800}
-#menu-btn{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);background:none;color:inherit;font:600 26px "Libre Franklin",sans-serif;cursor:pointer}
+.mast{position:relative;z-index:6;color:var(--bg)}
+/* cabeçalho: ícone, nome, lupa, Tópicos e atalhos (pedido do André em 2026-12-22) */
+.cab{position:sticky;top:0;z-index:4;padding:8px max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));background:light-dark(#fffdfa,#221912);border-bottom:1px solid var(--line);--marca:light-dark(#7a1f2b,#f0a3ad)}
+.cab .topo{display:flex;align-items:center;gap:8px}
+.cab .marca{flex:1;display:flex;align-items:center;gap:10px;text-decoration:none}
+.cab .marca img{flex:none;width:46px;height:46px;border-radius:50%}
+.cab .marca strong{font-size:clamp(14px,4.6vw,24px);line-height:1.18;font-weight:600;overflow-wrap:normal}
+.cab .lupa,#menu-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:46px;min-height:46px;border:0;border-radius:23px;background:light-dark(#f2e6d6,#3a2b20);color:var(--ink);font:400 20px "Libre Franklin",sans-serif;text-decoration:none;cursor:pointer}
+#menu-btn{padding:0 14px}.cab .lupa:hover,#menu-btn:hover{background:var(--line)}
+.cab .lupa span{display:none}
+.cab svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.atalhos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:6px}
+.atalhos a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 6px;border-bottom:3px solid transparent;color:var(--soft);font-size:clamp(12px,3.7vw,18px);line-height:1.25;text-decoration:none;overflow-wrap:normal}
+.atalhos a:hover{color:var(--ink)}
+.atalhos a[aria-current]{color:var(--marca);border-color:var(--marca);font-weight:600}
+@media(max-width:385px){.cab .topo,.cab .marca{gap:6px}.cab .marca img{width:40px;height:40px}#menu-btn{padding:0 10px;gap:7px;font-size:18px}.cab .lupa{min-width:44px}}
+@media(max-width:345px){.cab .marca img{display:none}}
 #menu-btn i{width:18px;height:12px;border-block:2px solid;position:relative}#menu-btn i::after{content:"";position:absolute;inset:3px 0 auto;border-top:2px solid}
 .mast .tabs{display:flex;flex-direction:column;gap:4px;overflow-y:auto;overscroll-behavior:contain;padding:12px}
 .mast .tabs a{flex:none;display:flex;align-items:center;min-height:44px;padding:6px 14px;font-size:24px;border-radius:8px;text-decoration:none;font-weight:600;line-height:1.25}
@@ -66,16 +79,20 @@ a{color:inherit}
  .mast.aberto .tabs{transform:none;visibility:visible}
 }
 @media(min-width:1000px){
- html{scroll-padding-top:20px}
+ html{scroll-padding-top:90px}
  body{padding-left:320px}
- .mast{position:fixed;left:0;top:0;bottom:0;width:320px;display:flex;flex-direction:column}
- .mast .topo{padding:20px 26px 8px}
+ .mast{position:fixed;left:0;top:0;bottom:0;width:320px;display:flex;flex-direction:column;padding-top:104px;background:var(--ink)}
+ .cab{z-index:7;display:flex;align-items:stretch;justify-content:space-between;gap:20px;height:70px;padding:0 max(32px,calc((100vw - 320px)*.04))}
+ .cab .topo{order:2}
+ .cab .marca{position:fixed;left:0;top:0;width:320px;padding:20px 20px 0;color:var(--bg);gap:14px}.cab .marca img{width:58px;height:58px}.cab .marca strong{font-size:23px}
+ .atalhos{flex:0 1 640px;margin:0}.atalhos a{justify-content:center;padding:4px 0 0;font-size:16px}
  .mast .tabs{margin-block:auto}
  #menu-btn,#menu-fundo{display:none}
  .band{padding-left:max(32px,calc((100vw - 320px)*.04));padding-right:max(32px,calc((100vw - 320px)*.04))}
 }
+@media(min-width:1150px){.cab .lupa{align-self:center;padding:0 20px 0 14px;font-size:21px}.cab .lupa span{display:inline}}
 @media(prefers-reduced-motion:reduce){.mast .tabs{transition:none}}
-@media print{body{padding-left:0}.mast{display:none}}
+@media print{body{padding-left:0}.mast,.cab{display:none}}
 .secnav{background:var(--alt);border-bottom:1px solid var(--line)}
 .secnav .wrap{display:flex;gap:4px;padding-block:6px}
 .secnav button{flex:none;font:600 30px "Libre Franklin",sans-serif;min-height:44px;padding:0 12px;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:transparent}
@@ -314,9 +331,22 @@ button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<!-- menu: tópicos à esquerda, um abaixo do outro (pedido do André em 2026-12-22); não remover -->
+<!-- cabeçalho com atalhos e menu: tópicos à esquerda, um abaixo do outro (pedido do André em 2026-12-22); não remover -->
+<header class="cab">
+ <div class="topo">
+  <a class="marca" href="#destaques"><img src="icon-192.png" alt="" width="46" height="46"><strong>Observatório da Política Mineira</strong></a>
+  <a class="lupa" href="#lupa" aria-label="Pesquisar no site"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13ZM15.5 15.5 21 21"/></svg><span>Pesquisar</span></a>
+  <button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Tópicos</button>
+ </div>
+ <nav class="atalhos" aria-label="Atalhos">
+  <a href="#destaques"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3.5 21 11M5.5 9.5V20h13V9.5M10 20v-6h4v6"/></svg><span>Início</span></a>
+  <a href="#cidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S5 15 5 9.7a7 7 0 0 1 14 0C19 15 12 21 12 21ZM12 7.3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"/></svg><span>Cidades</span></a>
+  <a href="#cleitinho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM12 9.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg><span>Cleitinho</span></a>
+  <a href="#bolso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h15.5V20H4ZM4 7.5 16 4v3.5M19.5 11.5H15a2.2 2.2 0 0 0 0 4.5h4.5"/></svg><span>Seu bolso</span></a>
+  <a href="#comentarios"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16V16H11l-5 4v-4H4Z"/></svg><span>Comentar</span></a>
+ </nav>
+</header>
 <div class="mast">
- <div class="topo"><strong>Observatório da Política Mineira</strong><button type="button" id="menu-btn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Tópicos</button></div>
  <nav class="tabs" id="menu" aria-label="Divisões">
   <a href="#destaques" id="t-destaques">Principais do dia</a>
   <a href="#lupa" id="t-lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Lupa</a>
@@ -344,6 +374,8 @@ B.addEventListener("click",()=>abre(!M.classList.contains("aberto")));F.addEvent
 N.addEventListener("click",e=>{if(e.target.closest("a"))abre(false)});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&M.classList.contains("aberto")){abre(false);B.focus()}});
 matchMedia("(min-width:1000px)").addEventListener("change",()=>abre(false));})();</script>
+<script>/* atalho da aba aberta */(()=>{const A=document.querySelectorAll(".atalhos a"),marca=()=>{let k=location.hash.slice(1).split("/")[0];if(k==="lavras"||k==="formiga")k="cidades";else if(k!=="cidades"&&!document.getElementById("t-"+k))k="destaques";for(const a of A)a.hash==="#"+k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")};addEventListener("hashchange",marca);marca();
+document.querySelector(".cab .lupa").addEventListener("click",()=>setTimeout(()=>document.querySelector("#lp-form input")?.focus(),60));})();</script>
 <!-- /menu -->
 
 <!-- ============ ABERTURA: CANAL ============ -->
