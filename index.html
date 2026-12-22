@@ -323,6 +323,9 @@ button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
   <a href="#seguranca" id="t-seguranca">Segurança</a>
   <a href="#corrupcao" id="t-corrupcao">Corrupção</a>
   <a href="#mineracao" id="t-mineracao">Mineração</a>
+  <a href="#estaduais" id="t-estaduais">Deputados estaduais</a>
+  <a href="#federais" id="t-federais">Deputados federais</a>
+  <a href="#senadores" id="t-senadores">Senadores</a>
   <a href="#jnb" id="t-jnb">JNB</a>
  </nav>
 </div>
@@ -803,6 +806,14 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
   </div></section>
  </main>
 </div>
+
+<!-- parlamentares: abas Deputados estaduais, Deputados federais e Senadores (pedidas pelo André em 2026-12-22); dados e código na pasta parlamentares/; não remover -->
+<link rel="stylesheet" href="parlamentares/painel.css">
+<div id="estaduais" class="div" hidden></div>
+<div id="federais" class="div" hidden></div>
+<div id="senadores" class="div" hidden></div>
+<script src="parlamentares/painel.js" defer></script>
+<!-- /parlamentares -->
 
 <!-- ============ JNB: JUVENTUDE NACIONALISTA BRASILEIRA (página fixa; a tarefa diária não mexe) ============ -->
 <div id="jnb" class="div" hidden>
@@ -1897,8 +1908,8 @@ const EDICOES = [
  /* ---------- divisões ---------- */
  const INICIO = "destaques"; /* aba que abre quando o link não tem # */
  function rota(){
-  const h = location.hash.slice(1), k = ["destaques","jnb"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
-  for (const x of ["destaques", ...DIVS.map(D => D.k), "jnb"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
+  const h = location.hash.slice(1), k = ["destaques","estaduais","federais","senadores","jnb"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
+  for (const x of ["destaques", ...DIVS.map(D => D.k), "estaduais", "federais", "senadores", "jnb"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
   const t = $("t-"+k), T = t.parentElement; T.scrollTop = Math.max(0, t.offsetTop - T.clientHeight / 2);
  }
  function jnbEmbeds(){ if ($("jnb").hidden) return; if (window.instgrm) { instgrm.Embeds.process(); return; } if (document.getElementById("ig-embed")) return; const sc = document.createElement("script"); sc.id = "ig-embed"; sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
