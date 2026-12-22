@@ -144,7 +144,7 @@
  }
  const aviso = (casa, t) => { $(casa).innerHTML = `<section class="hero band"><div class="wrap"><div><p class="kick">${esc(CASAS[casa].kick)}</p><h1>${esc(CASAS[casa].titulo)}</h1><p class="lead">${t}</p></div></div></section>`; };
  async function rota() {
-  const casa = location.hash.slice(1); if (!CASAS[casa] || estado[casa]) return;
+  const casa = location.hash.slice(1).split("/")[0]; if (!CASAS[casa] || estado[casa]) return;
   estado[casa] = {}; aviso(casa, "Carregando os perfis…");
   try { montar(casa, await chega(`parlamentares/${casa}.json`)); }
   catch { delete estado[casa]; aviso(casa, `Os perfis não carregaram aqui. ${link(SITE + "#" + casa, "Abra esta parte no site")} ou atualize a página.`); }
