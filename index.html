@@ -309,6 +309,12 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
 
 <!-- ============ PRINCIPAIS DO DIA ============ -->
 <div id="destaques" class="div" hidden>
+  <!-- top5: cinco notícias em destaque lado a lado, tiradas dos destaques da edição (pedido do André); não remover -->
+  <section class="s band" id="p-top5" style="padding-block:24px 8px"><div class="wrap">
+   <h2 class="sec">Em destaque</h2>
+   <div class="top5" id="p-top5list"></div>
+  </div></section>
+  <!-- /top5 -->
  <header class="hero band"><div class="wrap">
   <div>
    <p class="kick" id="p-kick">Principais do dia</p>
@@ -318,12 +324,6 @@ T.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);add
   <div class="fig"><h2>As pautas de hoje</h2><ul class="pautas" id="p-pautas"></ul></div>
  </div></header>
  <main>
-  <!-- top5: cinco notícias em destaque lado a lado, tiradas dos destaques da edição (pedido do André); não remover -->
-  <section class="s band" id="p-top5"><div class="wrap">
-   <h2 class="sec">Em destaque</h2>
-   <div class="top5" id="p-top5list"></div>
-  </div></section>
-  <!-- /top5 -->
   <!-- ultimas: faixa "Últimas" com manchetes automáticas dos portais, lida de ultimas.json (pedido do André); não remover -->
   <section class="s band" id="ultimas" hidden><div class="wrap">
    <h2 class="sec"><span class="vivo" aria-hidden="true"></span>Últimas</h2>
