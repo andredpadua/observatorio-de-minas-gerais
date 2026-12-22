@@ -1766,5 +1766,22 @@ const EDICOES = [
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<!-- voltar-topo: seta fixa no meio da borda direita que volta ao topo da página (pedido do André, 2026-12-21); não remover -->
+<style>
+#voltar-topo{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);box-shadow:0 2px 10px rgb(0 0 0/.35);cursor:pointer}
+#voltar-topo:hover{background:var(--teal)}
+#voltar-topo[hidden]{display:none}
+@media print{#voltar-topo{display:none}}
+</style>
+<button type="button" id="voltar-topo" aria-label="Voltar ao topo" title="Voltar ao topo" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
+<script>
+(() => {
+ const b = document.getElementById("voltar-topo"), ver = () => { b.hidden = scrollY < 200; };
+ b.addEventListener("click", () => scrollTo({top:0, behavior:"instant"}));
+ addEventListener("scroll", ver, {passive:true});
+ ver();
+})();
+</script>
+<!-- /voltar-topo -->
 </body>
 </html>
