@@ -3,18 +3,20 @@
 (() => {
  const SITE = document.currentScript.dataset.site, NOME = document.title.split(/ [·|–-] /)[0];
  const ICONE = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8h14v-8"/></svg>`;
- const ALVOS = ".div article, .div .items > div, .div .kpi, .div ul.ag > li, .div ul.ult > li, .div tbody > tr, #tempo .hero .wrap > div:first-child";
+ const ALVOS = ".div .hero .wrap > div:first-child, .div .hero .fig, .div h2.sec, .div article, .div .items > div, .div .cols > div, .div .kpi, .div .vcard, .div ul.ag > li, .div .tl > li, .div ul.ult > li, .div tbody > tr";
  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const texto = e => (e?.textContent || "").replace(/\s+/g, " ").trim();
  const corta = (s, n) => s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
  const resumo = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
  const codNoticia = u => "n" + resumo(u);
- const fora = e => e.querySelector('a[href^="http"]');
 
  /* título, código e lugar do botão de cada tipo de item; null = item sem botão */
  function ler(e) {
   const aba = e.closest(".div").id;
-  if (aba === "tempo") return {aba, titulo: "Previsão do tempo: agora, próximas horas e 7 dias", cod: "", onde: e, largo: true};
+  if (e.matches(".hero .wrap > div:first-child")) { const h = texto(e.querySelector("h1")); return h ? {aba, titulo: aba === "tempo" ? "Previsão do tempo: agora, próximas horas e 7 dias" : h, cod: "topo", onde: e, largo: true} : null; }
+  if (e.matches(".fig")) { const h = e.querySelector("h2"), t = texto(h); return h && {aba, titulo: `${t} (${texto(document.getElementById("t-" + aba))})`, cod: "f" + resumo(t), onde: h}; }
+  if (e.matches("h2.sec")) { const t = texto(e); return t ? {aba, titulo: `${t} (${texto(document.getElementById("t-" + aba))})`, cod: "s" + resumo(t), onde: e} : null; }
+  if (e.matches(".vcard")) { const t = texto(e.querySelector(".vt")); return {aba, titulo: t, cod: "v" + e.dataset.v, onde: e.querySelector(".vbody") || e}; }
   if (e.matches("article")) {
    const h = e.querySelector("h3"), l = h?.querySelector("a"); if (!h) return null;
    if (e.id) return {aba, titulo: e.matches(".perfil") ? `${texto(h)}: partido, função, projetos e votos` : texto(h), cod: e.id, onde: e, largo: true};
@@ -25,7 +27,7 @@
   if (e.matches(".ult > li")) { const l = e.querySelector("a.tit"); return l && {titulo: texto(l.firstChild), fonte: l.href, onde: e}; }
   const dono = e.closest("[id]").id;
   if (e.matches(".kpi")) { const r = texto(e.querySelector("span")); return {aba, titulo: `${texto(e.querySelector("b"))} ${r}`, cod: "i" + resumo(dono + r), onde: e}; }
-  if (!fora(e)) return null;
+  if (e.matches(".tl > li")) { const y = texto(e.querySelector(".y")); return {aba, titulo: corta(`${y}: ${texto(e.lastElementChild)}`, 200), cod: "i" + resumo(dono + y), onde: e.lastElementChild}; }
   if (e.matches("li")) { const p = texto(e.querySelector("p")); return {aba, titulo: `${texto(e.querySelector(".d")?.firstChild)}: ${p}`, cod: "i" + resumo(dono + p), onde: e.lastElementChild}; }
   if (e.matches("tr")) { const t = texto(e.cells[0].querySelector("b") || e.cells[0]), s = texto(e.closest("section")?.querySelector("h2")); return {aba, titulo: s ? `${t} (${s})` : t, cod: "i" + resumo(dono + t), onde: e.lastElementChild}; }
   const h = e.querySelector("h3"); return h && {aba, titulo: texto(h), cod: "i" + resumo(dono + texto(h)), onde: e};
@@ -33,13 +35,13 @@
  const itens = new WeakMap();
  function decorar() {
   for (const e of document.querySelectorAll(ALVOS)) {
-   if (itens.has(e)) continue;
-   const x = ler(e); itens.set(e, x); if (!x) continue;
+   const ja = itens.get(e); if (ja?.bt.isConnected) continue; /* o texto pode ter sido trocado e levado o botão junto */
+   delete e.dataset.cod; const x = ler(e); if (!x) continue; itens.set(e, x);
    if (x.cod && !e.id) { const base = x.cod; for (let n = 2; document.querySelector(`#${x.aba} [data-cod="${x.cod}"]`); n++) x.cod = base + "-" + n; }
    if (x.cod) e.dataset.cod = x.cod;
    const b = document.createElement("button"); b.type = "button"; b.className = "cc-bt" + (x.largo ? " largo" : "");
    b.innerHTML = ICONE + (x.largo ? "<span>Compartilhar</span>" : ""); b.setAttribute("aria-label", "Compartilhar: " + corta(x.titulo, 120)); if (!x.largo) b.title = "Compartilhar";
-   b._item = x; x.onde.append(b);
+   b._item = x; x.bt = b; x.onde.append(b);
   }
  }
 
@@ -61,12 +63,13 @@
  }
  document.addEventListener("click", async ev => {
   const x = ev.target.closest(".cc-bt")?._item; if (!x) return;
+  ev.preventDefault(); ev.stopPropagation(); /* o botão do vídeo fica dentro do link do vídeo */
   const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
    try { await navigator.share({text: t, url: u}); return; } catch (e) { if (e.name === "AbortError") return; }
   }
   abrirCaixa(t, u);
- });
+ }, true);
 
  /* ---------- abrir um link compartilhado ---------- */
  let vez = 0, mexeu = false;
@@ -84,8 +87,8 @@
   const ini = Date.now();
   (function procura() {
    if (n !== vez) return; decorar();
-   const e = [...D.querySelectorAll("[data-cod]")].find(x => x.dataset.cod === cod); if (e) return ir(e, n);
-   const i = noArquivo(cod); if (!i && Date.now() - ini < 8000 && /^(estaduais|federais|senadores)-/.test(cod)) return setTimeout(procura, 200);
+   const e = [...D.querySelectorAll("[data-cod]")].find(x => x.dataset.cod === cod && x.offsetParent); if (e) return ir(e, n);
+   const i = noArquivo(cod); if (!i && Date.now() - ini < 8000 && /^(estaduais|federais|senadores|tempo)$/.test(aba)) return setTimeout(procura, 200);
    const s = document.createElement("section"); s.id = "cc-aviso"; s.className = "s band";
    s.innerHTML = i ? `<div class="wrap"><h2 class="sec">Notícia compartilhada com você</h2><p class="sub">Ela é de uma edição anterior. As notícias de hoje estão logo abaixo.</p><div class="grid"><article><span class="tag">${esc(i.tag)}</span><h3><a href="${/^https?:\/\//.test(i.url) ? esc(i.url) : "#"}" target="_blank" rel="noopener">${esc(i.titulo)}</a></h3><p>${esc(i.resumo)}</p><span class="src">${esc(i.fonte)} · ${esc(String(i.data).split("-").reverse().join("/"))}</span></article></div></div>`
      : `<div class="wrap"><h2 class="sec">Esta informação foi atualizada</h2><p class="sub">O item que compartilharam com você mudou ou saiu desta página. Veja abaixo o que está valendo, ou procure pelo assunto no Arquivo, no fim da página.</p></div>`;

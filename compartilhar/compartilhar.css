@@ -4,6 +4,7 @@
 .cc-bt svg{flex:none;width:26px;height:26px}
 .cc-bt:hover{background:var(--ink);color:var(--bg)}
 .hero .cc-bt{color:inherit}.hero .cc-bt:hover{background:rgb(255 255 255/.18)}
+h2 .cc-bt{margin-left:12px}.vcard .cc-bt{color:inherit;margin-top:8px}
 .cc-alvo{outline:5px solid var(--rust);outline-offset:6px;scroll-margin-top:110px}
 #cc-aviso{scroll-margin-top:90px}
 .cc-caixa{border:0;border-radius:14px;padding:0;width:min(620px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
