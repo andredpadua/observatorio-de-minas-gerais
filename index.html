@@ -265,6 +265,7 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 .canal .go:hover{background:#a52520}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:26px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:26px}.stack td:empty{display:none}}
+.sub:empty{display:none}
 /* letras-grandes: textos com o dobro do tamanho (pedido do André em 2026-12-22); ajustes para caberem na tela */
 body{overflow-wrap:break-word}
 p,h1,h2,h3,h4,li,dd,dt,td,summary{overflow-wrap:anywhere}
@@ -368,7 +369,7 @@ matchMedia("(min-width:1000px)").addEventListener("change",()=>abre(false));})()
   <!-- ultimas: faixa "Últimas" com manchetes automáticas dos portais, lida de ultimas.json (pedido do André); não remover -->
   <section class="s band" id="ultimas" hidden><div class="wrap">
    <h2 class="sec"><span class="vivo" aria-hidden="true"></span>Últimas</h2>
-   <p class="sub" id="ult-sub">Manchetes dos portais sobre os temas do observatório, puxadas automaticamente a cada 5 minutos. Só título e link para a matéria original; a seleção comentada do dia fica logo abaixo.</p>
+   <p class="sub" id="ult-sub">Manchetes dos portais, atualizadas a cada 5 minutos.</p>
    <ul class="ult" id="ult-list" aria-live="polite"></ul>
    <button type="button" id="ult-mais" hidden>Ver mais manchetes</button>
   </div></section>
@@ -427,7 +428,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="d-painel"><div class="wrap">
    <h2 class="sec">Painel da dívida</h2>
-   <p class="sub">Quanto o estado deve, a quem, quanto paga e quanto isso pesa na receita. Quando duas fontes oficiais divergem, mostramos as duas.</p>
+   <p class="sub">Quanto o estado deve, a quem, quanto paga e quanto isso pesa na receita.</p>
    <div class="kpis" id="d-kpis"></div>
    <div class="two">
     <div>
@@ -478,7 +479,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="d-agenda"><div class="wrap">
    <h2 class="sec">Agenda da dívida</h2>
-   <p class="sub">Prazos e decisões já marcados. Os que já passaram aparecem esmaecidos.</p>
+   <p class="sub">Prazos e decisões já marcados.</p>
    <ul class="ag" id="d-ag"></ul>
   </div></section>
  </main>
@@ -540,13 +541,13 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="m-ind"><div class="wrap">
    <h2 class="sec">Indicadores do setor</h2>
-   <p class="sub">Os números mais recentes publicados pelos órgãos oficiais e pela imprensa especializada, com fonte e período.</p>
+   <p class="sub">Os números mais recentes do setor.</p>
    <div class="kpis" id="m-kpis"></div>
   </div></section>
 
   <section class="s band" id="m-dos"><div class="wrap">
    <h2 class="sec">Dossiês em acompanhamento</h2>
-   <p class="sub">Casos que rendem notícia ao longo de semanas. Cada dossiê reúne, em ordem, tudo o que o observatório publicou sobre ele.</p>
+   <p class="sub">Casos que rendem notícia ao longo de semanas, do começo até agora.</p>
    <div class="items" id="m-dossies"></div>
   </div></section>
 
@@ -573,7 +574,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="m-agenda"><div class="wrap">
    <h2 class="sec">Agenda da mineração</h2>
-   <p class="sub">Julgamentos, audiências e prazos dos dossiês. Os que já passaram aparecem esmaecidos.</p>
+   <p class="sub">Julgamentos, audiências e prazos dos dossiês.</p>
    <ul class="ag" id="m-ag"></ul>
   </div></section>
  </main>
@@ -602,7 +603,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="c-prom"><div class="wrap">
    <h2 class="sec">Placar de promessas</h2>
-   <p class="sub">O que Cleitinho e o vice, Luís Eduardo Falcão, prometeram na campanha e na transição, e em que pé cada promessa está. A situação de cada linha se baseia em fato com fonte. Uma promessa só é marcada como não cumprida depois de vencido o prazo que o próprio governo deu.</p>
+   <p class="sub">O que Cleitinho e o vice, Luís Eduardo Falcão, prometeram na campanha e na transição, e em que pé cada promessa está. Uma promessa só é marcada como não cumprida depois de vencido o prazo que o próprio governo deu.</p>
    <div class="tally" id="c-tally" style="margin-bottom:14px"></div>
    <div class="scroll"><table class="stack" id="c-promtab"></table></div>
   </div></section>
@@ -615,7 +616,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="c-agenda"><div class="wrap">
    <h2 class="sec">Agenda do governador</h2>
-   <p class="sub">Prazos e compromissos marcados. Os que já passaram aparecem esmaecidos.</p>
+   <p class="sub">Prazos e compromissos marcados.</p>
    <ul class="ag" id="c-ag"></ul>
   </div></section>
  </main>
@@ -644,13 +645,13 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="b-num"><div class="wrap">
    <h2 class="sec">Os números do seu bolso</h2>
-   <p class="sub">Valores que valem para quem mora em Minas. Quando o número ainda é previsão, isso está dito.</p>
+   <p class="sub">Valores que valem para quem mora em Minas.</p>
    <div class="kpis" id="b-kpis"></div>
   </div></section>
 
   <section class="s band" id="b-cal"><div class="wrap">
    <h2 class="sec">Calendário do bolso</h2>
-   <p class="sub">Vencimentos, pagamentos e mudanças com data marcada. Os que já passaram aparecem esmaecidos.</p>
+   <p class="sub">Vencimentos, pagamentos e mudanças com data marcada.</p>
    <ul class="ag" id="b-ag"></ul>
   </div></section>
  </main>
@@ -679,7 +680,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="s-ind"><div class="wrap">
    <h2 class="sec">Indicadores</h2>
-   <p class="sub">Homicídios e crimes violentos no estado, com a fonte e o período de cada número. Fontes diferentes medem coisas diferentes: compare só números do mesmo levantamento.</p>
+   <p class="sub">Homicídios e crimes violentos no estado. Fontes diferentes medem coisas diferentes: compare só números do mesmo levantamento.</p>
    <div class="kpis" id="s-kpis"></div>
   </div></section>
 
@@ -714,7 +715,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="x-casos"><div class="wrap">
    <h2 class="sec">Casos acompanhados</h2>
-   <p class="sub">Investigações, operações e processos sobre desvio de dinheiro público em Minas. Os nomes de investigados só aparecem quando já foram divulgados pelos órgãos ou pela imprensa, e sempre como acusados. Etapas: investigação, operação deflagrada, denúncia apresentada, réus, condenação em 1ª instância, condenação definitiva, absolvição ou arquivamento.</p>
+   <p class="sub">Investigações, operações e processos sobre desvio de dinheiro público em Minas. Acusado não é culpado. Etapas: investigação, operação deflagrada, denúncia apresentada, réus, condenação em 1ª instância, condenação definitiva, absolvição ou arquivamento.</p>
    <div class="scroll"><table class="stack" id="x-casotab"></table></div>
   </div></section>
  </main>
@@ -755,7 +756,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 
   <section class="s band" id="i-aplica"><div class="wrap">
    <h2 class="sec">Onde o dinheiro é aplicado</h2>
-   <p class="sub">A Constituição manda aplicar ao menos 12% da receita de impostos em saúde e 25% em educação. O estado publica o cálculo a cada dois meses; quando dois critérios dão resultados diferentes, mostramos os dois.</p>
+   <p class="sub">A Constituição manda aplicar ao menos 12% da receita de impostos em saúde e 25% em educação. O estado publica o cálculo a cada dois meses.</p>
    <div class="kpis" id="i-apkpis"></div>
   </div></section>
 
@@ -857,11 +858,11 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
   </div></section>
   <section class="s band"><div class="wrap">
    <h2 class="sec">A JNB no Instagram, por estado</h2>
-   <p class="sub">Perfis estaduais seguidos pela conta nacional @jnbrasileira e conferidos um a um em 21/12/2026. Abaixo de cada @, a primeira publicação que aparece no perfil (pode ser uma parceria com outro perfil da JNB).</p>
+   <p class="sub">Perfis estaduais seguidos pela conta nacional @jnbrasileira em 21/12/2026. Abaixo de cada @, a primeira publicação que aparece no perfil (pode ser uma parceria com outro perfil da JNB).</p>
    <ul class="jnb-uf">
     <li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.al/" target="_blank" rel="noopener"><b>Alagoas (AL)</b><span>@jnbrasileira.al</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgIf88nGG97/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/DgIf88nGG97/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.ba/" target="_blank" rel="noopener"><b>Bahia (BA)</b><span>@jnbrasileira.ba</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgoYOpUAz5e/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/DgoYOpUAz5e/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.ce/" target="_blank" rel="noopener"><b>Ceará (CE)</b><span>@jnbrasileira.ce</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhNgZdtR1ii/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/DhNgZdtR1ii/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.df/" target="_blank" rel="noopener"><b>Distrito Federal (DF)</b><span>@jnbrasileira.df</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfQR8vfts0B/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/DfQR8vfts0B/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.go/" target="_blank" rel="noopener"><b>Goiás (GO)</b><span>@jnbrasileira.go</span></a><p class="src jnb-vazio">Perfil ainda sem publicações.</p></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.mg/" target="_blank" rel="noopener"><b>Minas Gerais (MG)</b><span>@jnbrasileira.mg</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dg8mANLDyUb/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/Dg8mANLDyUb/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.pb/" target="_blank" rel="noopener"><b>Paraíba (PB)</b><span>@jnbrasileira.pb</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhJYAzmRrTj/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/DhJYAzmRrTj/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.pr/" target="_blank" rel="noopener"><b>Paraná (PR)</b><span>@jnbrasileira.pr</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhJYAzmRrTj/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/DhJYAzmRrTj/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.pe/" target="_blank" rel="noopener"><b>Pernambuco (PE)</b><span>@jnbrasileira.pe</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DeUSKW0qu40/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DeUSKW0qu40/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.rj/" target="_blank" rel="noopener"><b>Rio de Janeiro (RJ)</b><span>@jnbrasileira.rj</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhL3xrgvVrj/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/DhL3xrgvVrj/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.rs/" target="_blank" rel="noopener"><b>Rio Grande do Sul (RS)</b><span>@jnbrasileira.rs</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dc8h9E4jo90/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/p/Dc8h9E4jo90/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li><li><a class="jnb-at" href="https://www.instagram.com/jnbrasileira.sp/" target="_blank" rel="noopener"><b>São Paulo (SP)</b><span>@jnbrasileira.sp</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfFMSqtxHpZ/?utm_source=ig_embed" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DfFMSqtxHpZ/" target="_blank" rel="noopener">Ver a publicação no Instagram</a></blockquote></li>
    </ul>
-   <p class="src" style="margin-top:16px">Sem perfil estadual encontrado: Acre, Amapá, Amazonas, Espírito Santo, Maranhão, Mato Grosso, Mato Grosso do Sul, Pará, Piauí, Rio Grande do Norte, Rondônia, Roraima, Santa Catarina, Sergipe e Tocantins. Se algum núcleo abrir perfil novo, ele entra aqui.</p>
+   <p class="src" style="margin-top:16px">Sem perfil estadual encontrado: Acre, Amapá, Amazonas, Espírito Santo, Maranhão, Mato Grosso, Mato Grosso do Sul, Pará, Piauí, Rio Grande do Norte, Rondônia, Roraima, Santa Catarina, Sergipe e Tocantins.</p>
   </div></section>
   <section class="s band"><div class="wrap">
    <h2 class="sec">Núcleos municipais</h2>
@@ -1034,7 +1035,7 @@ const MINERACAO = {
   {quando:"2026-09-18", onde:"ALMG", titulo:"Taxa sobre ouro e nióbio e contribuição sobre minério bruto", texto:"Projetos do governador incluem ouro e nióbio na TRFM e criam contribuição de 1,65% sobre minério que deixa Minas sem industrialização. Em tramitação.", fonte:"Jornal MG", url:"https://jornalmg.com.br/politica/mateus-simoes-protocola-tres-projetos-de-lei-na-almg-sobre-beneficios-fiscais-mineracao-e-infraestrutura/"}
  ],
  votos: {
-  nota:"Votação do destaque sobre o § 2º do art. 3º do PL 2.780/2024, em 6/5/2026. “Sim” manteve o texto do relator. Lista dos deputados de Minas localizados nos dados abertos da Câmara; a busca pode não ter alcançado toda a bancada de 53.",
+  nota:"Votação do destaque sobre o § 2º do art. 3º do PL 2.780/2024, em 6/5/2026. “Sim” manteve o texto do relator. A lista não traz todos os 53 deputados de Minas.",
   url:"https://dadosabertos.camara.leg.br/api/v2/votacoes/2447259-99/votos",
   lista:[
    ["Zé Vitor","PL","Não"],["Nikolas Ferreira","PL","Não"],["Ana Paula Leão","PP","Não"],["Dr. Frederico","PRD","Não"],
@@ -1232,7 +1233,7 @@ const LAVRAS = {
  /* apuracao: notícias escritas pelo Observatório a partir de documentos públicos (Câmara/SAPL, Prefeitura, PNCP, TCE-MG, MPMG). Mais recente primeiro, até 20 itens.
     eixo: "Câmara", "Prefeitura", "Dinheiro público" ou "Fiscalização". doc/url: o documento original; docs: outros documentos [{doc, url}]. semfato: frase sobre eixos sem fato novo. */
  apuracao: {
-  nota: "Notícias escritas pelo Observatório a partir de documentos oficiais: pautas, projetos e requerimentos da Câmara (sistema SAPL), atos e compras da Prefeitura (Portal Nacional de Contratações Públicas) e processos do TCE-MG e do Ministério Público. Cada uma traz o link do documento original. Atualizada toda manhã.",
+  nota: "Pautas, projetos e requerimentos da Câmara, atos e compras da Prefeitura e processos do TCE-MG e do Ministério Público.",
   eixos: ["Câmara", "Prefeitura", "Dinheiro público", "Fiscalização"],
   semfato: "TCE-MG e Ministério Público: nenhum ato novo sobre a Prefeitura ou a Câmara de Lavras encontrado entre 7 e 22 de dezembro.",
   itens: [
@@ -1695,7 +1696,7 @@ const EDICOES = [
   $(p+"-lead").textContent = e.resumo;
   const tags = [...new Set(e.itens.map(i => i.tag))];
   if (tag[k] !== "Todas" && !tags.includes(tag[k])) tag[k] = "Todas";
-  $(p+"-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "Selecionadas e resumidas esta manhã, com link para a fonte original.";
+  $(p+"-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "";
   $(p+"-tags").innerHTML = ["Todas", ...tags].map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tag[k]}">${esc(t)}</button>`).join("");
   $(p+"-list").innerHTML = e.itens.filter(i => tag[k]==="Todas" || i.tag===tag[k]).map(i => `<article>
    ${foto(i)}
@@ -1887,7 +1888,7 @@ const EDICOES = [
   $("p-kick").textContent = "Principais do dia · " + (ed ? "edição de " : "edição de hoje, ") + longa(E.data);
   $("p-head").textContent = d.manchete;
   $("p-lead").textContent = d.resumo;
-  $("p-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "As notícias que mais pesam hoje, de todas as pautas do Observatório, em ordem de importância. Cada uma leva à aba onde o assunto é acompanhado.";
+  $("p-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "As notícias que mais pesam hoje em Minas.";
   $("p-pautas").innerHTML = DIVS.filter(D => E[D.k]).map(D => `<li><a href="#${D.k}"><b>${esc($("t-"+D.k).textContent)}:</b> ${esc(E[D.k].manchete)}</a></li>`).join("");
   /* Completa até 15 com a próxima notícia de cada aba, uma aba por vez, sem repetir link. */
   const vistos = new Set(L.map(x => x[1].url)), filas = DIVS.map(D => [D.k, [...(E[D.k]?.itens || [])]]);

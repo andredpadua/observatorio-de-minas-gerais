@@ -132,7 +132,7 @@
   <section class="s band"><div class="wrap">
    <h2 class="sec">Como ler estes dados</h2>
    <div class="cols" style="margin-top:18px">${notas.map(([t, x]) => `<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join("")}</div>
-   <p class="src" style="margin-top:22px">Fonte: ${link(C.fonte[1], C.fonte[0])}. O nome simples de cada projeto é nosso; o link leva ao texto oficial.</p>
+   <p class="src" style="margin-top:22px">Fonte: ${link(C.fonte[1], C.fonte[0])}. Nomes dos projetos simplificados.</p>
   </div></section>`;
   cartoes(casa);
   $(casa + "-q")?.addEventListener("input", e => { estado[casa].busca = e.target.value; cartoes(casa); });
