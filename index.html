@@ -328,6 +328,7 @@ button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
   <a href="#senadores" id="t-senadores">Senadores</a>
   <a href="#tempo" id="t-tempo">Previsão do tempo</a>
   <a href="#jnb" id="t-jnb">JNB</a>
+  <a href="#comentarios" id="t-comentarios">Comentários</a>
  </nav>
 </div>
 <div id="menu-fundo" hidden></div>
@@ -818,6 +819,11 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 <div id="tempo" class="div" data-cidade="MG" hidden></div>
 <script src="tempo/tempo.js" defer></script>
 <!-- /tempo -->
+
+<!-- comentarios: aba Comentários (pedida pelo André em 2026-12-22); código na pasta comentarios/; não remover -->
+<link rel="stylesheet" href="comentarios/comentarios.css">
+<div id="comentarios" class="div" hidden></div>
+<!-- /comentarios -->
 
 <!-- ============ JNB: JUVENTUDE NACIONALISTA BRASILEIRA (página fixa; a tarefa diária não mexe) ============ -->
 <div id="jnb" class="div" hidden>
@@ -1926,8 +1932,8 @@ const EDICOES = [
  /* ---------- divisões ---------- */
  const INICIO = "destaques"; /* aba que abre quando o link não tem # */
  function rota(){
-  const h = location.hash.slice(1).split("/")[0], k = ["destaques","estaduais","federais","senadores","tempo","jnb"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
-  for (const x of ["destaques", ...DIVS.map(D => D.k), "estaduais", "federais", "senadores", "tempo", "jnb"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
+  const h = location.hash.slice(1).split("/")[0], k = ["destaques","estaduais","federais","senadores","tempo","jnb","comentarios"].includes(h) || DIVS.some(D => D.k === h) ? h : INICIO;
+  for (const x of ["destaques", ...DIVS.map(D => D.k), "estaduais", "federais", "senadores", "tempo", "jnb", "comentarios"]) { $(x).hidden = x !== k; $("t-"+x).setAttribute("aria-current", x===k ? "page" : "false"); }
   const t = $("t-"+k), T = t.parentElement; T.scrollTop = Math.max(0, t.offsetTop - T.clientHeight / 2);
  }
  function jnbEmbeds(){ if ($("jnb").hidden) return; if (window.instgrm) { instgrm.Embeds.process(); return; } if (document.getElementById("ig-embed")) return; const sc = document.createElement("script"); sc.id = "ig-embed"; sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
@@ -1950,6 +1956,7 @@ const EDICOES = [
 <!-- compartilhar: botão de compartilhar em cada notícia e informação (pedido do André, 2026-12-22); não remover -->
 <link rel="stylesheet" href="compartilhar/compartilhar.css">
 <script src="compartilhar/compartilhar.js" data-site="https://andredpadua.github.io/observatorio-de-minas-gerais/" defer></script>
+<script src="comentarios/comentarios.js" data-site="mg" data-url="https://andredpadua.github.io/observatorio-de-minas-gerais/" defer></script>
 <!-- /compartilhar -->
 <!-- voltar-topo: seta fixa no meio da borda direita que volta ao topo da página (pedido do André, 2026-12-21); não remover -->
 <style>

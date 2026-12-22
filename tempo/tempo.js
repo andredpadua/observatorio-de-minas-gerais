@@ -118,7 +118,7 @@
   } catch { $("t-estado").innerHTML = `<p class="src">O quadro do estado não carregou.</p>`; }
  }
  function abrir() {
-  if (location.hash !== "#tempo" || Date.now() - feito < 30 * 60e3) return;
+  if (location.hash.split("/")[0] !== "#tempo" || Date.now() - feito < 30 * 60e3) return;
   if (!$("t-cid")) { if (MG) { cidade = BH; try { const g = JSON.parse(localStorage.getItem("tempo-cidade")); if (Array.isArray(g) && isFinite(g[3]) && typeof g[0] === "string" && isFinite(g[1]) && isFinite(g[2])) cidade = [g[0], +g[1], +g[2], +g[3]]; } catch {} } base(); }
   previsao(); estado(); avisosInmet();
  }
