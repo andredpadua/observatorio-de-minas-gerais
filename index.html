@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Observatório da Política Mineira</title>
 <!-- previa-link: imagem e textos da prévia ao compartilhar o link (pedido do André); não remover -->
-<meta name="description" content="Acompanhamento diário da política de Minas Gerais, de Lavras e de Formiga: dívida do estado, mineração, governo Cleitinho, impostos, bolso, segurança e corrupção, sempre com fonte.">
+<meta name="description" content="Acompanhamento diário da política de Minas Gerais, de Lavras e de Formiga: dívida do estado, mineração, indústria, governo Cleitinho, impostos, bolso, segurança e corrupção, sempre com fonte.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Observatório da Política Mineira">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://andredpadua.github.io/observatorio-de-minas-gerais/">
 <meta property="og:title" content="Observatório da Política Mineira">
-<meta property="og:description" content="Acompanhamento diário da política de Minas Gerais, de Lavras e de Formiga: dívida do estado, mineração, governo Cleitinho, impostos, bolso, segurança e corrupção, sempre com fonte.">
+<meta property="og:description" content="Acompanhamento diário da política de Minas Gerais, de Lavras e de Formiga: dívida do estado, mineração, indústria, governo Cleitinho, impostos, bolso, segurança e corrupção, sempre com fonte.">
 <meta property="og:image" content="https://andredpadua.github.io/observatorio-de-minas-gerais/og-image.jpg">
 <meta property="og:image:secure_url" content="https://andredpadua.github.io/observatorio-de-minas-gerais/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Observatório da Política Mineira, @andredpadua: ilustração neon de Minas com igreja barroca, montanhas e mina">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Observatório da Política Mineira">
-<meta name="twitter:description" content="Acompanhamento diário da política de Minas Gerais, de Lavras e de Formiga: dívida do estado, mineração, governo Cleitinho, impostos, bolso, segurança e corrupção, sempre com fonte.">
+<meta name="twitter:description" content="Acompanhamento diário da política de Minas Gerais, de Lavras e de Formiga: dívida do estado, mineração, indústria, governo Cleitinho, impostos, bolso, segurança e corrupção, sempre com fonte.">
 <meta name="twitter:image" content="https://andredpadua.github.io/observatorio-de-minas-gerais/og-image.jpg">
 <!-- /previa-link -->
 <!-- app-instalavel: ícone, manifest e service worker do app de tela inicial (pedido do André); não remover -->
@@ -101,6 +101,8 @@ a{color:inherit}
 .hero{color:#fff8f0}
 #divida .hero{background:#173b5c}
 #mineracao .hero{background:#a8401f}
+#industria .hero{background:#6b2433}
+@media(min-width:760px){#n-fabtab th:first-child{min-width:230px}}
 #cleitinho .hero{background:#4b2c6b}
 #bolso .hero{background:#25603a}
 #seguranca .hero{background:#2b3a47}
@@ -358,6 +360,7 @@ button.chip{flex:0 1 auto;max-width:100%;padding-block:6px;text-align:left}
   <a href="#seguranca" id="t-seguranca">Segurança</a>
   <a href="#corrupcao" id="t-corrupcao">Corrupção</a>
   <a href="#mineracao" id="t-mineracao">Mineração</a>
+  <a href="#industria" id="t-industria">Indústria</a>
   <a href="#secretarias" id="t-secretarias">Secretarias de Minas</a>
   <a href="#estaduais" id="t-estaduais">Deputados estaduais</a>
   <a href="#federais" id="t-federais">Deputados federais</a>
@@ -413,7 +416,7 @@ document.querySelector(".cab .lupa").addEventListener("click",()=>setTimeout(()=
   <script>/* ultimas */(()=>{
 const FONTE="https://raw.githubusercontent.com/andredpadua/observatorio-de-minas-gerais/ultimas/ultimas.json";
 const S=document.getElementById("ultimas"),UL=document.getElementById("ult-list"),B=document.getElementById("ult-mais");
-const NOMES={lavras:"Lavras",cleitinho:"Cleitinho",impostos:"Seu imposto",bolso:"No seu bolso",divida:"Dívida",seguranca:"Segurança",corrupcao:"Corrupção",mineracao:"Mineração"};
+const NOMES={lavras:"Lavras",cleitinho:"Cleitinho",impostos:"Seu imposto",bolso:"No seu bolso",divida:"Dívida",seguranca:"Segurança",corrupcao:"Corrupção",mineracao:"Mineração",industria:"Indústria"};
 let todos=[],aberto=false;
 const hora=d=>{const h=new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",hour:"2-digit",minute:"2-digit"}).format(d),dia=x=>new Intl.DateTimeFormat("pt-BR",{timeZone:"America/Sao_Paulo",dateStyle:"short"}).format(x);return dia(d)===dia(new Date())?h:"ontem "+h};
 function desenha(){UL.replaceChildren();for(const i of todos.slice(0,aberto?40:10)){
@@ -616,6 +619,55 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
   </div></section>
  </main>
 </div>
+
+<!-- industria: aba Indústria, com notícias, números, fábricas, quem decide e agenda (pedido do André em 2026-12-22); não remover -->
+<div id="industria" class="div" hidden>
+ <header class="hero band"><div class="wrap">
+  <div>
+   <p class="kick" id="n-kick">Indústria em Minas</p>
+   <h1 id="n-head">Indústria em Minas</h1>
+   <p class="lead" id="n-lead"></p>
+  </div>
+  <div class="fig"><h2>A indústria mineira hoje</h2><div class="meta" id="n-meta"></div><p class="src" style="margin:12px 0 0">Períodos e fontes na seção Números.</p></div>
+ </div></header>
+ <nav class="secnav" aria-label="Seções da indústria"><div class="wrap band scroll" style="padding-block:6px">
+  <button type="button" data-go="n-hoje">Notícias</button><button type="button" data-go="n-num">Números</button><button type="button" data-go="n-fab">Fábricas</button><button type="button" data-go="n-decide">Quem decide</button><button type="button" data-go="n-agenda">Agenda</button>
+ </div></nav>
+ <main>
+  <section class="s band" id="n-hoje"><div class="wrap">
+   <h2 class="sec">Notícias do dia</h2>
+   <p class="sub" id="n-hojesub"></p>
+   <div class="chips" id="n-tags" role="group" aria-label="Filtrar por tema"></div>
+   <div class="grid" id="n-list"></div>
+  </div></section>
+
+  <section class="s band" id="n-num"><div class="wrap">
+   <h2 class="sec">Os números da indústria</h2>
+   <p class="sub">Produção, emprego, faturamento e confiança das fábricas mineiras.</p>
+   <div class="kpis" id="n-kpis"></div>
+  </div></section>
+
+  <section class="s band" id="n-fab"><div class="wrap">
+   <h2 class="sec">Fábricas que chegam e fábricas que fecham</h2>
+   <p class="sub">Anúncio não é fábrica pronta: cada caso aparece com a etapa em que está. Valores e empregos são os divulgados pelas empresas, pelos sindicatos ou pelo poder público.</p>
+   <div class="tally" id="n-tally" style="margin-bottom:14px"></div>
+   <div class="scroll"><table class="stack" id="n-fabtab"></table></div>
+  </div></section>
+
+  <section class="s band" id="n-decide"><div class="wrap">
+   <h2 class="sec">Quem decide</h2>
+   <p class="sub">Leis, impostos e tarifas que mexem com a indústria de Minas.</p>
+   <div class="items" id="n-dec"></div>
+  </div></section>
+
+  <section class="s band" id="n-agenda"><div class="wrap">
+   <h2 class="sec">Agenda da indústria</h2>
+   <p class="sub">Prazos de fábricas, acordos e mudanças na lei.</p>
+   <ul class="ag" id="n-ag"></ul>
+  </div></section>
+ </main>
+</div>
+<!-- /industria -->
 
 <!-- ============ DIVISÃO 3: DE OLHO NO CLEITINHO ============ -->
 <div id="cleitinho" class="div" hidden>
@@ -998,10 +1050,10 @@ if (location.hostname === "andredpadua.github.io") {
 <script>
 /* =====================================================================
    DADOS. A tarefa diária mexe só nestes objetos.
-   EDICOES: mais recente primeiro (máx. 30). Cada edição tem "divida", "mineracao", "cleitinho", "bolso", "seguranca", "corrupcao", "impostos", "lavras" e "formiga",
+   EDICOES: mais recente primeiro (máx. 30). Cada edição tem "divida", "mineracao", "cleitinho", "bolso", "seguranca", "corrupcao", "impostos", "industria", "lavras" e "formiga",
             cada uma com manchete, resumo e itens [{tag, dossie?, titulo, resumo, angulo, fonte, url, data}].
    "formiga" ({data, manchete, resumo, itens}) é cópia da última edição do site de Formiga, feita por copiar_formiga.js; não escrever à mão.
-   DIVIDA, MINERACAO, CLEITINHO, BOLSO, SEGURANCA, CORRUPCAO, IMPOSTOS e LAVRAS: blocos fixos das seções; atualize só com fonte nova.
+   DIVIDA, MINERACAO, CLEITINHO, BOLSO, SEGURANCA, CORRUPCAO, IMPOSTOS, INDUSTRIA e LAVRAS: blocos fixos das seções; atualize só com fonte nova.
    Datas sempre "AAAA-MM-DD" (ou "AAAA-MM" quando só se sabe o mês).
    ===================================================================== */
 
@@ -1157,6 +1209,49 @@ const MINERACAO = {
   {data:"2026-12-23", rotulo:"23 dez 2026", evento:"Copam retoma a reunião interrompida em 18/12 e vota a licença das obras da barragem Doutor, da Vale, em Antônio Pereira (Ouro Preto).", fonte:"Mais Minas", url:"https://maisminas.com.br/noticias-de-ouro-preto/copam-vota-na-quarta-23-licenca-das-obras-de-descaracterizacao-da-barragem-doutor-em-antonio-pereira/"},
   {data:"2026-12-15", rotulo:"15 dez 2026", evento:"Audiência na ALMG sobre a mineração de manganês na Serra do Cipó.", fonte:"Portal Carlos Souto", url:"https://www.portalcarlossouto.com.br/noticias/gerais/mineracao-na-serra-do-cipo-sera-tema-de-audiencia-publica/"},
   {data:"2026-09-03", rotulo:"3 set 2026", evento:"TRF6 condena a Samarco e três ex-gerentes pelo rompimento de Fundão. Cabe recurso; Vale e BHP não estavam entre os condenados.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/legislacao/trf6-condena-samarco-barragem-mariana/"}
+ ]
+};
+
+const INDUSTRIA = {
+ numeros: [
+  {rotulo:"Produção industrial de Minas em 2026", valor:"-0,7%", detalhe:"Janeiro a outubro, contra o mesmo período de 2025. Só em outubro, a queda foi de 6,7% na comparação anual; o mês teve dois dias úteis a menos.", fonte:"Diário do Comércio, com dados do IBGE", url:"https://diariodocomercio.com.br/economia/industria-mineira-recua-outubro-2026/", periodo:"jan. a out. de 2026"},
+  {rotulo:"Vagas com carteira criadas pela indústria", valor:"15,7 mil", detalhe:"Saldo do ano no estado, atrás de serviços e construção. Em outubro, porém, a indústria fechou 2.829 vagas, segundo o Diário do Comércio.", fonte:"Portal MPA, com dados do Novo Caged", url:"https://www.sistemampa.com.br/secom/minas-gerais-acumula-saldo-de-mais-de-120-mil-novos-postos-formais-de-trabalho-entre-janeiro-e-outubro-de-2026/", periodo:"jan. a out. de 2026"},
+  {rotulo:"Confiança do empresário industrial", valor:"42,2 pontos", detalhe:"Abaixo de 50 é pessimismo. É o menor resultado para um mês de dezembro em 11 anos.", fonte:"Diário do Comércio, com dados da Fiemg", url:"https://diariodocomercio.com.br/economia/confianca-industria-mineira-pessimismo/", periodo:"dez. de 2026"},
+  {rotulo:"Faturamento real da indústria", valor:"-12,7%", detalhe:"Outubro contra outubro de 2025, em pesquisa da Fiemg com 178 empresas. No acumulado do ano, a queda é de 1,9%.", fonte:"Diário do Comércio, com dados da Fiemg", url:"https://diariodocomercio.com.br/economia/industria-mineira-outubro-queda-faturamento/", periodo:"out. de 2026"},
+  {rotulo:"Tamanho da indústria no PIB do trimestre", valor:"R$ 72,1 bi", detalhe:"Cerca de 23% dos R$ 318,6 bilhões do PIB mineiro (cálculo do observatório). A conta inclui mineração, construção, energia e saneamento.", fonte:"Diário do Comércio, com dados da Fundação João Pinheiro", url:"https://diariodocomercio.com.br/economia/pib-minas-gerais-terceiro-trimestre/", periodo:"3º tri. de 2026"},
+  {rotulo:"Uso da capacidade das fábricas", valor:"84,2%", detalhe:"Quanto das máquinas e instalações estava em uso. Em setembro eram 82,8%.", fonte:"Diário do Comércio, com dados da Fiemg", url:"https://diariodocomercio.com.br/economia/industria-mineira-outubro-queda-faturamento/", periodo:"out. de 2026"}
+ ],
+ /* st: "neg" em negociação, "anun" anunciada, "obra" em obras ou implantação, "oper" funcionando ou em ampliação, "corte" fechou, parou ou demitiu */
+ fabricas: [
+  {empresa:"Gerdau", cidade:"Divinópolis", oque:"Aço", st:"corte", situacao:"Parou de produzir aço em novembro, com 278 demissões previstas (o sindicato fala em cerca de 300). Os contratos de 140 trabalhadores da laminação ficam suspensos a partir de janeiro, por três a cinco meses.", valor:"278 demissões", fonte:"Por Dentro de Minas", url:"https://pordentrodeminas.com.br/noticias/gerais/2026/12/gerdau-suspende-contratos-de-140-funcionarios-em-divinopolis/", atualizado:"2026-12-11"},
+  {empresa:"Mangels", cidade:"Três Corações", oque:"Botijões de gás", st:"corte", situacao:"Linha de botijões parada desde 14/12; o recesso vai até 21/1 e pode ser prorrogado.", valor:"Cerca de 440 vagas cortadas", fonte:"Tribuna do Paraná", url:"https://www.tribunapr.com.br/noticias/economia/mangels-interrompe-producao-de-botijoes-apos-avanco-de-importacoes-chinesas/", atualizado:"2026-12-22"},
+  {empresa:"ABB", cidade:"Contagem", oque:"Equipamentos elétricos", st:"corte", situacao:"Encerra a fábrica até o fim de junho de 2027 e leva a produção para o México e a República Dominicana. Parte dos trabalhadores pode ir para Sorocaba (SP).", valor:"300 empregos ameaçados", fonte:"Hoje em Dia", url:"https://www.hojeemdia.com.br/minas/fechamento-de-fabrica-da-multinacional-abb-em-contagem-ameaca-300-empregos-1.1142927", atualizado:"2026-12-01"},
+  {empresa:"BYD", cidade:"A definir (área da Sudene)", oque:"Baterias", st:"neg", situacao:"Conversa com a equipe do governador eleito. Um protocolo de intenções pode ser assinado em janeiro; a BYD não comenta.", valor:"US$ 2 bi (estimativa)", fonte:"Automotive Business", url:"https://www.automotivebusiness.com.br/noticias/byd-negocia-instalar-fabrica-de-baterias-em-mg", atualizado:"2026-12-09"},
+  {empresa:"Farmacor", cidade:"Montes Claros", oque:"Medicamentos", st:"anun", situacao:"A Câmara aprovou em 18/12 a doação do terreno. A obra deve começar em até dois anos e terminar em até cinco.", valor:"R$ 18,5 mi e 100 empregos", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/negocios/camara-doacao-terreno-farmacor-fabrica-montes-claros", atualizado:"2026-12-21"},
+  {empresa:"Nestlé", cidade:"Ituiutaba", oque:"Fórmulas infantis", st:"anun", situacao:"Obras previstas para 2027 e operação a partir de 2028.", valor:"R$ 600 mi, 700 vagas na obra e 100 na operação", fonte:"O Tempo", url:"https://www.otempo.com.br/economia/2026/9/3/nestle-investe-r-600-milhoes-em-nova-fabrica-em-minas-gerais-saiba-onde", atualizado:"2026-09-03"},
+  {empresa:"Hypofarma", cidade:"Montes Claros", oque:"Medicamentos", st:"anun", situacao:"Operação gradual prevista para o segundo semestre de 2027.", valor:"R$ 765 mi e 250 empregos na primeira fase", fonte:"Mais Minas", url:"https://maisminas.com.br/economia/hypofarma-anuncia-investimento-de-r-765-milhoes-em-fabrica-e-geracao-de-500-empregos-em-minas-gerais/", atualizado:"2026-03-11"},
+  {empresa:"Romagnole", cidade:"Unaí", oque:"Postes de concreto", st:"obra", situacao:"Em implantação; a empresa não informou valor nem data de abertura.", valor:"140 empregos", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/negocios/romagnole-fabrica-postes/", atualizado:"2026-12-02"},
+  {empresa:"ZTT", cidade:"Três Corações", oque:"Cabos de alta tensão e transformadores", st:"obra", situacao:"Implantação prevista a partir de dezembro de 2026 e operação em 2028.", valor:"R$ 110 mi e 100 empregos", fonte:"CIMM", url:"https://www.cimm.com.br/portal/noticia/exibir_noticia/27873-grupo-ztt-investira-110-milhoes-nova-fabrica-equipamentos-eletricos-minas-gerais", atualizado:"2026-11-18"},
+  {empresa:"Midea", cidade:"Pouso Alegre", oque:"Refrigeradores", st:"obra", situacao:"Já produz embalagens de isopor (EPS) na cidade; a fábrica de refrigeradores deve ficar pronta até o fim de 2027.", valor:"R$ 198 mi", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/negocios/midea-fabrica-refrigeradores-minas/", atualizado:"2026-12-10"},
+  {empresa:"Petrobras (Regap)", cidade:"Betim", oque:"Refino de petróleo", st:"oper", situacao:"Quer passar de 166 mil para 200 mil barris por dia até o fim de 2027.", valor:"R$ 3,8 bi até 2030, de um total anunciado de R$ 9 bi", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/regap-investimentos-producao-minas/", atualizado:"2026-03"},
+  {empresa:"Stellantis (Fiat)", cidade:"Betim", oque:"Carros", st:"oper", situacao:"Emprega cerca de 19 mil pessoas. Em dezembro, a montadora disse que reavalia se três ou quatro modelos futuros serão feitos no Brasil, montados com kits ou importados; não informou quais.", valor:"R$ 14 bi até 2030", fonte:"GCMais", url:"https://gcmais.com.br/noticias/2026/12/01/stellantis-reavalia-producao-de-carros-no-brasil-diante-da-concorrencia-chinesa", atualizado:"2026-12-01"}
+ ],
+ decide: [
+  {quando:"2026-12-17", onde:"Governo federal (Gecex)", titulo:"Botijão importado segue pagando 12,6%", texto:"O comitê negou o pedido das distribuidoras para importar até 10 milhões de botijões sem imposto. O pedido da Mangels, de subir a tarifa para 25%, continua em análise.", fonte:"Tribuna do Paraná", url:"https://www.tribunapr.com.br/noticias/economia/mangels-interrompe-producao-de-botijoes-apos-avanco-de-importacoes-chinesas/"},
+  {quando:"2026-12-16", onde:"ALMG", titulo:"Crédito de ICMS para frigoríficos", texto:"O PL 4.745/25, de Raul Belém (PSD), foi aprovado em 2º turno. Cada unidade de uma empresa de carnes ou pescados passa a escolher, separadamente, se usa o crédito presumido de ICMS.", fonte:"Portal Carlos Souto", url:"https://www.portalcarlossouto.com.br/noticias/gerais/projeto-sobre-credito-presumido-do-icms-e-aprovado-em-definitivo/"},
+  {quando:"2026-11-26", onde:"Governo federal (Gecex)", titulo:"Sobretaxa ao aço laminado a quente da China", texto:"Vale por até cinco anos e atende a pedido de siderúrgicas como Usiminas, Gerdau e ArcelorMittal. O banco Morgan Stanley vê alívio limitado, porque o importador pode trocar a China por outros países.", fonte:"Melhor Investimento", url:"https://melhorinvestimento.net/noticias/antidumping-aco-china-usiminas-csn-gerdau"},
+  {quando:"2026-10-16", onde:"Congresso", titulo:"Fim da escala 6x1", texto:"A Emenda Constitucional 141 criou a semana de cinco dias e baixou a jornada de 44 para 42 horas em dezembro de 2026, com 40 horas depois de 14 meses. A Fiemg diz que o custo sobe e ameaça empregos; os defensores da mudança apontam mais descanso sem corte de salário.", fonte:"Agência Brasil", url:"https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/saiba-quando-comeca-valer-o-fim-da-escala-6-por-1"},
+  {quando:"2026-09-18", onde:"ALMG", titulo:"Revisão dos incentivos fiscais", texto:"Projeto de Mateus Simões permite reduzir ou cassar benefícios de ICMS de empresas que não cumprem o combinado. Pode alcançar até R$ 9 bilhões. Segundo o governador, 35% dos incentivos não exigem contrapartida.", fonte:"Estado de Minas", url:"http://www.em.com.br/politica/2026/09/7504195-projeto-de-simoes-pode-acabar-com-ate-rs-9-bilhoes-em-isencoes-fiscais.html"},
+  {quando:"2026-09-18", onde:"ALMG", titulo:"Cobrar mais de quem leva o minério sem industrializar", texto:"Outro projeto do governador cria contribuição de 1,65% sobre o minério que sai de Minas sem passar por indústria no estado. O dinheiro iria para um fundo de infraestrutura, com previsão de R$ 1,5 bilhão por ano.", fonte:"Jornal MG", url:"https://jornalmg.com.br/politica/mateus-simoes-protocola-tres-projetos-de-lei-na-almg-sobre-beneficios-fiscais-mineracao-e-infraestrutura/"}
+ ],
+ agenda: [
+  {data:"2026-12-15", rotulo:"15 dez 2026", evento:"Começa a valer a semana de cinco dias, com jornada máxima de 42 horas.", fonte:"Agência Brasil", url:"https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/saiba-quando-comeca-valer-o-fim-da-escala-6-por-1"},
+  {data:"2027-01", rotulo:"jan 2027", evento:"Previsão de assinatura do protocolo de intenções entre o governo de Minas e a BYD para uma fábrica de baterias.", fonte:"Automotive Business", url:"https://www.automotivebusiness.com.br/noticias/byd-negocia-instalar-fabrica-de-baterias-em-mg"},
+  {data:"2027-01", rotulo:"jan 2027", evento:"Começa a suspensão dos contratos de 140 trabalhadores da Gerdau em Divinópolis.", fonte:"Por Dentro de Minas", url:"https://pordentrodeminas.com.br/noticias/gerais/2026/12/gerdau-suspende-contratos-de-140-funcionarios-em-divinopolis/"},
+  {data:"2027-01-21", rotulo:"21 jan 2027", evento:"Fim previsto do recesso da Mangels em Três Corações, que pode ser prorrogado.", fonte:"Tribuna do Paraná", url:"https://www.tribunapr.com.br/noticias/economia/mangels-interrompe-producao-de-botijoes-apos-avanco-de-importacoes-chinesas/"},
+  {data:"2027-06-30", rotulo:"30 jun 2027", evento:"Prazo da ABB para encerrar a fábrica de Contagem.", fonte:"Hoje em Dia", url:"https://www.hojeemdia.com.br/minas/fechamento-de-fabrica-da-multinacional-abb-em-contagem-ameaca-300-empregos-1.1142927"},
+  {data:"2027-12", rotulo:"dez 2027", evento:"Jornada máxima cai para 40 horas semanais, 14 meses depois da promulgação da emenda do fim da 6x1.", fonte:"Agência Brasil", url:"https://agenciabrasil.ebc.com.br/politica/noticia/2026-10/saiba-quando-comeca-valer-o-fim-da-escala-6-por-1"},
+  {data:"2027-12", rotulo:"fim de 2027", evento:"Meta da Petrobras para a Regap, em Betim, chegar a 200 mil barris por dia.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/regap-investimentos-producao-minas/"}
  ]
 };
 
@@ -1407,6 +1502,12 @@ const VIDEOS = {
  mineracao: [
   {id:"-SGvgmgDvK8", titulo:"Araxá em perigo? O que Minas Gerais pode fazer pra se proteger?", porque:"Terras raras e nióbio em Araxá: o que está em jogo para Minas."},
   {id:"irq2Qo-oNGY", titulo:"Brasil está sendo roubado, de novo. Lula e Caiado em silêncio", porque:"Quem fica com a riqueza das terras raras brasileiras."}
+ ],
+ industria: [
+  {id:"NGfdTNyapaI", titulo:"A desindustrialização de Minas Gerais", porque:"Por que o estado perdeu fábricas, empregos e renda."},
+  {id:"yi4s383Aexk", titulo:"O estado era sócio da indústria mineira", porque:"Como o dinheiro público ajudou a erguer a indústria de Minas."},
+  {id:"logBYfMXS_Q", titulo:"A promessa do IPVA atrapalha a indústria de Minas", porque:"O que a mudança no imposto do carro tem a ver com as fábricas."},
+  {id:"R1ZSv3MwRm8", titulo:"O fim da 6x1 foi aprovado. Agora vem a parte difícil", porque:"A nova jornada e o que ela muda no chão de fábrica."}
  ]
 };
 
@@ -1519,6 +1620,22 @@ const EDICOES = [
    {tag:"Prefeituras e licitações", titulo:"Ex-prefeito de Crucilândia é denunciado por usar R$ 528,9 mil de fundos da infância e do idoso em obra", resumo:"O Ministério Público acusa Ilaerson Ferreira de Souza (PP) de desvio de verba pública: em junho de 2024, R$ 289 mil do fundo da criança e R$ 240 mil do fundo do idoso pagaram a construção de um centro de saúde. Ele diz que uma lei municipal autorizou o uso, que teve apoio técnico e jurídico e que falar em desvio é má-fé. A Justiça ainda vai analisar a denúncia.", angulo:"A acusação se apoia na regra federal que fixa o destino desse dinheiro; a defesa, na mudança da lei municipal.", fonte:"Jornal Geraes e Viu Itaúna", url:"https://jornalgeraes.com.br/ex-prefeito-de-crucilandia-denunciado/", data:"2026-12-16"},
    {tag:"Governo do estado", titulo:"Do acordo da Accenture, R$ 19,1 milhões são por danos morais coletivos", resumo:"O valor foi fixado em termo assinado com o Ministério Público de Minas e será pago em seis parcelas mensais ao fundo do órgão, o Funemp. O restante dos R$ 222,8 milhões, em ressarcimento e multas, vai para o Tesouro Estadual. As fraudes foram em licitações de 2011 a 2014 para sistemas de gestão de pessoal do estado.", angulo:"A empresa também entregou documentos que podem levar a outros envolvidos, e a apuração sobre terceiros pode continuar.", fonte:"Gazeta de Varginha", url:"https://www.gazetadevarginha.com.br/post/fraudes-em-contratos-estaduais-acordo-prev%C3%AA-pagamento-de-r-222-8-milh%C3%B5es-em-minas-gerais", data:"2026-12-22"},
    {tag:"Prefeituras e licitações", titulo:"TCE-MG multa prefeito de Brasília de Minas em R$ 5 mil por emendas sem comprovação", resumo:"A decisão foi unânime e partiu de denúncia de três vereadores. Em 2022, a Prefeitura executou R$ 793 mil de R$ 1,44 milhão previsto; em 2023, deixou de repassar R$ 169 mil a um consórcio de saúde. O prefeito alegou que a lei local não previa essas emendas e que o dinheiro foi aplicado ou estava em trâmite, o que o relator rejeitou.", angulo:"A multa pune falha de controle e transparência, sem apontar desvio; o caso mostra a disputa entre vereadores e Prefeitura pela execução das emendas.", fonte:"Gerais News", url:"https://geraisnews.com.br/2026/12/15/tce-mg-condena-prefeito-de-brasilia-de-minas-por-falhas-e-falta-de-transparencia-em-emendas-impositivas/", data:"2026-12-15"}
+  ]
+ },
+ industria: {
+  manchete: "Indústria mineira completa quatro meses de queda, e Mangels interrompe a produção de botijões em Três Corações",
+  resumo: "Na pesquisa da Fiemg, a expectativa das fábricas para os próximos seis meses é a pior para dezembro em 11 anos. A Mangels culpa os botijões chineses pela parada, e a Gerdau vai suspender 140 contratos em Divinópolis. Do outro lado, a produção de bebidas cresce 11,3% no ano e a BYD negocia uma fábrica de baterias no estado.",
+  itens: [
+   {tag:"Produção e emprego", titulo:"Indústria de Minas acumula quatro meses de queda na produção", resumo:"O índice de produção da Fiemg caiu de 45,6 para 42,3 pontos em novembro; abaixo de 50, indica retração. O de emprego ficou em 45,6. As expectativas para os próximos seis meses são as piores para dezembro em 11 anos, mas a intenção de investir ainda está em 52,2 pontos.", angulo:"A Fiemg culpa os juros, com a Selic em 13,75%, e a incerteza com a reforma tributária. O governo do estado não controla nenhum dos dois.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/industria-mineira-retracao-expectativas-11-anos/", img:"https://diariodocomercio.com.br/wp-content/uploads/2024/07/industria-mineira.jpeg", credito:"Leo Lara/Aestec", data:"2026-12-22"},
+   {tag:"Fechamentos e demissões", titulo:"Mangels para de fazer botijões em Três Corações e culpa importação chinesa", resumo:"A linha está parada desde 14 de dezembro, e o recesso vai até 21 de janeiro. Cerca de 440 vagas já foram cortadas e outras 1.800 estão em risco. A empresa pede que o imposto sobre o botijão importado suba de 12,6% para 25%. Em 17/12, o governo federal negou às distribuidoras a importação sem imposto; o pedido da Mangels segue em análise.", angulo:"As distribuidoras dizem que as fábricas nacionais não davam conta da demanda do Gás do Povo. Proteger o emprego em Três Corações pode encarecer o botijão do programa.", fonte:"Tribuna do Paraná", url:"https://www.tribunapr.com.br/noticias/economia/mangels-interrompe-producao-de-botijoes-apos-avanco-de-importacoes-chinesas/", img:"https://www.tribunapr.com.br/wp-content/uploads/2026/12/22121414/botijoes-mand.jpg", credito:"Marcelo Andrade/Gazeta do Povo", data:"2026-12-22"},
+   {tag:"Produção e emprego", titulo:"Produção de bebidas cresce 11,3% em Minas, na contramão da indústria", resumo:"O aumento é de janeiro a outubro, contra o mesmo período de 2025, puxado por cerveja, chope e água mineral. Os refrigerantes caíram. No mesmo período, a indústria do estado recuou 0,7%. O sindicato do setor espera faturar cerca de 5% a mais no verão.", angulo:"O consumo do dia a dia resiste melhor aos juros altos do que setores como o aço, que dependem de obra, de máquina e de exportação.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/producao-bebidas-minas", data:"2026-12-22"},
+   {tag:"Investimentos", titulo:"Montes Claros doa terreno para fábrica de medicamentos da Farmacor", resumo:"A Câmara aprovou em 18/12 a doação de 29,5 mil m² no Distrito Industrial. Em troca, a empresa deve investir ao menos R$ 18,5 milhões e manter cem empregos diretos. A obra tem até dois anos para começar e cinco para terminar.", angulo:"Dar terreno público é a moeda das cidades na disputa por fábricas; o que conta depois é a cobrança dos empregos prometidos.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/negocios/camara-doacao-terreno-farmacor-fabrica-montes-claros", img:"https://diariodocomercio.com.br/wp-content/uploads/2026/02/montes-claros.jpeg", credito:"Divulgação/Prefeitura de Montes Claros", data:"2026-12-21"},
+   {tag:"Produção e emprego", titulo:"Empresário da indústria mineira está pessimista há dois anos e um mês", resumo:"O índice de confiança da Fiemg subiu de 40,4 para 42,2 pontos em dezembro, ainda abaixo dos 50 que separam otimismo de pessimismo. É o pior dezembro em 11 anos. A avaliação da economia brasileira (29,8) é mais baixa que a da mineira (34,5) e a das próprias empresas (41,4).", angulo:"O índice mede a opinião dos empresários, e não a produção; serve para antecipar se eles vão investir ou contratar.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/confianca-industria-mineira-pessimismo/", data:"2026-12-18"},
+   {tag:"Política industrial", titulo:"Assembleia muda regra do crédito de ICMS para frigoríficos", resumo:"O PL 4.745/25, de Raul Belém (PSD), foi aprovado em definitivo em 16/12. Cada unidade de uma empresa de carnes ou pescados passa a decidir sozinha se adere ao crédito presumido de ICMS, sem obrigar as outras do mesmo grupo.", angulo:"Dá mais liberdade às empresas para escolher o regime mais vantajoso. A reportagem não traz o efeito na arrecadação.", fonte:"Portal Carlos Souto", url:"https://www.portalcarlossouto.com.br/noticias/gerais/projeto-sobre-credito-presumido-do-icms-e-aprovado-em-definitivo/", data:"2026-12-16"},
+   {tag:"Produção e emprego", titulo:"PIB de Minas sobe 5,1%, mas a indústria encolhe 1,4%", resumo:"O resultado é do terceiro trimestre, contra o mesmo período de 2025, segundo a Fundação João Pinheiro. A agropecuária puxou a alta. Na indústria, caíram a extração mineral (2%), a construção (1,7%) e as fábricas (1,5%); energia e saneamento subiram 1%.", angulo:"O campo garante o crescimento do ano, mas a indústria soma R$ 72,1 bilhões no trimestre, e a queda dela pode pesar no ICMS do estado e das cidades.", fonte:"Diário do Comércio", url:"https://diariodocomercio.com.br/economia/pib-minas-gerais-terceiro-trimestre/", data:"2026-12-15"},
+   {tag:"Fechamentos e demissões", titulo:"Gerdau vai suspender contratos de 140 trabalhadores em Divinópolis", resumo:"A suspensão começa em janeiro, por três meses, e pode chegar a cinco. Atinge a laminação, setor que continuou aberto depois do fim da produção de aço, em novembro, quando a empresa previu 278 demissões. A Gerdau cita demanda fraca, minério caro e aço importado. A prefeita Janete Aparecida reconhece que a medida pode evitar demissões, mas quer a volta da produção.", angulo:"Na Assembleia, a deputada Lohanna França disse que a empresa teve R$ 26 milhões em isenções do estado em 2025. O caso reabre a discussão sobre exigir emprego em troca de incentivo.", fonte:"Por Dentro de Minas e Portal MPA", url:"https://pordentrodeminas.com.br/noticias/gerais/2026/12/gerdau-suspende-contratos-de-140-funcionarios-em-divinopolis/", img:"https://pordentrodeminas.com.br/wp-content/uploads/2026/11/Gerdau.jpg", credito:"Divulgação/Gerdau", data:"2026-12-11"},
+   {tag:"Política industrial", titulo:"Fiemg fala em R$ 200 bilhões de investimentos parados e cobra licenças mais rápidas", resumo:"O presidente da federação, Flávio Roscoe, diz que há processos há 10 ou 12 anos na fila do licenciamento. A entidade levou mais de 30 propostas a Mateus Simões e à equipe de Cleitinho; três já foram publicadas. Na campanha, Roscoe falava em R$ 47 bilhões parados.", angulo:"Os números são da própria Fiemg. Roscoe, que disputou o governo pelo PL, diz que dá para encurtar prazos sem mudar as exigências ambientais; o risco apontado é perder rigor na análise.", fonte:"Rede 98 e Minera Minas", url:"https://rede98.com.br/98-news/fiemg-aponta-r-200-bilhoes-em-investimentos-represados-e-articula-viabilizacao-com-simoes-e-cleitinho/", img:"https://98site-assets.s3.amazonaws.com/wp-content/uploads/2026/12/10131712/Roscoe.jpg", credito:"Rede 98", data:"2026-12-10"},
+   {tag:"Investimentos", titulo:"BYD negocia fábrica de baterias de US$ 2 bilhões em Minas", resumo:"Thiago Toscano, da equipe do governador eleito, confirmou as conversas à agência Reuters. O projeto iria da extração de lítio à bateria pronta. Um protocolo de intenções pode ser assinado em janeiro, depois da posse. A cidade não foi definida, e a BYD não quis comentar.", angulo:"Protocolo de intenções não obriga a empresa a investir. A pergunta é quanto da bateria seria feito aqui e o que o estado daria em troca.", fonte:"Automotive Business", url:"https://www.automotivebusiness.com.br/noticias/byd-negocia-instalar-fabrica-de-baterias-em-mg", img:"https://painel.automotivebusiness.com.br/wp-content/uploads/2026/12/rsz_copia_de_byd_25112026_-81.jpg", credito:"Divulgação/BYD", data:"2026-12-09"}
   ]
  },
  mineracao: {
@@ -1777,7 +1894,8 @@ const EDICOES = [
   {k:"divida", p:"d", nome:"Dívida", kick:"Dívida pública de Minas"},
   {k:"seguranca", p:"s", nome:"Segurança", kick:"Segurança pública"},
   {k:"corrupcao", p:"x", nome:"Corrupção", kick:"Corrupção"},
-  {k:"mineracao", p:"m", nome:"Mineração", kick:"Mineração"}
+  {k:"mineracao", p:"m", nome:"Mineração", kick:"Mineração"},
+  {k:"industria", p:"n", nome:"Indústria", kick:"Indústria"}
  ];
  /* aba Cidades: Lavras é a divisão "lavras"; Formiga é um bloco dentro da mesma aba */
  const NOTS = DIVS.flatMap(D => D.k === "lavras" ? [D, {k:"formiga", p:"f", nome:"Formiga", kick:"Formiga"}] : [D]), NA_ABA = {cidades:"lavras", formiga:"lavras"}, CIDADES = ["lavras", "formiga"];
@@ -1788,7 +1906,8 @@ const EDICOES = [
  /* ---------- notícias ---------- */
  function noticias(k, p){
   const E = EDICOES[ed], D = NOTS.find(x => x.k === k);
-  const e = E[k] || {manchete: D.kick, resumo: "Esta edição é anterior à criação desta seção. Volte à edição mais recente no Arquivo.", itens: []};
+  const velha = ed ? null : EDICOES.find(x => x[k]); /* aba sem notícia na edição de hoje: mostra a última que teve */
+  const e = E[k] || (velha && {...velha[k], data: velha[k].data || velha.data}) || {manchete: D.kick, resumo: "Esta edição é anterior à criação desta seção. Volte à edição mais recente no Arquivo.", itens: []};
   const quando = (ed || (e.data && e.data !== E.data) ? "edição de " : "edição de hoje, ") + longa(e.data || E.data);
   $(p+"-kick").textContent = CIDADES.includes(k) ? "E" + quando.slice(1) : D.kick + " · " + quando;
   $(p+"-head").textContent = e.manchete;
@@ -1930,6 +2049,18 @@ const EDICOES = [
   const L = CORRUPCAO.casos;
   $("x-tally").innerHTML = Object.keys(XST).map(k => [k, L.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span>${v} · ${esc(XST[k].toLowerCase())}</span>`).join("");
   $("x-casotab").innerHTML = `<thead><tr><th>Caso</th><th>Quem investiga</th><th>Acusação</th><th>Estágio</th><th>Valores</th><th>Fonte</th></tr></thead><tbody>` + L.map(x => `<tr><td><b>${esc(x.caso)}</b></td><td>${esc(x.quem)}</td><td>${esc(x.acusacao)}</td><td><span class="st ${x.st}">${esc(XST[x.st])}</span> ${esc(x.estagio)}</td><td>${esc(x.valor)}</td><td>${a(x.url, x.fonte)}<br><span class="src">atualizado em ${esc(curta(x.atualizado))}</span></td></tr>`).join("") + `</tbody>`;
+ }
+
+ /* ---------- indústria ---------- */
+ const NST = {corte:["nao","Fecha ou corta"], neg:["ini","Em negociação"], anun:["mud","Anunciada"], obra:["and","Em implantação"], oper:["ok","Funcionando"]};
+ function industria(){
+  const I = INDUSTRIA, F = I.fabricas;
+  $("n-meta").innerHTML = I.numeros.slice(0,3).map(x => `<span><b>${esc(x.valor)}</b>${esc(x.rotulo)}</span>`).join("");
+  $("n-kpis").innerHTML = kpis(I.numeros);
+  $("n-tally").innerHTML = Object.keys(NST).map(k => [k, F.filter(x => x.st === k).length]).filter(x => x[1]).map(([k, v]) => `<span class="st ${NST[k][0]}">${v} · ${esc(NST[k][1])}</span>`).join("");
+  $("n-fabtab").innerHTML = `<thead><tr><th>Empresa e cidade</th><th>Situação</th><th>Valor e empregos</th><th>Fonte</th></tr></thead><tbody>` + F.map(x => `<tr><td><b>${esc(x.empresa)}</b><br>${esc(x.cidade)}<br><span class="src">${esc(x.oque)}</span></td><td><span class="st ${NST[x.st][0]}">${esc(NST[x.st][1])}</span> ${esc(x.situacao)}</td><td>${esc(x.valor)}</td><td>${a(x.url, x.fonte)}<br><span class="src">notícia de ${esc(curta(x.atualizado))}</span></td></tr>`).join("") + `</tbody>`;
+  $("n-dec").innerHTML = cards([...I.decide].sort((x, y) => dia(y.quando) - dia(x.quando)), x => `${x.onde} · ${curta(x.quando)}`);
+  $("n-ag").innerHTML = agenda(I.agenda);
  }
 
  /* ---------- impostos ---------- */
@@ -2081,7 +2212,7 @@ const EDICOES = [
   ev.detail.setRows("#"+D.p+"-list", (EDICOES[ed][D.k]?.itens || []).map(i => ({Tema:i.tag, Título:i.titulo, Resumo:i.resumo, Ângulo:i.angulo||"", Fonte:i.fonte, Data:i.data, Link:i.url})));
  });
  addEventListener("load", () => { if (location.hash) subir(); });
- rota(); for (const D of NOTS) noticias(D.k, D.p); destaques(); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); lavras(); videos(); arquivo(); busca();
+ rota(); for (const D of NOTS) noticias(D.k, D.p); destaques(); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); industria(); lavras(); videos(); arquivo(); busca();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

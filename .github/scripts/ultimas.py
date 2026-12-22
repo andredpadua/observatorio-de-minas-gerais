@@ -38,6 +38,7 @@ FEEDS = [
     (gnews('Cleitinho governador'), None, True),
     (gnews('"Minas Gerais" (dívida OR Propag OR "recuperação fiscal")'), None, False),
     (gnews('"Minas Gerais" (mineração OR mineradora OR barragem OR minério)'), None, False),
+    (gnews('"Minas Gerais" (indústria OR fábrica OR siderúrgica OR Fiemg)'), None, False),
     (gnews('"Minas Gerais" (ICMS OR IPVA OR arrecadação OR orçamento)'), None, False),
     (gnews('"Minas Gerais" (Cemig OR Copasa OR tarifa OR "conta de luz")'), None, False),
     (gnews('"Minas Gerais" (MPMG OR Gaeco OR corrupção OR desvio OR improbidade)'), None, False),
@@ -62,8 +63,10 @@ TEMAS = [
                r"dividas dos estados|federalizacao|codemig|codemge|privatizacao da (cemig|copasa)"),
     ("cleitinho", r"cleitinho|governador|vice-governador|governo de minas|governo mineiro|governo do estado|"
                   r"luis eduardo falcao|cidade administrativa|palacio (tiradentes|da liberdade)|secretari[oa] de estado"),
-    ("mineracao", r"minera|minerio|\bcfem\b|\banm\b|barragem|barragens|samarco|usiminas|\bcsn\b|vale s\.?a|"
+    ("mineracao", r"minera|minerio|\bcfem\b|\banm\b|barragem|barragens|samarco|\bcsn\b|vale s\.?a|"
                   r"mineradora vale|da vale\b|\blitio\b|terras raras|niobio|grafite|preco do ouro|garimp|rejeito"),
+    ("industria", r"industria(l|is)?\b|\bfabricas?\b|\bfiemg\b|siderurgi|metalurgi|usiminas|gerdau|arcelormittal|stellantis|\bbyd\b|"
+                  r"montadora|refinaria|\bregap\b|distrito industrial|tarifaco|polo automotivo"),
     ("impostos", r"\bicms\b|arrecadacao (do estado|estadual|de impostos|de tributos|de icms|recorde|mineira)|orcamento (do estado|estadual|de minas|de 20)|\bloa\b|\bldo\b|reforma tributaria|\bibs\b|imposto|tribut|"
                  r"fundeb|cota-parte|repasse|fazenda estadual|\bsef\b|receita estadual|beneficio fiscal|incentivo fiscal"),
     ("bolso", r"\bipva\b|cemig|copasa|tarifa|conta de (luz|agua|energia)|passagem de onibus|combustive|gasolina|diesel|etanol|"
