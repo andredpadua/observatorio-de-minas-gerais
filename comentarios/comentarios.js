@@ -12,6 +12,18 @@
  const chave = c => { const [s, aba, cod] = String(c).trim().split("/"); return /^n[0-9a-z]+$/.test(cod || "") ? s + "/" + cod : [s, aba, cod].filter(Boolean).join("/"); };
  let L = [], leu = false;
  const de = c => L.filter(x => x.k === chave(c));
+ /* resposta: o código leva "__" e a marca do comentário respondido, calculada do que a planilha publica */
+ const marca = (...p) => { let h = 5381, g = 52711; for (const c of p.map(v => String(v).trim()).join("|")) { const n = c.codePointAt(0); h = Math.imul(h, 33) ^ n; g = Math.imul(g, 31) ^ n; } return (h >>> 0).toString(36) + (g >>> 0).toString(36); };
+ /* cada resposta fica sob o primeiro comentário da conversa; se ele saiu da lista, ela aparece sozinha */
+ function conversas() {
+  const M = new Map(L.map(x => [x.id, x]));
+  for (const x of L) x.filhos = [];
+  for (const x of [...L].reverse()) {
+   let p = M.get(x.pai), n = 0; x.para = p; x.solta = !p;
+   while (p && M.has(p.pai) && n++ < 50) p = M.get(p.pai);
+   if (p && p !== x) p.filhos.push(x); else x.solta = true;
+  }
+ }
 
  function csv(t) {
   const R = [[""]]; let asp = false;
@@ -25,17 +37,19 @@
  async function carregar() {
   try {
    const r = await fetch(LISTA, {credentials: "omit"}); if (!r.ok) throw 0;
-   L = csv(await r.text()).filter(x => x.length >= 5 && x[2].trim() && x[4].startsWith(site + "/")).map(([data, nome, texto, noticia, cod]) => ({data, nome, texto, noticia, cod: cod.trim(), k: chave(cod)})).reverse();
+   L = csv(await r.text()).filter(x => x.length >= 5 && x[2].trim() && x[4].startsWith(site + "/")).map(([data, nome, texto, noticia, codigo]) => { const [cod, pai] = codigo.trim().split("__"); return {data, nome, texto, noticia, cod, pai, k: chave(cod), id: marca(data, nome, texto, codigo)}; }).reverse();
+   conversas();
    leu = true;
   } catch { leu = false; }
   for (const b of document.querySelectorAll(".cm-bt")) rotulo(b);
   aba();
  }
- const lista = (X, titulo) => `<ul class="cm-lista">${X.map(x => `<li><p class="cm-quem"><b>${esc(x.nome)}</b> <span class="src">${esc(x.data)}</span></p><p class="cm-txt">${esc(x.texto)}</p>${titulo && x.cod.split("/")[2] ? `<p class="src">Sobre: <a href="#${esc(x.cod.split("/").slice(1).map(encodeURIComponent).join("/"))}">${esc(x.noticia)}</a></p>` : ""}</li>`).join("")}</ul>`;
+ const item = (x, titulo, raiz) => `<li><p class="cm-quem"><b>${esc(x.nome)}</b>${raiz && x.para !== raiz ? ` para ${esc(x.para.nome)}` : ""} <span class="src">${esc(x.data)}</span>${x.pai && !raiz ? ` <span class="src">· ${esc(x.noticia.split(" · ")[0])}</span>` : ""}</p><p class="cm-txt">${esc(x.texto)}</p>${titulo && x.cod.split("/")[2] ? `<p class="src">Sobre: <a href="#${esc(x.cod.split("/").slice(1).map(encodeURIComponent).join("/"))}">${esc(x.noticia)}</a></p>` : ""}<button type="button" class="cm-resp" data-id="${x.id}" aria-expanded="false" aria-label="Responder a ${esc(x.nome)}">Responder</button>${x.filhos.length && !raiz ? `<ul class="cm-lista cm-filhos">${x.filhos.map(f => item(f, false, x)).join("")}</ul>` : ""}</li>`;
+ const lista = (X, titulo) => `<ul class="cm-lista">${X.filter(x => x.solta).map(x => item(x, titulo)).join("")}</ul>`;
 
  /* ---------- formulário ---------- */
  let ultimo = 0;
- const ficha = id => `<form class="cm-form" novalidate><label for="${id}-n">Seu nome</label><input id="${id}-n" name="nome" maxlength="60" autocomplete="name" required><label for="${id}-t">Comentário</label><textarea id="${id}-t" name="texto" maxlength="1000" rows="4" required></textarea><input name="site" class="cm-isca" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="src">O comentário passa por leitura antes de aparecer. Seu nome e o texto ficam públicos. Ofensa, acusação sem prova e dado pessoal não entram.</p><p class="cm-aviso" role="status"></p><button type="submit">Enviar comentário</button></form>`;
+ const ficha = (id, quem) => `<form class="cm-form" novalidate><label for="${id}-n">Seu nome</label><input id="${id}-n" name="nome" maxlength="60" autocomplete="name" required><label for="${id}-t">${quem ? `Resposta a ${esc(quem)}` : "Comentário"}</label><textarea id="${id}-t" name="texto" maxlength="1000" rows="4" required></textarea><input name="site" class="cm-isca" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="src">${quem ? "A resposta" : "O comentário"} passa por leitura antes de aparecer. Seu nome e o texto ficam públicos. Ofensa, acusação sem prova e dado pessoal não entram.</p><p class="cm-aviso" role="status"></p><button type="submit">Enviar ${quem ? "resposta" : "comentário"}</button></form>`;
  function ligar(f, titulo, cod) {
   const av = f.querySelector(".cm-aviso"), b = f.querySelector("button");
   f.addEventListener("submit", async ev => {
@@ -47,11 +61,21 @@
    b.disabled = true; av.textContent = "Enviando…";
    try {
     if (!f.site.value) await fetch(FORM, {method: "POST", mode: "no-cors", credentials: "omit", body: new URLSearchParams({[CAMPOS.nome]: nome, [CAMPOS.texto]: texto, [CAMPOS.noticia]: titulo, [CAMPOS.codigo]: cod})});
-    ultimo = Date.now(); f.texto.value = ""; av.textContent = "Obrigado! O comentário foi enviado e aparece aqui depois de aprovado.";
+    ultimo = Date.now(); f.texto.value = ""; av.textContent = `Obrigado! ${f.matches(".resposta") ? "A resposta foi enviada e aparece aqui depois de aprovada" : "O comentário foi enviado e aparece aqui depois de aprovado"}.`;
    } catch { av.innerHTML = `Não foi possível enviar. Confira a internet e tente de novo${location.hostname.endsWith("github.io") ? "" : `, ou <a href="${esc(url)}#comentarios" target="_blank" rel="noopener">comente pelo site</a>`}. Seu texto continua aqui.`; }
    b.disabled = false;
   });
  }
+
+ document.addEventListener("click", ev => {
+  const b = ev.target.closest(".cm-resp"); if (!b) return;
+  const aberta = b.getAttribute("aria-expanded") === "true";
+  for (const f of document.querySelectorAll(".cm-form.resposta")) f.remove();
+  for (const o of document.querySelectorAll(".cm-resp")) o.setAttribute("aria-expanded", "false");
+  const x = !aberta && L.find(x => x.id === b.dataset.id); if (!x) return;
+  b.insertAdjacentHTML("afterend", ficha("cr", x.nome)); const f = b.nextElementSibling; f.classList.add("resposta");
+  b.setAttribute("aria-expanded", "true"); ligar(f, `Resposta a ${x.nome} · ${x.noticia.replace(/^Resposta a .*? · /, "")}`, `${x.cod}__${x.id}`); f.nome.focus();
+ });
 
  /* ---------- botão em cada notícia ---------- */
  const rotulo = b => { const n = de(b._cod).length; b.lastElementChild.textContent = n ? `Comentários (${n})` : "Comentar"; };
@@ -81,7 +105,7 @@
  <section class="s band"><div class="wrap"><h2 class="sec">Comentários publicados</h2><div id="cm-todos"></div></div></section>
  <section class="s band"><div class="wrap"><h2 class="sec">Deixe o seu comentário</h2>${ficha("cg")}</div></section>`;
  ligar(D.querySelector("form"), "Comentário geral", site + "/geral");
- function aba() { $("cm-todos").innerHTML = L.length ? lista(L.slice(0, 200), true) : `<p class="sub">${leu ? "Nenhum comentário publicado ainda. Seja a primeira pessoa." : "Os comentários não carregaram agora. Atualize a página para tentar de novo."}</p>`; }
+ function aba() { $("cm-todos").innerHTML = L.length ? lista(L.filter(x => x.solta).slice(0, 200), true) : `<p class="sub">${leu ? "Nenhum comentário publicado ainda. Seja a primeira pessoa." : "Os comentários não carregaram agora. Atualize a página para tentar de novo."}</p>`; }
 
  let fila; new MutationObserver(() => { clearTimeout(fila); fila = setTimeout(botoes, 90); }).observe(document.body, {childList: true, subtree: true});
  botoes(); carregar();
