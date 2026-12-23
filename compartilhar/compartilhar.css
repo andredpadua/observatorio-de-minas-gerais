@@ -30,3 +30,8 @@ h2 .cc-bt{margin-left:12px}.vcard .cc-bt{color:inherit;margin-top:8px}
 .canal .cc-site svg{width:17px;height:17px}
 .canal .wrap .cc-bt.cc-site:hover{background:none;color:light-dark(#7a1f2b,#f0a3ad);text-decoration:underline;text-underline-offset:4px}
 @media(max-width:759px){.canal .wrap{flex-wrap:wrap;row-gap:8px;padding-top:0}.canal p{flex:1 1 0}.canal .wrap .cc-bt.cc-site{order:-1;flex:1 0 100%;justify-content:flex-start;min-height:36px;margin:0;padding:0;border:0;border-image:linear-gradient(var(--card) calc(100% - 1px),var(--line) 0) fill 0//0 100vmax}}
+/* Curtir e Compartilhar em cada quadro das secretarias, sempre no pé do quadro (pedido do André em 2026-12-23) */
+.div .desl .ct-par{margin-top:auto;padding-top:8px}
+.desl .cc-bt{min-width:44px;min-height:40px;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+.desl .cc-bt svg{width:20px;height:20px}
+.desl .cc-alvo{outline-offset:-5px;scroll-margin-top:210px}
