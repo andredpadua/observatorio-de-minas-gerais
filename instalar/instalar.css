@@ -25,3 +25,12 @@
 .in-h{font-size:clamp(27px,2.6vw,34px);line-height:1.1;margin:0 0 6px}
 .in-bts{margin-bottom:12px}
 @media(max-width:480px){.in-passos li{padding:18px}.in-passos h3{font-size:17px;gap:10px}}
+/* aviso da primeira visita (pedido do André em 2026-12-23) */
+#aviso-app{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;box-sizing:border-box;max-width:460px;margin-inline:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;padding:16px;border-radius:16px;background:#1f4e79;color:#fff8f0;box-shadow:0 8px 30px rgb(0 0 0/.35);font:400 16px/1.35 "Libre Franklin",sans-serif}
+#aviso-app img{border-radius:12px}
+#aviso-app p{margin:0;hyphens:none}
+#aviso-app div{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#aviso-app a,#aviso-app button{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 12px;box-sizing:border-box;border:2px solid #fff8f0;border-radius:24px;background:none;color:#fff8f0;font:700 16px "Libre Franklin",sans-serif;text-decoration:none;cursor:pointer}
+#aviso-app a{background:#ffd23f;border-color:#ffd23f;color:#1d1510}
+@media(min-width:1000px){#aviso-app{left:auto;right:24px;bottom:24px}}
+@media print{#aviso-app{display:none}}

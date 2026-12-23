@@ -71,3 +71,18 @@
  agora.addEventListener("click", async () => { const p = pedido; if (!p) return; pedido = null; agora.hidden = true; await p.prompt(); });
  addEventListener("appinstalled", () => { pedido = null; agora.hidden = true; });
 })();
+/* Aviso na primeira visita: existe um passo a passo para transformar o site em aplicativo (pedido do André em 2026-12-23). Aparece uma vez por site. */
+(() => {
+ const CHAVE = "aviso-app" + location.pathname.replace(/index\.html$/, "");
+ if (!document.getElementById("instalar") || navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) return;
+ try { if (localStorage.getItem(CHAVE)) return; } catch { return; }
+ setTimeout(() => {
+  try { localStorage.setItem(CHAVE, "1"); } catch {}
+  if (location.hash.startsWith("#instalar")) return;
+  const a = document.createElement("aside"); a.id = "aviso-app"; a.setAttribute("aria-label", "Transforme este site em aplicativo");
+  a.innerHTML = `<img src="icon-192.png" alt="" width="56" height="56"><p><b>Transforme este site em aplicativo no seu celular.</b> O passo a passo está no tópico “Instale no celular”.</p><div><a href="#instalar">Ver como</a><button type="button">Agora não</button></div>`;
+  const fecha = () => a.remove();
+  a.querySelector("button").addEventListener("click", fecha); a.querySelector("a").addEventListener("click", fecha);
+  document.body.append(a);
+ }, 1200);
+})();
