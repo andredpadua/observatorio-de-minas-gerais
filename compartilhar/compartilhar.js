@@ -3,7 +3,7 @@
 (() => {
  const SITE = document.currentScript.dataset.site, NOME = document.title.split(/ [·|–-] /)[0];
  const ICONE = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19v-3a7 7 0 0 1 7-7h9M15.5 4.5 20 9l-4.5 4.5"/></svg>`;
- const ALVOS = ".div .hero .wrap > div:first-child, .div .hero .fig, .div .fig ul.pautas[id] > li, .div h2.sec, .div article, .div .items > div, .div .cols > div, .div .kpi, .div .vcard, .div ul.ag > li, .div .tl > li, .div ul.ult > li, .div tbody > tr";
+ const ALVOS = ".div .hero .wrap > div:first-child, .div .hero .fig, .div .fig ul.pautas[id] > li, .div h2.sec, .div article, .div .secr .desl > *, .div .items > div, .div .cols > div, .div .kpi, .div .vcard, .div ul.ag > li, .div .tl > li, .div ul.ult > li, .div tbody > tr";
  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const texto = e => (e?.textContent || "").replace(/\s+/g, " ").trim();
  const corta = (s, n) => s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
@@ -22,6 +22,10 @@
    if (e.id) return {aba, titulo: e.matches(".perfil") ? `${texto(h)}: partido, função, projetos e votos` : texto(h), cod: e.id, onde: e, largo: true};
    const cod = l && !e.matches(".apura, .voto") ? codNoticia(l.getAttribute("href")) : "i" + resumo(texto(h));
    return {aba, titulo: texto(h), cod, onde: e.querySelector(":scope > .txt") || e, largo: true};
+  }
+  if (e.matches(".secr .desl > *")) { /* quadros das secretarias; o primeiro é a descrição, que já tem os botões da secretaria */
+   const d = e.closest("article"), t = texto(e.querySelector("h4, b")).replace(/ \(\d+\)$/, ""); if (!e.previousElementSibling || !t) return null;
+   return {aba, titulo: `${t} (${texto(d.querySelector("h3"))})`, cod: "i" + resumo(d.id + t), onde: e};
   }
   if (e.closest("article")) return null;
   if (e.matches(".ult > li")) { const l = e.querySelector("a.tit"); return l && {titulo: texto(l.firstChild), fonte: l.href, onde: e}; }
