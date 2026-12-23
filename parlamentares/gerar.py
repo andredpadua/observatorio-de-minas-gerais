@@ -229,7 +229,8 @@ def estaduais():
             parte = re.sub(r"^o veto(\s+\d+ \d+)?[\s,]*", "", " ".join(c.split()), flags=re.I) if veto else ""
             while (curta := re.sub(r"([\s,]+(d?[aeo]s?|e|ao|aos|constantes no Anexo V|a))+$|[\s,]+$", "", parte)) != parte: parte = curta
             votacoes.append({"r": rot(x).replace("VET", "Veto") + (f", {parte}" if parte else ""), "t": frase(x.get("ementa") or x.get("assunto")), "d": data, "res": res + (" em " + {"primeiro turno": "1º turno", "segundo turno": "2º turno"}.get(turno, turno) if turno and not veto else ""),
-                "pl": f"{n['S']} a {n['N']}", "u": f"https://www.almg.gov.br/projetos-de-lei/{x['siglaTipoProjeto'].strip('.')}/{x['numero']}/{x['ano']}", "veto": veto, "v": v, "sn": (n["S"], n["N"])})
+                "pl": f"{n['S']} a {n['N']}", "u": f"https://www.almg.gov.br/projetos-de-lei/{x['siglaTipoProjeto'].strip('.')}/{x['numero']}/{x['ano']}", "veto": veto,
+                **({"gov": "S"} if veto or x["autor"].strip().startswith("Governador") else {}), "v": v, "sn": (n["S"], n["N"])})     # posição do governador: a favor do próprio projeto e de manter o veto
     sem = len({p for p in cand} - set(ultima))
     if desconhecidos: print("  nomes não reconhecidos:", desconhecidos.most_common(30))
 
