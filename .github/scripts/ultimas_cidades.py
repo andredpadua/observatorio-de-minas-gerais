@@ -47,7 +47,7 @@ CIDADES = {
     "betim": dict(nome="Betim", cita=r"\bbetim\b|\bbetinense", fora=r"$^",
                   locais=r"o tempo betim|prefeitura.* de betim|camara.* de betim"),
     "uberaba": dict(nome="Uberaba", cita=r"\buberaba\b|\buberabense", fora=r"curitiba|bairro uberaba|lagoa uberaba",
-                    locais=r"\bjm online\b|jornal da manha|jornal de uberaba|prefeitura.* de uberaba|camara.* de uberaba"),
+                    locais=r"\bjm online\b|jornal de uberaba|prefeitura.* de uberaba|camara.* de uberaba"),
     "ribeirao-das-neves": dict(nome="Ribeirão das Neves", cita=r"ribeirao das neves|\bnevense", fora=r"$^",
                                locais=r"ribeiraodasneves\.net|prefeitura.* de ribeirao das neves|camara.* de ribeirao das neves"),
     "governador-valadares": dict(nome="Governador Valadares", cita=r"governador valadares|\bvaladares\b|\bvaladarense", fora=r"$^",

@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -183,6 +184,8 @@ def main():
 
     falhas = []
     for url, nome, so_mg in FEEDS:
+        if "news.google" in url:
+            time.sleep(1)  # buscas seguidas demais fazem o Google recusar (erro 429)
         try:
             lista = list(itens_do_feed(baixar(url)))
         except Exception as e:  # um portal fora do ar não derruba os outros
