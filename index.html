@@ -2232,51 +2232,22 @@ const EDICOES = [
 <link rel="stylesheet" href="curtidas/curtidas.css">
 <script src="curtidas/curtidas.js" data-site="mg" defer></script>
 <!-- /compartilhar -->
-<!-- voltar-topo: uma bolinha só no alto da tela, à direita, logo abaixo do cabeçalho (nunca sobre ele nem sobre a barra do celular); ao tocar, abre Topo, A+ e A− empilhados abaixo dela, rentes à borda, nunca para o meio da tela; na primeira visita um aviso explica a bolinha (pedidos do André em 2026-12-21 e 2026-12-22); não remover -->
+<!-- voltar-topo: só a seta de voltar ao topo, no alto da tela, à direita, logo abaixo do cabeçalho (nunca sobre ele nem sobre a barra do celular); aparece depois que a página rola; sem opção de mudar a letra (pedidos do André em 2026-12-21 e 2026-12-22); não remover -->
 <style>
-body>:is(.div,.band:not(.canal)){zoom:var(--letra,1)}
-#letra{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(var(--cab,132px) + 8px);z-index:4}
-#letra button{width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);box-shadow:0 2px 10px rgb(0 0 0/.35);font:700 18px/1 "Libre Franklin",sans-serif;white-space:nowrap;cursor:pointer}
-#letra button:hover,#letra-bt[aria-expanded=true]{background:var(--teal)}
-#letra button[aria-disabled=true]{background:var(--soft);cursor:default}
-#letra-bt{display:flex;align-items:center;justify-content:center;gap:1px;font-size:16px!important}#letra-bt svg{flex:none}#letra #voltar-topo{display:grid;place-content:center;justify-items:center;gap:1px;font-size:12px}
-#letra-op{position:absolute;right:0;top:calc(100% + 6px);display:flex;flex-direction:column;gap:6px}#letra-op [data-p="1"]{font-size:22px}#letra-op [data-p="-1"]{font-size:15px}
-#letra-dica{position:absolute;right:62px;top:0;width:min(270px,calc(100vw - 96px));padding:14px 16px;border-radius:12px;border:2px solid var(--bg);background:var(--ink);color:var(--bg);box-shadow:0 4px 18px rgb(0 0 0/.4);font-size:16px;line-height:1.35}
-#letra-dica::after{content:"";position:absolute;right:-9px;top:15px;width:14px;height:14px;background:var(--ink);border:solid var(--bg);border-width:2px 2px 0 0;transform:rotate(45deg)}
-#letra-dica p{margin:0 0 10px}#letra #letra-dica button{width:auto;height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--bg);color:var(--ink);box-shadow:none;font-size:16px}
-#letra-diz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.canal{padding-right:max(68px,calc(env(safe-area-inset-right,0px) + 60px))!important} /* a faixa do YouTube deixa livre o canto da bolinha */
-@media(max-height:400px){#letra-op{top:0;right:calc(100% + 6px);flex-direction:row}}
-@media print{#letra{display:none}}
+#voltar-topo{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:calc(var(--cab,132px) + 8px);z-index:4;display:grid;place-content:center;width:48px;height:48px;padding:0;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);box-shadow:0 2px 10px rgb(0 0 0/.35);cursor:pointer}
+#voltar-topo[hidden]{display:none}
+#voltar-topo:hover{background:var(--teal)}
+@media print{#voltar-topo{display:none}}
 </style>
-<div id="letra"><button type="button" id="letra-bt" aria-expanded="false" aria-controls="letra-op" aria-label="Voltar ao topo e tamanho da letra" title="Voltar ao topo e tamanho da letra"><svg viewBox="0 0 12 20" width="10" height="17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18V3M1.5 7.5 6 3l4.5 4.5"/></svg><span>Aa</span></button><div id="letra-op" role="group" aria-label="Voltar ao topo e tamanho da letra" hidden><button type="button" id="voltar-topo"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>Topo</button><button type="button" data-p="1" aria-label="Aumentar a letra" title="Aumentar a letra">A+</button><button type="button" data-p="-1" aria-label="Diminuir a letra" title="Diminuir a letra">A−</button></div><div id="letra-dica" role="note" hidden><p>Toque nesta bolinha para <b>voltar ao topo</b> ou <b>mudar o tamanho da letra</b>.</p><button type="button">Entendi</button></div><span id="letra-diz" role="status"></span></div>
+<button type="button" id="voltar-topo" aria-label="Voltar ao topo" title="Voltar ao topo" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg></button>
 <script>
 (() => {
- const T = [.85, 1, 1.15, 1.3, 1.5], raiz = document.documentElement, cx = document.getElementById("letra"), bt = document.getElementById("letra-bt"), op = document.getElementById("letra-op");
- let n = 1;
- try { const g = T.indexOf(Number(localStorage.getItem("letra"))); if (g >= 0) n = g; } catch {}
- const aplicar = () => { raiz.style.setProperty("--letra", T[n]); for (const b of op.querySelectorAll("[data-p]")) b.setAttribute("aria-disabled", !T[n + Number(b.dataset.p)]); };
- /* aviso da primeira visita: some em "Entendi" ou ao abrir a bolinha e não volta */
- const dica = document.getElementById("letra-dica"), entendi = () => { dica.hidden = true; try { localStorage.setItem("letra-dica", "vista"); } catch {} };
- dica.querySelector("button").addEventListener("click", entendi);
- try { if (!localStorage.getItem("letra-dica")) setTimeout(() => { if (op.hidden) dica.hidden = false; }, 1200); } catch {}
- const abrir = v => { if (v) entendi(); op.hidden = !v; bt.setAttribute("aria-expanded", v); };
- bt.addEventListener("click", () => abrir(op.hidden));
- op.addEventListener("click", e => {
-  const p = Number(e.target.closest("button")?.dataset.p); if (!p || !T[n + p]) return;
-  /* mantém na tela o trecho que a pessoa estava lendo */
-  const lido = scrollY > 0 && document.elementsFromPoint(innerWidth / 3, innerHeight / 3).find(x => x.closest("body>:is(.div,.band)") && x.closest("article,p,li,tr,h1,h2,h3")), y = lido && lido.getBoundingClientRect().top;
-  n += p; aplicar();
-  if (lido) scrollBy({top: lido.getBoundingClientRect().top - y, behavior: "instant"});
-  document.getElementById("letra-diz").textContent = `Letra em ${Math.round(T[n] * 100)}%`;
-  try { localStorage.setItem("letra", T[n]); } catch {}
- });
- document.getElementById("voltar-topo").addEventListener("click", () => { abrir(false); scrollTo({top: 0, behavior: "instant"}); });
- document.addEventListener("click", e => { if (!cx.contains(e.target)) abrir(false); });
- document.addEventListener("keydown", e => { if (e.key === "Escape" && !op.hidden) { abrir(false); bt.focus(); } });
- /* a altura do cabeçalho muda com o tamanho da tela: a bolinha acompanha */
- const cab = document.querySelector(".cab"); if (cab) new ResizeObserver(() => raiz.style.setProperty("--cab", cab.offsetHeight + "px")).observe(cab);
- aplicar();
+ const bt = document.getElementById("voltar-topo"), cab = document.querySelector(".cab");
+ const ver = () => { bt.hidden = scrollY < 300; };
+ addEventListener("scroll", ver, {passive: true}); ver();
+ bt.addEventListener("click", () => scrollTo({top: 0, behavior: "instant"}));
+ /* a altura do cabeçalho muda com o tamanho da tela: a seta acompanha */
+ if (cab) new ResizeObserver(() => document.documentElement.style.setProperty("--cab", cab.offsetHeight + "px")).observe(cab);
 })();
 </script>
 <!-- /voltar-topo -->
