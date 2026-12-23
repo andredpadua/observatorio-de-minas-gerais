@@ -110,13 +110,7 @@ a{color:inherit;text-decoration:none}:is(p,td,dd,small,.src) a{font-weight:600}a
 #corrupcao .hero{background:#74440c}
 #impostos .hero{background:#3c4a1e}
 #lavras .hero{background:#1d4f4f}
-.lavras-topo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:14px max(5vw,16px);background:#ffd23f;color:#1d1510;text-align:center;font-size:17px;border-bottom:3px solid #1d1510}.lavras-topo a,.lavras-topo button{display:inline-flex;align-items:center;min-height:48px;padding:4px 22px;border-radius:24px;background:#1d1510;color:#ffd23f;font-size:18px;font-weight:700;line-height:1.2;text-decoration:none}.lavras-topo button{font-family:inherit;border:0;cursor:pointer}.lavras-topo a:hover,.lavras-topo a:focus-visible,.lavras-topo button:hover,.lavras-topo button:focus-visible{background:#4a2c6d;color:#fff}
-.cid-mapa svg{display:block;width:100%;max-height:420px}.cid-mapa path{fill:rgba(255,255,255,.12);stroke:#fff8f0;stroke-width:2}.cid-mapa text{fill:#fff8f0;font-size:40px;font-weight:800}.cid-mapa circle.cid{fill:#ffd23f}
-.cid-mapa ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.cid-mapa button{font:inherit;font-weight:800;min-height:44px;padding:0 6px 0 0;background:none;border:0;color:#ffd23f;cursor:pointer}
-.cid-todas{font:inherit;font-weight:700;margin-top:18px;min-height:48px;padding:6px 22px;border-radius:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.cid-todas:hover{text-decoration:underline}
-.cidade>.wrap>.kick{margin:0;color:var(--soft)}.cid-man{font-size:clamp(23px,2vw,27px);line-height:1.15;margin:14px 0 8px}.cid-res{margin:0 0 22px;max-width:72ch}.cid-obs{margin:32px 0 12px}#formiga{background:var(--alt)}
-.cid-lista{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.cid-lista li{display:flex;flex-direction:column;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.cid-lista h3{margin:0;font-size:22px;line-height:1.2}.cid-lista p{margin:4px 0 0}.cid-reg{font-size:16px;color:var(--soft)}.cid-lista .cid-ult{margin-top:12px}.cid-ult span{display:block;margin-top:4px;font-size:16px;color:var(--soft)}.cid-lista a{display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-top:auto;padding-top:10px;font-weight:700;text-decoration:none}
-.lavras-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.lavras-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);font-weight:600;text-decoration:none}.lavras-links a:hover{text-decoration:underline}
+#lavras .hero .wrap{display:block}.cid-escolha{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:24px}.cid-escolha a{display:flex;align-items:center;gap:16px;min-height:88px;padding:12px;border-radius:14px;background:var(--card);color:var(--ink);font-size:22px;font-weight:700;line-height:1.15;text-decoration:none}.cid-escolha img{flex:none;width:64px;height:64px;border-radius:12px;background:#0a0a0a}.cid-escolha a:hover,.cid-escolha a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
 #destaques .hero{background:#7a1f2b}
 #jnb .hero{background:#14452f}
 .jnb-links,.jnb-uf,.jnb-posts{list-style:none;margin:0;padding:0;display:grid;gap:10px}.jnb-uf,.jnb-posts{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px;align-items:start}.jnb-links a,.jnb-at{display:flex;flex-direction:column;padding:10px 14px;border-radius:8px;text-decoration:none;line-height:1.3}.jnb-links a{background:rgba(255,255,255,.1);color:#fff8f0}.jnb-links a:hover{background:rgba(255,255,255,.2)}.jnb-at{background:var(--card);border:1px solid var(--line);margin-bottom:8px}.jnb-at:hover{border-color:#14452f}.jnb-links b,.jnb-at b{font-weight:800}.jnb-links span,.jnb-at span{font-size:16px;opacity:.85}.jnb-nac{background:var(--alt)}#jnb .instagram-media{min-width:0!important;width:100%!important;max-width:540px;margin:0!important;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}#jnb iframe.instagram-media{padding:0;border-radius:8px}
@@ -141,7 +135,6 @@ a{color:inherit;text-decoration:none}:is(p,td,dd,small,.src) a{font-weight:600}a
 #seguranca article .tag{color:var(--navy)}
 #corrupcao article .tag{color:var(--warn)}
 #impostos article .tag{color:light-dark(#4d5f22,#c3d68a)}
-#lavras article .tag{color:var(--teal)}
 #impostos .kpi b{color:light-dark(#4d5f22,#c3d68a)}
 #cleitinho .kpi b{color:light-dark(#4b2c6b,#c7a6ec)}#bolso .kpi b{color:var(--ok)}#seguranca .kpi b{color:var(--navy)}
 .status{display:grid;gap:12px}
@@ -865,94 +858,26 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
  </main>
 </div>
 
-<!-- ============ DIVISÃO 8: CIDADES (LAVRAS E FORMIGA) ============ -->
-<!-- cidades: aba pedida pelo André (2026-12-22) no lugar de Lavras em Foco. O id continua "lavras" para não quebrar os links já compartilhados, as curtidas e a faixa Últimas; #cidades e #formiga abrem a mesma aba. As notícias vêm de EDICOES[n].lavras e EDICOES[n].formiga -->
+<!-- ============ DIVISÃO 8: CIDADES ============ -->
+<!-- cidades: a pedido do André (2026-12-22), a aba é só a escolha da cidade: uma entrada para cada observatório, sem setas, sem notícias e sem mapa. O id continua "lavras" para não quebrar os links já compartilhados; #cidades e #formiga abrem a mesma aba. EDICOES[n].lavras e .formiga seguem nos dados (Principais do dia, busca e Lupa usam) -->
 <div id="lavras" class="div">
- <!-- botao-lavras: botões bem visíveis no topo da aba, um para cada observatório (pedido do André); não remover -->
- <div class="lavras-topo"><span>Cada cidade tem o seu observatório</span><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/">Observatório de Lavras →</a><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/">Observatório de Formiga →</a><button type="button" data-go="mais-cidades">Mais 10 cidades ↓</button></div>
- <!-- /botao-lavras -->
  <header class="hero band"><div class="wrap">
-  <div>
-   <p class="kick">Cidades</p>
-   <h1>Doze cidades de Minas</h1>
-   <p class="lead">O que a Câmara e a Prefeitura decidem em cada cidade e o que os moradores cobram.</p>
-  </div>
-  <div class="fig cid-mapa"><h2>Onde ficam</h2><svg viewBox="0 0 1000 797" role="img" aria-label="Mapa de Minas Gerais com as doze cidades: Lavras, Formiga, Divinópolis, Belo Horizonte, Contagem, Betim, Ribeirão das Neves, Juiz de Fora, Governador Valadares, Montes Claros, Uberlândia e Uberaba"><path d="M2.3 524.6 L6.3 466.4 L17.0 450.1 L43.2 433.5 L63.5 397.5 L110.1 389.9 L148.4 391.2 L185.3 364.6 L257.5 374.3 L299.7 367.6 L333.7 344.6 L335.7 308.4 L313.0 287.4 L348.3 244.5 L323.0 198.6 L337.7 157.0 L353.6 146.4 L380.2 140.1 L372.3 101.5 L373.6 82.8 L391.6 63.9 L408.2 66.2 L412.2 35.9 L431.1 54.9 L455.8 51.9 L450.1 87.2 L482.7 76.8 L506.0 60.5 L527.9 42.9 L559.2 30.6 L588.8 8.3 L654.0 8.3 L649.0 31.3 L664.3 48.2 L707.6 40.9 L759.8 71.9 L807.1 97.1 L833.0 91.8 L871.9 151.4 L906.5 149.4 L930.8 155.0 L947.8 161.7 L1000.0 196.9 L981.0 222.6 L962.7 237.5 L941.5 265.1 L930.5 289.4 L925.8 313.4 L935.8 330.0 L957.4 371.6 L916.8 366.3 L906.2 378.6 L880.9 384.9 L884.2 411.2 L889.2 434.1 L860.9 447.4 L875.9 465.4 L884.9 491.0 L862.3 523.6 L847.3 550.2 L836.7 574.2 L796.7 585.8 L798.4 612.1 L783.4 635.7 L758.2 674.3 L743.2 701.3 L683.3 733.5 L646.4 733.9 L591.5 741.2 L561.2 746.8 L526.9 758.8 L476.0 778.4 L456.1 771.8 L446.8 790.8 L432.5 792.1 L393.9 792.4 L385.2 776.8 L371.9 750.8 L376.6 725.2 L375.6 711.2 L388.6 669.0 L361.6 652.4 L341.3 636.4 L334.3 616.1 L329.3 599.8 L335.7 573.9 L329.7 543.9 L310.0 520.0 L288.8 520.6 L269.8 532.9 L256.8 535.9 L189.6 534.9 L187.0 557.2 L178.3 540.6 L162.7 546.2 L150.7 533.9 L143.0 516.6 L99.8 511.0 L52.6 497.0 L32.3 508.0 L2.3 524.6Z"/><circle class="cid" cx="525.7" cy="656.0" r="12"/><text x="547.7" y="669.0" text-anchor="start">Lavras</text><circle class="cid" cx="488.8" cy="581.9" r="12"/><text x="466.8" y="608.9" text-anchor="end">Formiga</text><circle class="cid" cx="535.9" cy="551.1" r="12"/><text x="513.9" y="548.1" text-anchor="end">Divinópolis</text><circle class="cid" cx="670.8" cy="705.3" r="12"/><text x="692.8" y="718.3" text-anchor="start">Juiz de Fora</text><circle class="cid" cx="793.9" cy="428.9" r="12"/><text x="793.9" y="404.9" text-anchor="middle">Gov. Valadares</text><circle class="cid" cx="625.8" cy="228.0" r="12"/><text x="625.8" y="204.0" text-anchor="middle">Montes Claros</text><circle class="cid" cx="237.7" cy="435.2" r="12"/><text x="259.7" y="448.2" text-anchor="start">Uberlândia</text><circle class="cid" cx="268.2" cy="514.0" r="12"/><text x="246.2" y="527.0" text-anchor="end">Uberaba</text><circle class="cid" cx="618.9" cy="530.3" r="9"/><text x="640.9" y="543.3" text-anchor="start">Grande BH</text><circle class="cid" cx="608.9" cy="531.4" r="9"/><circle class="cid" cx="596.2" cy="534.9" r="9"/><circle class="cid" cx="606.0" cy="515.8" r="9"/></svg>
-   <ul>
-    <li><button type="button" data-go="l-hoje">Lavras</button> Sul de Minas, a cerca de 190 km de Belo Horizonte em linha reta</li>
-    <li><button type="button" data-go="formiga">Formiga</button> Centro-Oeste, a cerca de 170 km de Belo Horizonte em linha reta</li>
-    <li><button type="button" data-go="mais-cidades">Mais 10 cidades</button> Grande BH, Triângulo, Zona da Mata, Norte, Vale do Rio Doce e Centro-Oeste</li>
-   </ul></div>
+  <h1>Escolha a cidade</h1>
+  <nav class="cid-escolha" aria-label="Observatórios das cidades">
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-belo-horizonte/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-belo-horizonte/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Belo Horizonte</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-betim/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-betim/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Betim</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-contagem/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-contagem/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Contagem</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-divinopolis/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-divinopolis/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Divinópolis</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-formiga/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Formiga</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-governador-valadares/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-governador-valadares/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Governador Valadares</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-juiz-de-fora/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-juiz-de-fora/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Juiz de Fora</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-lavras/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Lavras</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-montes-claros/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-montes-claros/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Montes Claros</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-ribeirao-das-neves/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-ribeirao-das-neves/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Ribeirão das Neves</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-uberaba/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-uberaba/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Uberaba</span></a>
+   <a href="https://andredpadua.github.io/observatorio-da-politica-em-uberlandia/"><img src="https://andredpadua.github.io/observatorio-da-politica-em-uberlandia/icon-192.png" alt="" width="64" height="64" loading="lazy"><span>Uberlândia</span></a>
+  </nav>
  </div></header>
- <main>
-  <section class="s band cidade" id="l-hoje"><div class="wrap">
-   <p class="kick" id="l-kick">Lavras</p>
-   <h2 class="sec">Lavras</h2>
-   <h3 class="cid-man" id="l-head"></h3>
-   <p class="cid-res" id="l-lead"></p>
-   <p class="sub" id="l-hojesub"></p>
-   <div class="chips" id="l-tags" role="group" aria-label="Filtrar notícias de Lavras por tema"></div>
-   <div class="grid" id="l-list"></div>
-   <button type="button" class="cid-todas" id="l-todas" hidden></button>
-   <div id="l-mais">
-    <h3 class="cid-obs">No Observatório da Política em Lavras</h3>
-    <ul class="lavras-links">
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#apuracao">Apuração própria</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#camara">Câmara</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#vereadores">Vereadores</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#prefeitura">Prefeitura</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#dinheiro">Para onde vai o dinheiro</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#demandas">O que a cidade cobra</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-lavras/#agenda">Agenda</a></li>
-    </ul>
-   </div>
-  </div></section>
-
-  <section class="s band cidade" id="formiga"><div class="wrap">
-   <p class="kick" id="f-kick">Formiga</p>
-   <h2 class="sec">Formiga</h2>
-   <h3 class="cid-man" id="f-head"></h3>
-   <p class="cid-res" id="f-lead"></p>
-   <p class="sub" id="f-hojesub"></p>
-   <div class="chips" id="f-tags" role="group" aria-label="Filtrar notícias de Formiga por tema"></div>
-   <div class="grid" id="f-list"></div>
-   <button type="button" class="cid-todas" id="f-todas" hidden></button>
-   <div id="f-mais">
-    <h3 class="cid-obs">No Observatório da Política em Formiga</h3>
-    <ul class="lavras-links">
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/#apuracao">Apuração própria</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/#camara">Câmara</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/#vereadores">Vereadores</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/#prefeitura">Prefeitura</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/#dinheiro">Para onde vai o dinheiro</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/#demandas">O que a cidade cobra</a></li>
-    <li><a href="https://andredpadua.github.io/observatorio-da-politica-em-formiga/#agenda">Agenda</a></li>
-    </ul>
-   </div>
-  </div></section>
-  <!-- mais-cidades: as outras dez cidades com observatório próprio. A manchete de cada uma vem sozinha do arquivo manchete.json do site da cidade; nada aqui é escrito à mão nas edições -->
-  <section class="s band cidade" id="mais-cidades"><div class="wrap">
-   <p class="kick">Mais cidades</p>
-   <h2 class="sec">Outras dez cidades</h2>
-   <ul class="cid-lista">
-    <li data-cid="belo-horizonte"><h3>Belo Horizonte</h3><p class="cid-reg">Região Central, capital do estado</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-belo-horizonte/" aria-label="Abrir o Observatório da Política em Belo Horizonte">Abrir o observatório →</a></li>
-    <li data-cid="uberlandia"><h3>Uberlândia</h3><p class="cid-reg">Triângulo Mineiro</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-uberlandia/" aria-label="Abrir o Observatório da Política em Uberlândia">Abrir o observatório →</a></li>
-    <li data-cid="contagem"><h3>Contagem</h3><p class="cid-reg">Grande BH</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-contagem/" aria-label="Abrir o Observatório da Política em Contagem">Abrir o observatório →</a></li>
-    <li data-cid="juiz-de-fora"><h3>Juiz de Fora</h3><p class="cid-reg">Zona da Mata</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-juiz-de-fora/" aria-label="Abrir o Observatório da Política em Juiz de Fora">Abrir o observatório →</a></li>
-    <li data-cid="montes-claros"><h3>Montes Claros</h3><p class="cid-reg">Norte de Minas</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-montes-claros/" aria-label="Abrir o Observatório da Política em Montes Claros">Abrir o observatório →</a></li>
-    <li data-cid="betim"><h3>Betim</h3><p class="cid-reg">Grande BH</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-betim/" aria-label="Abrir o Observatório da Política em Betim">Abrir o observatório →</a></li>
-    <li data-cid="uberaba"><h3>Uberaba</h3><p class="cid-reg">Triângulo Mineiro</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-uberaba/" aria-label="Abrir o Observatório da Política em Uberaba">Abrir o observatório →</a></li>
-    <li data-cid="ribeirao-das-neves"><h3>Ribeirão das Neves</h3><p class="cid-reg">Grande BH</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-ribeirao-das-neves/" aria-label="Abrir o Observatório da Política em Ribeirão das Neves">Abrir o observatório →</a></li>
-    <li data-cid="governador-valadares"><h3>Governador Valadares</h3><p class="cid-reg">Vale do Rio Doce</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-governador-valadares/" aria-label="Abrir o Observatório da Política em Governador Valadares">Abrir o observatório →</a></li>
-    <li data-cid="divinopolis"><h3>Divinópolis</h3><p class="cid-reg">Centro-Oeste</p><p class="cid-ult" hidden></p><a href="https://andredpadua.github.io/observatorio-da-politica-em-divinopolis/" aria-label="Abrir o Observatório da Política em Divinópolis">Abrir o observatório →</a></li>
-   </ul>
-  </div></section>
-  <script>/* manchete do dia de cada cidade; se o arquivo não abrir, fica só o link */
-  (()=>{const S=document.getElementById("mais-cidades"),ler=()=>S.querySelectorAll("[data-cid]").forEach(async li=>{try{const r=await fetch(li.querySelector("a").href+"manchete.json",{cache:"no-cache"});if(!r.ok)return;const d=await r.json(),p=li.querySelector(".cid-ult");if(!d.manchete)return;p.textContent=d.manchete;const t=document.createElement("span");t.textContent=String(d.data||"").split("-").reverse().join("/");p.append(t);p.hidden=false}catch(e){}});
-  const o=new IntersectionObserver(v=>{if(v.some(x=>x.isIntersecting)){o.disconnect();ler()}},{rootMargin:"600px"});o.observe(S)})()</script>
-  <!-- /mais-cidades -->
-  <div id="l-videos-aqui"></div>
- </main>
 </div>
 <!-- /cidades -->
 
@@ -1930,9 +1855,8 @@ const EDICOES = [
   {k:"mineracao", p:"m", nome:"Mineração", kick:"Mineração"},
   {k:"industria", p:"n", nome:"Indústria", kick:"Indústria"}
  ];
- /* aba Cidades: Lavras é a divisão "lavras"; Formiga é um bloco dentro da mesma aba */
- const NOTS = DIVS.flatMap(D => D.k === "lavras" ? [D, {k:"formiga", p:"f", nome:"Formiga", kick:"Formiga"}] : [D]), NA_ABA = {cidades:"lavras", formiga:"lavras"}, CIDADES = ["lavras", "formiga"];
- const CURTO = 3, abertas = new Set(); /* cada cidade mostra 3 notícias e um botão para as outras */
+ /* aba Cidades: só a escolha da cidade. As notícias de Lavras e Formiga entram em Principais do dia, na busca e na Lupa */
+ const NOTS = DIVS.flatMap(D => D.k === "lavras" ? [D, {k:"formiga", p:"f", nome:"Formiga", kick:"Formiga"}] : [D]), NA_ABA = {cidades:"lavras", formiga:"lavras"}, CIDADES = ["lavras", "formiga"], LISTAS = NOTS.filter(D => !CIDADES.includes(D.k));
  const rotulo = k => CIDADES.includes(k) ? NOTS.find(D => D.k === k).nome : $("t-"+k).textContent;
  const tag = Object.fromEntries(NOTS.map(D => [D.k, "Todas"]));
 
@@ -1942,19 +1866,14 @@ const EDICOES = [
   const velha = ed ? null : EDICOES.find(x => x[k]); /* aba sem notícia na edição de hoje: mostra a última que teve */
   const e = E[k] || (velha && {...velha[k], data: velha[k].data || velha.data}) || {manchete: D.kick, resumo: "Esta edição é anterior à criação desta seção. Volte à edição mais recente no Arquivo.", itens: []};
   const quando = (ed || (e.data && e.data !== E.data) ? "edição de " : "edição de hoje, ") + longa(e.data || E.data);
-  $(p+"-kick").textContent = CIDADES.includes(k) ? "E" + quando.slice(1) : D.kick + " · " + quando;
+  $(p+"-kick").textContent = D.kick + " · " + quando;
   $(p+"-head").textContent = e.manchete;
   $(p+"-lead").textContent = e.resumo;
   const tags = [...new Set(e.itens.map(i => i.tag))];
   if (tag[k] !== "Todas" && !tags.includes(tag[k])) tag[k] = "Todas";
   $(p+"-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "";
   $(p+"-tags").innerHTML = ["Todas", ...tags].map(t => `<button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${t===tag[k]}">${esc(t)}</button>`).join("");
-  let V = e.itens.filter(i => tag[k]==="Todas" || i.tag===tag[k]);
-  if (CIDADES.includes(k)) {
-   const b = $(p+"-todas"), falta = abertas.has(k) || V.length <= CURTO + 1 ? 0 : V.length - CURTO;
-   b.hidden = !falta; b.textContent = `Ver mais ${falta} notícias de ${D.nome}`;
-   if (falta) V = V.slice(0, CURTO);
-  }
+  const V = e.itens.filter(i => tag[k]==="Todas" || i.tag===tag[k]);
   $(p+"-list").innerHTML = V.map(i => `<article>
    ${foto(i)}
    <span class="tag">${esc(i.tag)}</span>
@@ -2158,7 +2077,7 @@ const EDICOES = [
   $("p-head").textContent = d.manchete;
   $("p-lead").textContent = d.resumo;
   $("p-hojesub").textContent = ed ? "Você está vendo uma edição anterior. Volte à mais recente no Arquivo." : "As notícias que mais pesam hoje em Minas.";
-  $("p-pautas").innerHTML = NOTS.filter(D => E[D.k]).map(D => `<li><a href="#${D.k}"><b>${esc(rotulo(D.k))}:</b> ${esc(E[D.k].manchete)}</a></li>`).join("");
+  $("p-pautas").innerHTML = NOTS.filter(D => E[D.k]).map(D => `<li><a href="${CIDADES.includes(D.k) ? "https://andredpadua.github.io/observatorio-da-politica-em-" + D.k + "/" : "#" + D.k}"><b>${esc(rotulo(D.k))}:</b> ${esc(E[D.k].manchete)}</a></li>`).join("");
   /* Completa até 15 com a próxima notícia de cada aba, uma aba por vez, sem repetir link. */
   const vistos = new Set(L.map(x => x[1].url)), filas = DIVS.map(D => [D.k, [...(E[D.k]?.itens || [])]]);
   while (L.length < TOP && filas.some(f => f[1].length)) for (const [k, f] of filas) {
@@ -2231,21 +2150,20 @@ const EDICOES = [
   const t = $("t-"+k), T = t.parentElement; T.scrollTop = Math.max(0, t.offsetTop - T.clientHeight / 2);
  }
  function jnbEmbeds(){ if ($("jnb").hidden) return; if (window.instgrm) { instgrm.Embeds.process(); return; } if (document.getElementById("ig-embed")) return; const sc = document.createElement("script"); sc.id = "ig-embed"; sc.async = true; sc.src = "https://www.instagram.com/embed.js"; document.body.appendChild(sc); }
- const subir = () => location.hash === "#formiga" ? $("formiga").scrollIntoView({behavior:"instant"}) : scrollTo({top:0});
+ const subir = () => scrollTo({top:0});
  addEventListener("hashchange", () => { rota(); jnbEmbeds(); subir(); });
  setTimeout(jnbEmbeds, 0);
  $("l-eixos")?.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { eixo = b.dataset.t; apuracao(); } });
- for (const D of NOTS) $(D.p+"-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag[D.k] = b.dataset.t; noticias(D.k, D.p); } });
+ for (const D of LISTAS) $(D.p+"-tags").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { tag[D.k] = b.dataset.t; noticias(D.k, D.p); } });
  document.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) $(b.dataset.go)?.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
- $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; for (const D of NOTS) { tag[D.k] = "Todas"; noticias(D.k, D.p); } destaques(); arquivo(); scrollTo({top:0}); } });
- for (const k of CIDADES) { const D = NOTS.find(x => x.k === k); $(D.p+"-todas").addEventListener("click", () => { abertas.add(k); noticias(k, D.p); $(D.p+"-list").children[CURTO]?.querySelector("a")?.focus(); }); }
+ $("eds").addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) { ed = +b.dataset.e; for (const D of LISTAS) { tag[D.k] = "Todas"; noticias(D.k, D.p); } destaques(); arquivo(); scrollTo({top:0}); } });
  $("q").addEventListener("input", busca);
  addEventListener("claude:export", ev => {
   const D = DIVS.find(x => !$(x.k).hidden) || DIVS[0];
   ev.detail.setRows("#"+D.p+"-list", (EDICOES[ed][D.k]?.itens || []).map(i => ({Tema:i.tag, Título:i.titulo, Resumo:i.resumo, Ângulo:i.angulo||"", Fonte:i.fonte, Data:i.data, Link:i.url})));
  });
  addEventListener("load", () => { if (location.hash) subir(); });
- rota(); for (const D of NOTS) noticias(D.k, D.p); destaques(); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); industria(); lavras(); videos(); arquivo(); busca();
+ rota(); for (const D of LISTAS) noticias(D.k, D.p); destaques(); divida(); mineracao(); cleitinho(); bolso(); seguranca(); corrupcao(); impostos(); industria(); lavras(); videos(); arquivo(); busca();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
