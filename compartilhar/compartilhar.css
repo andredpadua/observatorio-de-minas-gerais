@@ -18,14 +18,14 @@ h2 .cc-bt{margin-left:12px}.vcard .cc-bt{color:inherit;margin-top:8px}
 @media print{.cc-bt{display:none}}
 .ult li:has(.cc-bt){grid-template-columns:4.2em auto minmax(0,1fr) auto}
 @media(max-width:640px){.ult li:has(.cc-bt){grid-template-columns:auto minmax(0,1fr) auto}.ult li .cc-bt{grid-column:3;grid-row:1}}
-/* compartilhar o site: linha própria no celular, à direita da faixa do canal no computador */
-.canal .cc-site{flex:none;margin-left:auto;padding:0 20px 0 16px;border:0;background:light-dark(#7a1f2b,#f0a3ad);color:light-dark(#fff8f0,#1d1510);font-size:22px}
-.canal .cc-site svg{width:24px;height:24px}
-.canal .cc-site:hover{background:light-dark(#5f1721,#f7c3ca);color:light-dark(#fff8f0,#1d1510)}
-@media(max-width:759px){.canal .wrap{flex-wrap:wrap}.canal p{flex:1 1 0}.canal .cc-site{order:-1;flex:1 0 100%;min-height:48px;margin:0}}
 /* Curtir e Compartilhar, menores, ao lado de cada item do quadro do início (pedido do André em 2026-12-23) */
 .pautas li:has(.cc-bt){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
 .pautas li .ct-par{margin:0;gap:6px;align-self:center}
 .pautas li .cc-bt{min-width:36px;min-height:36px;padding:0 6px;font-size:13px;align-self:center;border-color:color-mix(in srgb,currentColor 35%,transparent)}
 .pautas li .cc-bt svg{width:18px;height:18px}
 .pautas li .ct-bt[data-n]{padding:0 10px 0 8px;gap:5px}
+/* compartilhar o site: linha discreta, só com a cor da marca (pedido do André em 2026-12-23) */
+.canal .wrap .cc-bt.cc-site{flex:none;margin-left:auto;min-height:44px;padding:0;gap:6px;border:0;border-radius:0;background:none;color:light-dark(#7a1f2b,#f0a3ad);font-size:15px;font-weight:600}
+.canal .cc-site svg{width:17px;height:17px}
+.canal .wrap .cc-bt.cc-site:hover{background:none;color:light-dark(#7a1f2b,#f0a3ad);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:759px){.canal .wrap{flex-wrap:wrap;row-gap:2px}.canal p{flex:1 1 0}.canal .wrap .cc-bt.cc-site{order:-1;flex:1 0 100%;justify-content:flex-start;min-height:32px;margin:0}}
