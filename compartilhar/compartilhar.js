@@ -3,7 +3,7 @@
 (() => {
  const SITE = document.currentScript.dataset.site, NOME = document.title.split(/ [·|–-] /)[0];
  const ICONE = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8h14v-8"/></svg>`;
- const ALVOS = ".div .hero .wrap > div:first-child, .div .hero .fig, .div h2.sec, .div article, .div .items > div, .div .cols > div, .div .kpi, .div .vcard, .div ul.ag > li, .div .tl > li, .div ul.ult > li, .div tbody > tr";
+ const ALVOS = ".div .hero .wrap > div:first-child, .div .hero .fig, .div .fig ul.pautas[id] > li, .div h2.sec, .div article, .div .items > div, .div .cols > div, .div .kpi, .div .vcard, .div ul.ag > li, .div .tl > li, .div ul.ult > li, .div tbody > tr";
  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const texto = e => (e?.textContent || "").replace(/\s+/g, " ").trim();
  const corta = (s, n) => s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
@@ -25,6 +25,11 @@
   }
   if (e.closest("article")) return null;
   if (e.matches(".ult > li")) { const l = e.querySelector("a.tit"); return l && {titulo: texto(l.firstChild), fonte: l.href, onde: e}; }
+  if (e.matches(".pautas > li")) { /* quadro do início ("agora"): a pessoa que recebe abre direto a aba do assunto */
+   const t = texto(e), h = e.querySelector("a")?.getAttribute("href"); if (!t) return null;
+   if (!h) { const s = document.createElement("span"); s.append(...e.childNodes); e.append(s); }
+   return {aba, titulo: t, cod: "p" + resumo(t), destino: h && (h[0] === "#" ? SITE + h : h), onde: e};
+  }
   const dono = e.closest("[id]").id;
   if (e.matches(".kpi")) { const r = texto(e.querySelector("span")); return {aba, titulo: `${texto(e.querySelector("b"))} ${r}`, cod: "i" + resumo(dono + r), onde: e}; }
   if (e.matches(".tl > li")) { const y = texto(e.querySelector(".y")); return {aba, titulo: corta(`${y}: ${texto(e.lastElementChild)}`, 200), cod: "i" + resumo(dono + y), onde: e.lastElementChild}; }
@@ -66,7 +71,7 @@
  document.addEventListener("click", async ev => {
   const x = ev.target.closest(".cc-bt, #lp-comp")?._item; if (!x) return;
   ev.preventDefault(); ev.stopPropagation(); /* o botão do vídeo fica dentro do link do vídeo */
-  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = x.site ? SITE : x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
+  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = x.site ? SITE : x.destino || x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
    try { await navigator.share({text: t, url: u}); return; } catch (e) { if (e.name === "AbortError") return; }
   }

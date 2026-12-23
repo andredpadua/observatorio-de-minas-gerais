@@ -23,3 +23,9 @@ h2 .cc-bt{margin-left:12px}.vcard .cc-bt{color:inherit;margin-top:8px}
 .canal .cc-site svg{width:24px;height:24px}
 .canal .cc-site:hover{background:light-dark(#5f1721,#f7c3ca);color:light-dark(#fff8f0,#1d1510)}
 @media(max-width:759px){.canal .wrap{flex-wrap:wrap}.canal p{flex:1 1 0}.canal .cc-site{order:-1;flex:1 0 100%;min-height:48px;margin:0}}
+/* Curtir e Compartilhar, menores, ao lado de cada item do quadro do início (pedido do André em 2026-12-23) */
+.pautas li:has(.cc-bt){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.pautas li .ct-par{margin:0;gap:6px;align-self:center}
+.pautas li .cc-bt{min-width:36px;min-height:36px;padding:0 6px;font-size:13px;align-self:center;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+.pautas li .cc-bt svg{width:18px;height:18px}
+.pautas li .ct-bt[data-n]{padding:0 10px 0 8px;gap:5px}
