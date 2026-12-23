@@ -61,7 +61,16 @@ for c in CIDADES.values():
 
 G1 = ["minas-gerais", "sul-de-minas", "triangulo-mineiro", "zona-da-mata", "centro-oeste", "vales-mg", "grande-minas"]
 
-# Buscas de cada cidade. A primeira roda sempre; as outras se revezam, para não pesar no Google.
+# Uma busca cobre várias cidades: o Google recusa (erro 429) quem faz umas vinte seguidas.
+# Cidades de muito noticiário ficam sozinhas, para não tomar o lugar das outras.
+GRUPOS = [
+    ["lavras", "formiga", "montes-claros", "ribeirao-das-neves"],
+    ["divinopolis", "governador-valadares", "betim"],
+    ["uberlandia", "uberaba", "contagem"],
+    ["juiz-de-fora"],
+    ["belo-horizonte"],
+]
+# A primeira busca roda sempre, para todos os grupos; das outras, duas por volta, em rodízio.
 SEMPRE = "(prefeitura OR prefeito OR prefeita OR câmara OR vereador OR vereadores)"
 REVEZA = [
     "(obra OR licitação OR orçamento OR IPTU OR ônibus OR tarifa OR concurso)",
@@ -164,7 +173,7 @@ def anteriores(pasta, slug, corte):
 
 def main():
     antes, saida = sys.argv[1], sys.argv[2]
-    todas = os.environ.get("TODAS_AS_BUSCAS") == "1"
+    detalhes = os.environ.get("DETALHES") == "1"
     os.makedirs(saida, exist_ok=True)
     agora = datetime.now(timezone.utc)
     corte = (agora - JANELA).strftime(FORMATO)
@@ -173,21 +182,21 @@ def main():
     for r in G1:
         comum += colher(f"https://g1.globo.com/rss/g1/mg/{r}/", "g1", agora, falhas)
 
-    # Cada volta começa por uma cidade diferente: se o Google recusar no meio, a próxima volta cobre as que faltaram.
-    fila = list(enumerate(CIDADES.items()))
-    fila = fila[vez % len(fila):] + fila[:vez % len(fila)]
-    recusado = False
-    for n, (slug, c) in fila:
-        buscas = [SEMPRE] + (REVEZA if todas else [REVEZA[(vez // 3) % 3]] if vez % 3 == n % 3 else [])
-        achados = list(comum)
-        for b in buscas:
-            if recusado:
-                break
-            time.sleep(PAUSA)
-            try:
-                achados += colher(gnews(f'"{c["nome"]}" {b}', JANELA.days), None, agora, falhas)
-            except Recusado:
-                recusado = True
+    rodizio = [(g, r) for r in REVEZA for g in GRUPOS]
+    n = len(rodizio)
+    # Cada volta começa por um grupo diferente: se o Google recusar no meio, a próxima cobre os que faltaram.
+    buscas = [(GRUPOS[(vez + i) % len(GRUPOS)], SEMPRE) for i in range(len(GRUPOS))]
+    buscas += [rodizio[vez * 2 % n], rodizio[(vez * 2 + 1) % n]]
+    for grupo, termos in buscas:
+        nomes = " OR ".join(f'"{CIDADES[s]["nome"]}"' for s in grupo)
+        time.sleep(PAUSA)
+        try:
+            comum += colher(gnews(f"({nomes}) {termos}", JANELA.days), None, agora, falhas)
+        except Recusado:
+            break
+
+    for slug, c in CIDADES.items():
+        achados = comum
         vistos = {chave(i["titulo"]): i for i in anteriores(antes, slug, corte)}
         novos, recusados = 0, []
         for quando, titulo, link, fonte in sorted(achados, key=lambda x: x[0], reverse=True):
@@ -208,7 +217,7 @@ def main():
             json.dump({"atualizado": agora.strftime(FORMATO), "itens": itens}, f, ensure_ascii=False, indent=1)
         os.replace(destino + ".parte", destino)  # se a coleta for interrompida, nunca fica um arquivo pela metade
         print(f"{slug}: {novos} novas, {len(itens)} na lista")
-        if todas:
+        if detalhes:
             for i in itens:
                 print(f"   + {i['data'][5:16]} [{i['aba']}] {i['titulo']} ({i['fonte']})")
             for r in list(dict.fromkeys(recusados))[:200]:

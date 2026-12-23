@@ -58,9 +58,9 @@ jobs:
         if: steps.vivo.outputs.outros == '0'
         env:
           PUBLICA: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
-          VOLTAS: ${{ github.ref == 'refs/heads/main' && '68' || '1' }}
+          VOLTAS: ${{ github.ref == 'refs/heads/main' && '68' || '3' }}
           REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
-          TODAS_AS_BUSCAS: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
+          DETALHES: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
         run: |
           # antes/ e agora/ guardam os arquivos do ramo "ultimas": o de Minas e um por cidade.
           rm -rf antes agora && mkdir antes agora
