@@ -58,7 +58,7 @@ jobs:
         if: steps.vivo.outputs.outros == '0'
         env:
           PUBLICA: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
-          VOLTAS: ${{ github.ref == 'refs/heads/main' && '68' || '3' }}
+          VOLTAS: ${{ github.ref == 'refs/heads/main' && '68' || '1' }}
           REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
           DETALHES: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
         run: |
