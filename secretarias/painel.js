@@ -27,23 +27,28 @@
    : `<div><small>No governo Cleitinho </small><b>${esc(x.semnome || "Nome não definido")}</b></div>`;
   return `<div class="sg-quem"><div><small>${jaTomou ? "Até a posse de Cleitinho" : "Hoje, no governo Simões"} </small><b>${esc(nome)} </b>${link(u, desde)} </div>${novo}</div>`;
  }
- const gaveta = (t, h) => `<details><summary>${t}</summary> <div>${h}</div></details>`;
+ /* cada secretaria passa para o lado: o nome fica parado; a descrição é o primeiro quadro e o resto vem ao lado (pedido do André em 2026-12-23) */
+ const quadro = (t, h) => `<div>${t ? `<h4>${t} </h4>` : ""}${h}</div>`;
+ const seta = (d, r, x, t) => `<button type="button" data-desl="${d}" aria-label="${r}: ${esc(x.nome)}"${d < 0 ? " disabled" : ""}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${t}"/></svg></button>`;
  function cartao(x) {
   const mg = x.pagina ? "https://www.mg.gov.br/instituicao_unidade/" + x.pagina : "";
+  const O = x.orgaos.map(([n, o, v]) => `<li><span class="sg-par"><span>${esc(n)}</span> ${v ? `<b>${reais(v)}</b>` : ""} </span><small>${esc(o)}</small></li> `);
+  const Q = [
+   quadro("", `<p>${esc(x.oque)}</p>
+   <dl class="sg-num"><div><dt>previstos para 2027 </dt><dd>${reais(x.orc)} </dd></div> <div><dt>servidores na ativa </dt><dd>${mil(x.ativos)}</dd></div></dl>
+   ${x.nota ? `<p class="sg-nota">${esc(x.nota)}</p>` : ""}`),
+   quadro("Quem comanda", quem(x)),
+   quadro("Para onde vai o dinheiro", `<ul>${x.gasto.map(([t, v]) => `<li><span class="sg-par"><span>${esc(t)} </span><b>${reais(v)} </b></span><span class="sg-fio"><i style="width:${(v / x.orc * 100).toFixed(1)}%"></i></span></li> `).join("")}</ul>`),
+   quadro("O que é tarefa dela", `<ul>${x.faz.map(t => `<li>${esc(t)}</li> `).join("")}</ul>`),
+   O.length && quadro(`Órgãos, fundos e empresas ligados (${O.length})`, `<ul>${O.slice(0, O.length > 5 ? 4 : 5).join("")}</ul>${O.length > 5 ? `<details><summary>Mais ${O.length - 4}</summary> <ul>${O.slice(4).join("")}</ul></details>` : ""}`),
+   x.numeros.length && quadro("Números da área", `<ul>${x.numeros.map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li> `).join("")}</ul><p class="src">Balanço do governo Simões para a transição. Fonte: ${link(x.balanco[1], `reunião de ${x.balanco[0]}`)}.</p>`),
+   quadro("Endereço e contato", `<ul><li>Cidade Administrativa${x.onde ? `, ${esc(x.onde)}` : ""}, Belo Horizonte</li>${x.fone ? `<li>Telefone: <a href="tel:${x.fone.replace(/\D/g, "").replace(/^(?!0800)/, "+55")}">${esc(x.fone)}</a></li>` : ""}<li>${link(x.site, `Site da ${x.sigla}`)}${mg ? ` · ${link(mg, "Página no portal do estado")}` : ""}</li></ul>`)
+  ].filter(Boolean);
   return `<article class="secr" id="sec-${x.k}">
    <span class="tag">${x.geral ? "Ligada ao gabinete do governador" : esc(x.sigla)}</span>
    <h3>${esc(x.nome)}</h3>
-   <p>${esc(x.oque)}</p>
-   ${quem(x)}
-   <dl class="sg-num"><div><dt>previstos para 2027 </dt><dd>${reais(x.orc)} </dd></div> <div><dt>servidores na ativa </dt><dd>${mil(x.ativos)}</dd></div></dl>
-   ${x.nota ? `<p class="sg-nota">${esc(x.nota)}</p>` : ""}
-   <div>
-    ${gaveta("Para onde vai o dinheiro", `<ul>${x.gasto.map(([t, v]) => `<li><span class="sg-par"><span>${esc(t)} </span><b>${reais(v)} </b></span><span class="sg-fio"><i style="width:${(v / x.orc * 100).toFixed(1)}%"></i></span></li> `).join("")}</ul>`)}
-    ${gaveta("O que é tarefa dela", `<ul>${x.faz.map(t => `<li>${esc(t)}</li> `).join("")}</ul>`)}
-    ${x.orgaos.length ? gaveta(`Órgãos, fundos e empresas ligados (${x.orgaos.length})`, `<ul>${x.orgaos.map(([n, o, v]) => `<li><span class="sg-par"><span>${esc(n)}</span> ${v ? `<b>${reais(v)}</b>` : ""} </span><small>${esc(o)}</small></li> `).join("")}</ul>`) : ""}
-    ${x.numeros.length ? gaveta("Números da área", `<ul>${x.numeros.map(([v, t]) => `<li><b>${esc(v)}</b> ${esc(t)}</li> `).join("")}</ul><p class="src">Balanço do governo Simões para a transição. Fonte: ${link(x.balanco[1], `reunião de ${x.balanco[0]}`)}.</p>`) : ""}
-    ${gaveta("Endereço e contato", `<ul><li>Cidade Administrativa${x.onde ? `, ${esc(x.onde)}` : ""}, Belo Horizonte</li>${x.fone ? `<li>Telefone: <a href="tel:${x.fone.replace(/\D/g, "").replace(/^(?!0800)/, "+55")}">${esc(x.fone)}</a></li>` : ""}<li>${link(x.site, `Site da ${x.sigla}`)}${mg ? ` · ${link(mg, "Página no portal do estado")}` : ""}</li></ul>`)}
-   </div>
+   <div class="desl" tabindex="0" role="group" aria-label="${esc(x.nome)}: informações">${Q.join(" ")}</div>
+   <div class="desl-nav"><i class="on"></i>${"<i></i>".repeat(Q.length - 1)}${seta(-1, "Voltar", x, "M15 5l-7 7 7 7")}${seta(1, "Avançar", x, "M9 5l7 7-7 7")}</div>
    <p class="secc"><a href="#lupa/${encodeURIComponent(x.busca)}">Notícias e votações sobre ${esc(x.busca.replace(/"/g, ""))} →</a></p>
   </article>`;
  }
@@ -57,7 +62,7 @@
  <nav class="secnav" aria-label="Seções de Secretarias"><div class="wrap band scroll" style="padding-block:6px"><button type="button" data-go="sg-todas">As secretarias</button><button type="button" data-go="sg-planos">O que pode mudar</button><button type="button" data-go="sg-auto">Polícias e outros órgãos</button><button type="button" data-go="sg-ler">Sobre os números</button></div></nav>
  <section class="s band" id="sg-todas"><div class="wrap">
   <h2 class="sec">As secretarias</h2>
-  <p class="sub">Toque em um nome para ir direto a ele e nos títulos com + para abrir os detalhes. Dados de ${S.atualizado.split("-").reverse().join("/")}.</p>
+  <p class="sub">Toque em um nome para ir direto a ele e passe os quadros para o lado para ver os detalhes. Dados de ${S.atualizado.split("-").reverse().join("/")}.</p>
   <div class="chips" role="group" aria-label="Ir para a secretaria">${S.lista.map(x => `<button type="button" class="chip" data-go="sec-${x.k}">${esc(x.nome)}</button>`).join("")}</div>
   <div class="sg-lista">${S.lista.map(cartao).join("")}</div>
  </div></section>
@@ -81,4 +86,11 @@
    <div><h3>Endereço das secretarias</h3><p>Todas ficam na Cidade Administrativa, na Rodovia Papa João Paulo II, bairro Serra Verde, em Belo Horizonte.</p></div>
   </div>
  </div></section>`;
+ for (const u of document.querySelectorAll("#secretarias .desl")) {
+  const nav = u.nextElementSibling, pts = nav.querySelectorAll("i"), [vai, vem] = nav.querySelectorAll("button");
+  const passo = () => u.children[1].offsetLeft - u.children[0].offsetLeft;
+  const atual = () => u.scrollLeft + u.clientWidth >= u.scrollWidth - 2 ? pts.length - 1 : Math.round(u.scrollLeft / passo());
+  u.addEventListener("scroll", () => { if (!u.clientWidth) return; const n = atual(); pts.forEach((p, i) => p.classList.toggle("on", i === n)); vai.disabled = !n; vem.disabled = n === pts.length - 1; }, {passive: true});
+  nav.addEventListener("click", ev => { const b = ev.target.closest("button"); if (b) u.scrollTo({left: (atual() + +b.dataset.desl) * passo(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}); });
+ }
 })();
