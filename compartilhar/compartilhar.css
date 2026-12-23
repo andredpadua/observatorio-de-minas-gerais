@@ -25,7 +25,8 @@ h2 .cc-bt{margin-left:12px}.vcard .cc-bt{color:inherit;margin-top:8px}
 .pautas li .cc-bt svg{width:18px;height:18px}
 .pautas li .ct-bt[data-n]{padding:0 10px 0 8px;gap:5px}
 /* compartilhar o site: linha discreta, só com a cor da marca (pedido do André em 2026-12-23) */
-.canal .wrap .cc-bt.cc-site{flex:none;margin-left:auto;min-height:44px;padding:0;gap:6px;border:0;border-radius:0;background:none;color:light-dark(#7a1f2b,#f0a3ad);font-size:15px;font-weight:600}
+/* separado das redes sociais (pedido do André em 2026-12-23): risco vertical no computador, faixa própria no celular */
+.canal .wrap .cc-bt.cc-site{flex:none;align-self:stretch;margin:-8px 0 -8px auto;min-height:44px;padding:0 0 0 24px;gap:6px;border:0;border-left:1px solid var(--line);border-radius:0;background:none;color:light-dark(#7a1f2b,#f0a3ad);font-size:15px;font-weight:600}
 .canal .cc-site svg{width:17px;height:17px}
 .canal .wrap .cc-bt.cc-site:hover{background:none;color:light-dark(#7a1f2b,#f0a3ad);text-decoration:underline;text-underline-offset:4px}
-@media(max-width:759px){.canal .wrap{flex-wrap:wrap;row-gap:2px}.canal p{flex:1 1 0}.canal .wrap .cc-bt.cc-site{order:-1;flex:1 0 100%;justify-content:flex-start;min-height:32px;margin:0}}
+@media(max-width:759px){.canal .wrap{flex-wrap:wrap;row-gap:8px;padding-top:0}.canal p{flex:1 1 0}.canal .wrap .cc-bt.cc-site{order:-1;flex:1 0 100%;justify-content:flex-start;min-height:36px;margin:0;padding:0;border:0;border-image:linear-gradient(var(--card) calc(100% - 1px),var(--line) 0) fill 0//0 100vmax}}
