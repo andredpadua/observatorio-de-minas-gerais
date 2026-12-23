@@ -24,9 +24,9 @@ MAXIMO = 40
 POR_FEED = 8  # por rodada, para uma busca não tomar a faixa inteira
 
 
-def gnews(q):
+def gnews(q, dias=1):
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-        {"q": q + " when:1d", "hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"})
+        {"q": f"{q} when:{dias}d", "hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"})
 
 
 # (url, nome da fonte ou None para usar a <source> do item, o feed já é de MG?)

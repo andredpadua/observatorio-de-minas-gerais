@@ -3,6 +3,9 @@
 # O ramo separado evita um novo build do GitHub Pages a cada 5 minutos; a página
 # lê o arquivo direto de raw.githubusercontent.com.
 #
+# No mesmo laço, ultimas_cidades.py grava cidade-SLUG.json no mesmo ramo: são as
+# manchetes da faixa "Últimas" dos 12 sites de cidade, que leem os arquivos daqui.
+#
 # O agendamento do GitHub ("schedule") falhou na prática neste repositório, então
 # o trabalho roda em laço: uma execução repete a coleta a cada 5 minutos por
 # cerca de 5h40 e, ao terminar, dispara a próxima (workflow_dispatch). O schedule
@@ -20,7 +23,7 @@ on:
         default: "nao"
   push:
     branches: [main, "claude/**"]
-    paths: [".github/scripts/ultimas.py", ".github/workflows/ultimas.yml"]
+    paths: [".github/scripts/ultimas.py", ".github/scripts/ultimas_cidades.py", ".github/scripts/mudou.py", ".github/workflows/ultimas.yml"]
 
 permissions:
   contents: write
@@ -57,22 +60,28 @@ jobs:
           PUBLICA: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
           VOLTAS: ${{ github.ref == 'refs/heads/main' && '68' || '1' }}
           REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+          TODAS_AS_BUSCAS: ${{ github.ref == 'refs/heads/main' && '0' || '1' }}
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ultimas/ultimas.json?t=$(date +%s)" -o anterior.json || echo '{}' > anterior.json
+          # antes/ e agora/ guardam os arquivos do ramo "ultimas": o de Minas e um por cidade.
+          rm -rf antes agora && mkdir antes agora
+          git clone -q --depth 1 --branch ultimas "https://github.com/${GITHUB_REPOSITORY}.git" ramo && cp ramo/*.json antes/ || echo "sem arquivos anteriores"
+          rm -rf ramo
           for volta in $(seq 1 "$VOLTAS"); do
             inicio=$SECONDS
             echo "::group::Volta $volta ($(TZ=America/Sao_Paulo date +%H:%M))"
-            if python3 .github/scripts/ultimas.py anterior.json ultimas.json; then
-              if [ "$PUBLICA" = 1 ] && ! python3 -c 'import json,sys; sys.exit(json.load(open("anterior.json")).get("itens") == json.load(open("ultimas.json"))["itens"])'; then
-                rm -rf publica && mkdir publica && cp ultimas.json publica/
-                ( cd publica && git init -q -b ultimas \
-                  && git config user.name "github-actions[bot]" \
-                  && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
-                  && git add ultimas.json && git commit -qm "Últimas manchetes" \
-                  && git push -qf "$REPO_URL" ultimas ) && echo "publicado" || echo "falhou o push"
-              fi
-              cp ultimas.json anterior.json
+            # Se uma das duas coletas falhar, a outra segue e os arquivos anteriores dela continuam valendo.
+            cp antes/*.json agora/ 2>/dev/null || true
+            python3 .github/scripts/ultimas.py antes/ultimas.json novo.json && mv novo.json agora/ultimas.json || echo "falhou: Minas"
+            timeout 200 python3 .github/scripts/ultimas_cidades.py antes agora || echo "falhou: cidades"
+            if [ "$PUBLICA" = 1 ] && ! python3 .github/scripts/mudou.py antes agora; then
+              rm -rf publica && mkdir publica && cp agora/*.json publica/
+              ( cd publica && git init -q -b ultimas \
+                && git config user.name "github-actions[bot]" \
+                && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
+                && git add -- *.json && git commit -qm "Últimas manchetes" \
+                && git push -qf "$REPO_URL" ultimas ) && echo "publicado" || echo "falhou o push"
             fi
+            cp agora/*.json antes/ || true
             echo "::endgroup::"
             if [ "$volta" -lt "$VOLTAS" ]; then
               espera=$(( 300 - (SECONDS - inicio) ))
