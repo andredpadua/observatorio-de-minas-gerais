@@ -1,6 +1,16 @@
 #comentarios .hero{background:#4a2c6d}
 #comentarios .hero .wrap{grid-template-columns:minmax(0,1fr)}
-.cc-acoes{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:8px}.cc-acoes .cc-bt.largo{margin-top:0}
+/* Curtir, Compartilhar e Comentar sempre numa linha só (pedido do André em 2026-12-22); em cartão estreito o nome vai embaixo do ícone */
+.cc-acoes{display:flex;gap:6px;width:100%;margin-top:6px;container-type:inline-size}
+.cc-acoes .cc-bt.largo{margin-top:0;min-height:36px;padding:0 12px 0 10px;gap:5px;font-size:13px;white-space:nowrap;border-color:color-mix(in srgb,currentColor 35%,transparent)}
+.cc-acoes .cc-bt.largo svg{width:18px;height:18px}
+@container (max-width:359px){
+ .cc-acoes .cc-bt.largo{display:grid;flex:1 1 auto;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:center;justify-items:center;gap:2px 4px;position:relative;min-width:0;min-height:44px;padding:4px 0;border:0;border-radius:8px;font-size:12px;line-height:1.2}
+ .cc-acoes .cc-bt.largo svg{grid-row:1;width:20px;height:20px}
+ .cc-acoes .cc-bt.largo span{grid-row:2;grid-column:1/-1}
+ .cc-acoes .ct-bt.largo[data-n]::after{grid-row:1}
+}
+@container (max-width:224px){.cc-acoes .cc-bt.largo span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 .cm-lista{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:14px}
 .cm-lista li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
 .cm-lista p,.cm-caixa .cm-lista p{margin:0 0 6px}.cm-txt{white-space:pre-line;overflow-wrap:anywhere}
