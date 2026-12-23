@@ -12,6 +12,7 @@ import html
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.parse
 import urllib.request
@@ -24,9 +25,9 @@ MAXIMO = 40
 POR_FEED = 8  # por rodada, para uma busca não tomar a faixa inteira
 
 
-def gnews(q):
+def gnews(q, dias=1):
     return "https://news.google.com/rss/search?" + urllib.parse.urlencode(
-        {"q": q + " when:1d", "hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"})
+        {"q": f"{q} when:{dias}d", "hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"})
 
 
 # (url, nome da fonte ou None para usar a <source> do item, o feed já é de MG?)
@@ -183,6 +184,8 @@ def main():
 
     falhas = []
     for url, nome, so_mg in FEEDS:
+        if "news.google" in url:
+            time.sleep(1)  # buscas seguidas demais fazem o Google recusar (erro 429)
         try:
             lista = list(itens_do_feed(baixar(url)))
         except Exception as e:  # um portal fora do ar não derruba os outros
