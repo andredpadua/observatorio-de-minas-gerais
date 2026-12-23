@@ -1017,12 +1017,20 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 <li><a href="https://www.tiktok.com/@andredpadua" target="_blank" rel="noopener"><b>TikTok</b><span>@andredpadua</span></a></li>
 <li><a href="https://www.facebook.com/andredpadua" target="_blank" rel="noopener"><b>Facebook</b><span>@andredpadua</span></a></li>
 </ul></div></section>
-<footer class="band"><div class="wrap"><p id="foot">Observatório da Política Mineira · atualizado de hora em hora; manchetes de “Últimas” a cada 5 minutos.</p><p id="contador" style="margin-top:8px"><img src="https://hits.sh/andredpadua.github.io/observatorio-de-minas-gerais.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=4a2c6d&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"></p><!-- goatcounter --><script data-goatcounter="https://politicamineira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /goatcounter --><!-- google-analytics: medição de visitas por cidade; preservar em toda edição --><p id="aviso-cookies" style="margin-top:8px">Este site usa o Google Analytics, com cookies, para saber quantas pessoas o visitam e de que cidade. Não há publicidade. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa esses dados</a>.</p><script>
+<footer class="band"><div class="wrap"><p id="foot">Observatório da Política Mineira · atualizado de hora em hora; manchetes de “Últimas” a cada 5 minutos.</p><p id="contador" style="margin-top:8px"><img src="https://hits.sh/andredpadua.github.io/observatorio-de-minas-gerais.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=4a2c6d&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"></p><!-- goatcounter --><script data-goatcounter="https://politicamineira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /goatcounter --><!-- google-analytics: medição de visitas por cidade; preservar em toda edição --><p id="aviso-cookies" style="margin-top:8px">Este site usa o Google Analytics, com cookies, para saber quantas pessoas o visitam, de que cidade e se usam o site como aplicativo. Não há publicidade. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa esses dados</a>.</p><script>
 if (location.hostname === "andredpadua.github.io") {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
   gtag("js", new Date());
   gtag("config", "G-THMJBFM6HK", { allow_google_signals: false, allow_ad_personalization_signals: false });
+  /* Contagem do aplicativo (pedido do André em 2026-12-23): "instalou_app" quando o navegador avisa que instalou (Chrome, Edge e Samsung; o iPhone não avisa)
+     e "abriu_app" quando o site abre pelo ícone da tela inicial, uma vez por abertura. */
+  addEventListener("appinstalled", () => gtag("event", "instalou_app"));
+  if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches) {
+    let contado = false;
+    try { contado = !!sessionStorage.getItem("abriu-app" + location.pathname); sessionStorage.setItem("abriu-app" + location.pathname, "1"); } catch {}
+    if (!contado) gtag("event", "abriu_app");
+  }
   const s = document.createElement("script");
   s.async = true;
   s.src = "https://www.googletagmanager.com/gtag/js?id=G-THMJBFM6HK";
