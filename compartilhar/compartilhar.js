@@ -2,7 +2,7 @@
    O link tem a forma #aba/código. O código sai do endereço da fonte (notícias) ou do título (demais itens). Mesmo arquivo nos dois sites. */
 (() => {
  const SITE = document.currentScript.dataset.site, NOME = document.title.split(/ [·|–-] /)[0];
- const ICONE = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7.5 7 12 2.8 16.5 7M5 12v8h14v-8"/></svg>`;
+ const ICONE = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19v-3a7 7 0 0 1 7-7h9M15.5 4.5 20 9l-4.5 4.5"/></svg>`;
  const ALVOS = ".div .hero .wrap > div:first-child, .div .hero .fig, .div .fig ul.pautas[id] > li, .div h2.sec, .div article, .div .items > div, .div .cols > div, .div .kpi, .div .vcard, .div ul.ag > li, .div .tl > li, .div ul.ult > li, .div tbody > tr";
  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const texto = e => (e?.textContent || "").replace(/\s+/g, " ").trim();
