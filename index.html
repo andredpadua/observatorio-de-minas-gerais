@@ -378,6 +378,21 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&M.classList.contains("aberto
 matchMedia("(min-width:1000px)").addEventListener("change",()=>abre(false));})();</script>
 <script>/* atalho da aba aberta */(()=>{const A=document.querySelectorAll(".atalhos a"),marca=()=>{let k=location.hash.slice(1).split("/")[0];if(k==="lavras"||k==="formiga")k="cidades";else if(k!=="cidades"&&!document.getElementById("t-"+k))k="destaques";for(const a of A)a.hash==="#"+k?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")};addEventListener("hashchange",marca);marca();
 document.querySelector(".cab .lupa").addEventListener("click",()=>setTimeout(()=>document.querySelector("#lp-form input")?.focus(),60));})();</script>
+<!-- cores-topicos: tópicos parecidos têm a mesma cor neutra, igual em todos os sites (pedido do André em 2026-12-23); tópico novo entra no grupo do seu tema; não remover -->
+<style>
+#menu a{--g:#8c7d70;border-left:5px solid var(--g);background:color-mix(in srgb,var(--g) 14%,transparent)}
+/* quem governa */ #menu #t-cleitinho,#menu #t-secretarias,#menu #t-prefeitura{--g:#6f8fae}
+/* quem faz as leis */ #menu #t-camara,#menu #t-vereadores,#menu #t-parlamentares,#menu #t-estaduais,#menu #t-federais,#menu #t-senadores{--g:#9a83b5}
+/* dinheiro */ #menu #t-impostos,#menu #t-bolso,#menu #t-divida,#menu #t-dinheiro,#menu #t-emendas{--g:#7f9f78}
+/* segurança e corrupção */ #menu #t-seguranca,#menu #t-corrupcao{--g:#b37b70}
+/* economia */ #menu #t-mineracao,#menu #t-industria{--g:#b8975a}
+/* dia a dia da cidade */ #menu #t-demandas,#menu #t-agenda{--g:#b8975a}
+/* tempo e clima */ #menu #t-tempo,#menu #t-elnino,#menu #t-el-nino,#menu #t-nino{--g:#5f9ea0}
+#menu a:not(#t-hoje,#t-destaques,#t-lupa,#t-apuracao,#t-jnb,#t-comentarios,#t-instalar){background:color-mix(in srgb,var(--g) 30%,transparent)}
+#menu a[id]:not(#x,#y):hover{background:color-mix(in srgb,var(--g) 50%,transparent)}
+#menu a[id][aria-current=page]:not(#x,#y){background:var(--bg)}
+</style>
+<!-- /cores-topicos -->
 <!-- /menu -->
 
 <!-- ============ ABERTURA: CANAL ============ -->
