@@ -406,7 +406,7 @@ document.querySelector(".cab .lupa").addEventListener("click",()=>setTimeout(()=
 <aside class="canal band" style="padding-block:0" aria-label="Compartilhar o site, canal no YouTube e Instagram"><div class="wrap">
  <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="8" width="52" height="40" rx="11" fill="#c4302b"/><path d="M23 19 L38 28 L23 37Z" fill="#fff"/></svg>
  <p><b>@andredpadua</b> no YouTube</p>
- <a class="go" href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Assistir</a>
+ <a class="go" href="https://www.youtube.com/playlist?list=PLcVfcvofWHO8" target="_blank" rel="noopener">Assistir</a><!-- pedido do André em 2026-12-23: o YouTube abre a playlist de Minas Gerais, não o canal; não trocar de volta -->
  <a class="ig" href="https://www.instagram.com/andredpadua/" target="_blank" rel="noopener" aria-label="Instagram @andredpadua" title="Instagram @andredpadua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><!-- pedido do André em 2026-12-23: Instagram junto do YouTube, só o ícone, do mesmo tamanho do Assistir, sem fazer volume; não remover -->
  <button type="button" class="cc-bt cc-site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19v-3a7 7 0 0 1 7-7h9M15.5 4.5 20 9l-4.5 4.5"/></svg><span>Compartilhar este site</span></button><!-- pedido do André em 2026-12-22: compartilhar o site logo no início; não remover -->
 </div></aside>
@@ -1012,7 +1012,7 @@ busca();setInterval(()=>{if(!document.hidden)busca()},300000);document.addEventL
 </div></section>
 
 <section class="redes band" id="redes" aria-label="Redes sociais"><div class="wrap"><h2>Siga André Pádua</h2><p>Vídeos e análises sobre a política de Minas nas redes: @andredpadua</p><ul>
-<li><a href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener"><b>YouTube</b><span>@andredpadua</span></a></li>
+<li><a href="https://www.youtube.com/playlist?list=PLcVfcvofWHO8" target="_blank" rel="noopener"><b>YouTube</b><span>@andredpadua</span></a></li>
 <li><a href="https://www.instagram.com/andredpadua/" target="_blank" rel="noopener"><b>Instagram</b><span>@andredpadua</span></a></li>
 <li><a href="https://www.tiktok.com/@andredpadua" target="_blank" rel="noopener"><b>TikTok</b><span>@andredpadua</span></a></li>
 <li><a href="https://www.facebook.com/andredpadua" target="_blank" rel="noopener"><b>Facebook</b><span>@andredpadua</span></a></li>
@@ -2305,7 +2305,7 @@ const EDICOES = [
    const bg = getComputedStyle($(D.k).querySelector(".hero")).backgroundColor;
    const sec = document.createElement("section");
    sec.className = "s band vids"; sec.id = D.p+"-videos";
-   sec.innerHTML = `<div class="wrap"><h2 class="sec">No canal André Pádua</h2><p class="sub">Vídeo-ensaios do canal que aprofundam os temas desta aba.</p><div class="vgrid">` + L.map(v => `<a class="vcard" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-v="${esc(v.id)}"><div class="vthumb" style="background:${bg}"><span class="ph">Canal André Pádua · YouTube</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" onerror="this.remove()">${PLAY}</div><div class="vbody"><p class="vt">${esc(v.titulo)}</p><p class="vwhy">${esc(v.porque)}</p><span class="vgo">${INLINE ? "Assistir aqui" : "Assistir no YouTube"}</span></div></a>`).join("") + `</div><p class="vmore"><a href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Ver todos os vídeos do canal</a></p></div>`;
+   sec.innerHTML = `<div class="wrap"><h2 class="sec">No canal André Pádua</h2><p class="sub">Vídeo-ensaios do canal que aprofundam os temas desta aba.</p><div class="vgrid">` + L.map(v => `<a class="vcard" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener" data-v="${esc(v.id)}"><div class="vthumb" style="background:${bg}"><span class="ph">Canal André Pádua · YouTube</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" onerror="this.remove()">${PLAY}</div><div class="vbody"><p class="vt">${esc(v.titulo)}</p><p class="vwhy">${esc(v.porque)}</p><span class="vgo">${INLINE ? "Assistir aqui" : "Assistir no YouTube"}</span></div></a>`).join("") + `</div><p class="vmore"><a href="https://www.youtube.com/playlist?list=PLcVfcvofWHO8" target="_blank" rel="noopener">Ver todos os vídeos sobre Minas Gerais</a></p></div>`;
    h.after(sec);
    const nav = $(D.k).querySelector(".secnav .wrap");
    if (nav) { const b = document.createElement("button"); b.type = "button"; b.dataset.go = D.p+"-videos"; b.textContent = "Vídeos"; (nav.querySelector(`[data-go="${D.p}-hoje"]`) || nav.children[0]).after(b); }
