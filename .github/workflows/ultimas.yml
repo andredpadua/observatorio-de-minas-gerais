@@ -72,7 +72,7 @@ jobs:
             # Se uma das duas coletas falhar, a outra segue e os arquivos anteriores dela continuam valendo.
             cp antes/*.json agora/ 2>/dev/null || true
             python3 .github/scripts/ultimas.py antes/ultimas.json novo.json && mv novo.json agora/ultimas.json || echo "falhou: Minas"
-            timeout 200 python3 .github/scripts/ultimas_cidades.py antes agora || echo "falhou: cidades"
+            timeout 240 python3 .github/scripts/ultimas_cidades.py antes agora || echo "falhou: cidades"
             if [ "$PUBLICA" = 1 ] && ! python3 .github/scripts/mudou.py antes agora; then
               rm -rf publica && mkdir publica && cp agora/*.json publica/
               ( cd publica && git init -q -b ultimas \

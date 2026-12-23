@@ -11,12 +11,14 @@ import os
 import re
 import sys
 import time
+import urllib.error
 from datetime import datetime, timedelta, timezone
 
 from ultimas import baixar, chave, gnews, itens_do_feed, limpar, parecida, sem_acento
 
 JANELA = timedelta(days=3)  # cidade menor tem menos notícia: três dias em vez de 36 horas
 MAXIMO = 20
+PAUSA = 3  # segundos entre buscas; tudo de uma vez faz o Google recusar (erro 429)
 FORMATO = "%Y-%m-%dT%H:%M:%SZ"
 
 # nome: como procurar no Google Notícias
@@ -70,12 +72,12 @@ REVEZA = [
 # Temas, em ordem de prioridade (o primeiro que bater vale). As chaves são as abas dos sites de cidade.
 TEMAS = [(k, re.compile(p)) for k, p in [
     ("camara", r"\bcamara\b|vereador|\bcpi\b|projeto de lei|plenario|cassacao|cassad[oa]|mesa diretora|legislativo"),
-    ("dinheiro", r"licita|pregao|orcamento|\bloa\b|\bldo\b|\bverbas?\b|recursos? (federa|estadua|para)|r\$ ?[\d.,]+ (mi|bi)|emendas? parlamentar|"
+    ("dinheiro", r"licita|pregao|orcamento (de 20|municipal|da (cidade|prefeitura|saude|educacao))|(aprova|vota|veta|sanciona|projeto de|projeto do|lei do)( o)? orcamento|\bloa\b|\bldo\b|\bverbas?\b|recursos? (federa|estadua|para)|r\$ ?[\d.,]+ (mi|bi)|emendas? parlamentar|"
                  r"tribunal de contas|\btce\b|improbidade|corrup|superfatur|desvio de|\bmpmg\b|ministerio publico|gaeco|"
-                 r"\biptu\b|\bissqn?\b|\bitbi\b|imposto|taxa de|divida|arrecada|contas publicas"),
+                 r"\biptu\b|\bissqn?\b|\bitbi\b|imposto|taxa de|divida|arrecadacao (de imposto|de tribut|municipal|propria)|contas publicas"),
     ("prefeitura", r"prefeit|secretari[oa]|municipi|municipal|servidor(es)? public|concurso publico|decreto"),
     ("demandas", r"onibus|tarifa|passagem|transporte (coletivo|publico)|copasa|codau|\bdmae\b|\bsaae\b|\bcesama\b|saneamento|esgoto|falta d.agua|abastecimento|"
-                 r"\bupas?\b|\bubs\b|posto de saude|hospita|\bsus\b|vacina|dengue|escola|creche|educacao|moradia|casas populares|"
+                 r"\bupas?\b|\bubs\b|posto de saude|hospita|\bsus\b|vacina|dengue|escolas? (municipa|estadua|publica)|passe escolar|rede (municipal|estadual)|creche|moradia|casas populares|"
                  r"\bobras?\b|pavimenta|asfalto|viaduto|\bponte\b|coleta de lixo|aterro|defesa civil|calamidade|situacao de emergencia|\bgreve\b"),
     ("hoje", r"deputad|eleic|candidat|governador|cleitinho|senador|partido|politic"),
 ]]
@@ -84,22 +86,30 @@ NOME_GV = re.compile(r"governador valadares")
 
 FORA = re.compile(
     r"futebol|cruzeiro|atletico|\bgalo\b|america-mg|campeonato|brasileirao|libertadores|copinha|\bvolei|basquete|\btupi\b|tupynambas|novela|\bbbb\b|"
-    r"horoscopo|receita de|\bshows?\b|festival|loteria|mega-sena|quina\b|previsao do tempo|\braios?\b|"
+    r"horoscopo|receita de|\bshows?\b|festival|loteria|loto(facil|mania)|mega-sena|quina\b|\bbanda\b|recital|corrida de rua|\brunners\b|\btreino\b|campanha solidaria|brinquedos|condominio|formand[oa]s|previsao do tempo|\braios?\b|"
     r"acidente|batida|capot|atropel|colisao|motociclista|assassin|homicidio|feminicidio|esfaque|baleado|a tiros|morre\b|morto a|encontrad[oa] mort|"
-    r"trafico|drogas|maconha|cocaina|furto|roubo|assalt|estupr|agredid|agressao|preso (com|por|suspeito|apos)|presa (com|por|suspeita|apos)|"
+    r"trafico|drogas|maconha|cocaina|furt(o|ad)|roub(o|ad)|assalt|estupr|agredid|agressao|preso (com|por|suspeito|apos)|presa (com|por|suspeita|apos)|"
     r"vagas? de (emprego|estagio)|vaga de|o que abre e fecha|abre e fecha|promocao|black friday|onde (comer|comprar)|restaurante|vestibular|"
     r"influenciador|famos[oa]s?\b|celebridade|papai noel|cantata")
 
 
+# Fontes que não são notícia do dia: fichas de candidatos antigos, redes sociais, concursos,
+# e portais que republicam matéria velha com data nova.
+FONTES_FORA = re.compile(r"cbn amazonia|instagram|facebook|youtube|tiktok|qconcursos|estrategia concursos|gran cursos|"
+                         r"prensa mercosur|bh 24 horas|jusbrasil|linkedin")
+
+
 def temas(titulo):
     t = NOME_GV.sub("valadares", sem_acento(titulo))
-    if FORA.search(t):
+    if len(t) > 180 or FORA.search(t):  # título enorme é legenda de rede social
         return None
     return next((k for k, rx in TEMAS if rx.search(t)), None)
 
 
 def da_cidade(slug, titulo, fonte):
     c, t = CIDADES[slug], sem_acento(titulo)
+    if FONTES_FORA.search(sem_acento(fonte)):
+        return False
     if c["fora"].search(t):
         return False
     if c["cita"].search(t):
@@ -109,12 +119,21 @@ def da_cidade(slug, titulo, fonte):
     # Veículo da cidade sem citar o nome: só ato de prefeitura ou câmara, e de nenhuma outra cidade.
     if any(o["cita"].search(t) for s, o in CIDADES.items() if s != slug):
         return False
-    return bool(re.search(r"\bcamara (aprova|vota|rejeita|municipal|derruba|mantem)|vereador|\bprefeit(ura|o|a)\b(?! de )", t))
+    return bool(re.search(r"\bcamara (aprova|vota|rejeita|municipal|derruba|mantem)|vereador|\bcpi\b|\bprefeit(ura|o|a)\b(?! de )", t))
+
+
+class Recusado(Exception):
+    """O Google pediu para parar (erro 429): as buscas desta volta terminam aqui."""
 
 
 def colher(url, nome, agora, falhas):
     try:
         lista = list(itens_do_feed(baixar(url)))
+    except urllib.error.HTTPError as e:
+        falhas.append(f"{url[:110]}: {e}")
+        if e.code in (429, 503) and "news.google" in url:
+            raise Recusado
+        return []
     except Exception as e:  # uma busca fora do ar não derruba as outras
         falhas.append(f"{url[:110]}: {type(e).__name__} {e}")
         return []
@@ -154,12 +173,21 @@ def main():
     for r in G1:
         comum += colher(f"https://g1.globo.com/rss/g1/mg/{r}/", "g1", agora, falhas)
 
-    for n, (slug, c) in enumerate(CIDADES.items()):
+    # Cada volta começa por uma cidade diferente: se o Google recusar no meio, a próxima volta cobre as que faltaram.
+    fila = list(enumerate(CIDADES.items()))
+    fila = fila[vez % len(fila):] + fila[:vez % len(fila)]
+    recusado = False
+    for n, (slug, c) in fila:
         buscas = [SEMPRE] + (REVEZA if todas else [REVEZA[(vez // 3) % 3]] if vez % 3 == n % 3 else [])
         achados = list(comum)
         for b in buscas:
-            achados += colher(gnews(f'"{c["nome"]}" {b}', JANELA.days), None, agora, falhas)
-            time.sleep(0.5)
+            if recusado:
+                break
+            time.sleep(PAUSA)
+            try:
+                achados += colher(gnews(f'"{c["nome"]}" {b}', JANELA.days), None, agora, falhas)
+            except Recusado:
+                recusado = True
         vistos = {chave(i["titulo"]): i for i in anteriores(antes, slug, corte)}
         novos, recusados = 0, []
         for quando, titulo, link, fonte in sorted(achados, key=lambda x: x[0], reverse=True):
