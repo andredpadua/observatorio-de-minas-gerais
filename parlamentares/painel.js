@@ -4,21 +4,22 @@
  const SITE = "https://andredpadua.github.io/observatorio-de-minas-gerais/";
  const CASAS = {
   estaduais: {
-   kick: "Assembleia Legislativa de Minas Gerais", titulo: "Quem são os deputados e as deputadas estaduais", sobre: "na Assembleia", casa: "Assembleia", colega: ["deputado", "deputados"], unidade: "deputados estaduais",
+   kick: "Assembleia Legislativa de Minas Gerais", titulo: "Quem são os deputados e as deputadas estaduais", sobre: "na Assembleia", casa: "Assembleia", colega: ["deputado", "deputados"], unidade: "deputados estaduais", governo: "o Governo de Minas",
    mandato: "Mandato de fevereiro de 2023 a janeiro de 2027.", fonte: ["Dados abertos da Assembleia", "https://dadosabertos.almg.gov.br/"],
    notas: (D, n) => [
     ["Quais votos entram", `${n.proj} votações de projetos e ${n.vetos} de vetos do governador em Plenário, desde fevereiro de 2023, em que a Assembleia publica o voto de cada um. Quando houve dois turnos, vale o último com voto individual.`],
     ["Voto em veto", `Votar “sim” é manter o veto do governador. Para derrubar um veto são precisos 39 dos 77 votos.`],
+    ["Com o Governo de Minas", `Compara o voto de cada um com a posição do governador nas votações divididas de projetos enviados por ele e de vetos dele. Votar “sim” ao projeto ou ao veto conta como voto com o governo.`],
     ["O que fica de fora", `Emendas votadas em separado, requerimentos e votações nas comissões. Em ${n.sem} projetos ou vetos não foi possível ler o voto de cada um.`]]},
   federais: {
-   kick: "Câmara dos Deputados, bancada de Minas", titulo: "Quem são os deputados e as deputadas federais de Minas", sobre: "na Câmara", casa: "Câmara", colega: ["deputado", "deputados"], unidade: "deputados federais", governo: true,
+   kick: "Câmara dos Deputados, bancada de Minas", titulo: "Quem são os deputados e as deputadas federais de Minas", sobre: "na Câmara", casa: "Câmara", colega: ["deputado", "deputados"], unidade: "deputados federais", governo: "o governo federal",
    mandato: "Mandato de fevereiro de 2023 a janeiro de 2027.", fonte: ["Dados abertos da Câmara", "https://dadosabertos.camara.leg.br/"],
    notas: (D, n) => [
     ["Quais votos entram", `${n.proj} projetos votados no Plenário da Câmara desde fevereiro de 2023 com voto individual. Vale o voto no texto principal, na última votação de cada um.`],
     ["O que fica de fora", `Outros ${n.sem} projetos passaram em votação simbólica, sem registro do voto de cada um. Destaques, requerimentos e votações nas comissões também não entram.`],
     ["Texto que muda de número", `Às vezes a Câmara aprova uma proposta nova dentro de uma antiga. Por isso uma emenda de 2004 pode trazer a reforma tributária de 2023.`]]},
   senadores: {
-   kick: "Senado Federal, bancada de Minas", titulo: "Quem são os senadores de Minas", sobre: "no Senado", casa: "Senado", colega: ["senador", "senadores"], unidade: "senadores", governo: true,
+   kick: "Senado Federal, bancada de Minas", titulo: "Quem são os senadores de Minas", sobre: "no Senado", casa: "Senado", colega: ["senador", "senadores"], unidade: "senadores", governo: "o governo federal",
    mandato: "Cada estado tem três cadeiras, com mandato de oito anos.", fonte: ["Dados abertos do Senado", "https://www12.senado.leg.br/dados-abertos"],
    notas: (D, n) => [
     ["Quais votos entram", `${n.proj} projetos votados no Plenário do Senado desde fevereiro de 2023 com voto individual. Vale a última votação do texto principal de cada um.`],
@@ -51,7 +52,9 @@
   b.addEventListener("click", () => mostra(true)); mostra(false);
   return caixa;
  }
- const linhaVoto = v => `<li>${link(v.u, v.t)}<small>${esc(v.r)} · ${dia(v.d)} · ${esc(v.res)}, ${esc(v.pl)}${v.div ? " · votação dividida" : ""}${v.gov ? ` · governo federal orientou “${v.gov === "S" ? "sim" : "não"}”` : ""}</small></li>`;
+ /* na Assembleia não há orientação publicada: "gov" marca projeto do governador e veto; nas casas federais, o que o líder do governo pediu */
+ const orientou = v => !v.gov || v.veto ? "" : v.veto === false ? " · projeto do governador" : ` · governo federal orientou “${v.gov === "S" ? "sim" : "não"}”`;
+ const linhaVoto = v => `<li>${link(v.u, v.t)}<small>${esc(v.r)} · ${dia(v.d)} · ${esc(v.res)}, ${esc(v.pl)}${v.div ? " · votação dividida" : ""}${orientou(v)}</small></li>`;
 
  function votos(C, D, p, veto) {
   const G = veto ? [["Votou para derrubar o veto", "N", ""], ["Votou para manter o veto", "S", ""], ["Absteve-se", "A", ""]]
@@ -67,7 +70,7 @@
 
  function perfil(casa, D, p) {
   const C = CASAS[casa], S = conta(D, p, "S", false), N = conta(D, p, "N", false), A = conta(D, p, "A", false) + conta(D, p, "O", false), V = ["S", "N", "A"].reduce((n, l) => n + conta(D, p, l, true), 0);
-  let g = 0, t = 0; if (C.governo) D.votacoes.forEach((v, i) => { if (v.gov && v.div && (p.v[i] === "S" || p.v[i] === "N")) { t++; if (p.v[i] === v.gov) g++; } });
+  let g = 0, t = 0; D.votacoes.forEach((v, i) => { if (v.gov && v.div && (p.v[i] === "S" || p.v[i] === "N")) { t++; if (p.v[i] === v.gov) g++; } });
   const func = [p.mesa && `<b>${esc(p.mesa)}</b> da ${C.casa}`, ...p.funcoes.map(([c, o]) => `${esc(c)}: ${esc(o)}`)].filter(Boolean);
   return `<article class="perfil" id="${casa}-${p.id}" data-id="${p.id}">
    <div class="topo">
@@ -84,7 +87,7 @@
     <div><dt>${N === 1 ? "voto" : "votos"} contra projetos</dt><dd class="v-nao">${N.toLocaleString("pt-BR")}</dd></div>
     <div><dt>${p.np === 1 ? "projeto próprio" : "projetos próprios"}${p.np ? `, ${p.nl === 0 ? "nenhum virou lei" : p.nl === 1 ? "1 virou lei" : p.nl + " viraram lei"}` : ""}</dt><dd>${p.np.toLocaleString("pt-BR")}</dd></div>
    </dl>
-   ${t ? `<div><p class="src" style="margin:0">Votou como o governo federal pediu em <b>${g} de ${t}</b> votações divididas</p><i class="albar"><i style="width:${Math.round(g / t * 100)}%"></i></i></div>` : ""}
+   ${t ? `<div><p class="src" style="margin:0">Com ${C.governo} em <b>${g} de ${t}</b> votações divididas</p><i class="albar"><i style="width:${Math.round(g / t * 100)}%"></i></i></div>` : ""}
    <div>
     ${p.np ? `<details data-q="projetos"><summary>Projetos de autoria própria (${p.np.toLocaleString("pt-BR")})</summary><div></div></details>` : ""}
     ${S + N + A ? `<details data-q="votos"><summary>Como votou nos projetos (${(S + N + A).toLocaleString("pt-BR")})</summary><div></div></details>` : ""}
@@ -114,7 +117,7 @@
   estado[casa] = {D, filtro: "Todos", busca: ""};
   const notas = [...C.notas(D, n),
    ["Quem não votou", `Quem faltou, estava de licença ou ainda não tinha assumido fica sem registro naquela votação, e isso não conta como voto contra.`],
-   ["Votação dividida", `É aquela em que o lado que perdeu teve pelo menos um voto em cada dez. Elas aparecem primeiro nas listas, porque mostram melhor a diferença entre um e outro.${C.governo ? ` A comparação com o governo federal usa só essas, e só quando o líder do governo orientou “sim” ou “não”.` : ""}`],
+   ["Votação dividida", `É aquela em que o lado que perdeu teve pelo menos um voto em cada dez. Elas aparecem primeiro nas listas, porque mostram melhor a diferença entre um e outro.${casa === "estaduais" ? "" : ` “Com o governo federal” usa só essas, e só quando o líder do governo orientou “sim” ou “não”.`}`],
    ["Autoria própria", `Projetos de lei, de lei complementar e de emenda à Constituição apresentados desde fevereiro de 2023, sozinho ou com outros. Emenda à Constituição só conta para quem assina primeiro.`]];
   $(casa).innerHTML = `
   <section class="hero band"><div class="wrap">
