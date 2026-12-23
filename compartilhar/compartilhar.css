@@ -18,3 +18,8 @@ h2 .cc-bt{margin-left:12px}.vcard .cc-bt{color:inherit;margin-top:8px}
 @media print{.cc-bt{display:none}}
 .ult li:has(.cc-bt){grid-template-columns:4.2em auto minmax(0,1fr) auto}
 @media(max-width:640px){.ult li:has(.cc-bt){grid-template-columns:auto minmax(0,1fr) auto}.ult li .cc-bt{grid-column:3;grid-row:1}}
+/* compartilhar o site: linha própria no celular, à direita da faixa do canal no computador */
+.canal .cc-site{flex:none;margin-left:auto;padding:0 20px 0 16px;border:0;background:light-dark(#7a1f2b,#f0a3ad);color:light-dark(#fff8f0,#1d1510);font-size:22px}
+.canal .cc-site svg{width:24px;height:24px}
+.canal .cc-site:hover{background:light-dark(#5f1721,#f7c3ca);color:light-dark(#fff8f0,#1d1510)}
+@media(max-width:759px){.canal .wrap{flex-wrap:wrap}.canal p{flex:1 1 0}.canal .cc-site{order:-1;flex:1 0 100%;min-height:48px;margin:0}}
