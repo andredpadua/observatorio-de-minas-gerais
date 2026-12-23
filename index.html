@@ -281,6 +281,12 @@ main .s.vids,.s.vids{background:#1d1510;color:#fff8f0}
 .canal .go{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:22px;background:#c4302b;color:#fff;font-size:16px;font-weight:700;text-decoration:none;white-space:nowrap}
 @media(max-width:480px){.canal p{font-size:16px}.canal .wrap{gap:8px 10px}}
 .canal .go:hover{background:#a52520}
+/* Assistir e Instagram com o mesmo tamanho (pedido do André em 2026-12-23) */
+.canal .go,.canal .ig{flex:none;box-sizing:border-box;width:80px;height:38px;min-height:0;padding:0;border-radius:19px}
+.canal .ig{display:inline-flex;align-items:center;justify-content:center;margin-left:-6px;border:1.5px solid currentColor;color:light-dark(#7a1f2b,#f0a3ad)}
+.canal .ig svg{width:22px;height:22px}
+.canal .ig:hover{background:light-dark(#7a1f2b,#f0a3ad);border-color:transparent;color:light-dark(#fff8f0,#2a1d14)}
+@media(max-width:380px){.canal .wrap>svg{display:none}}
 [hidden]{display:none!important}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:15px}.stack td:empty{display:none}}
 .sub:empty{display:none}
@@ -397,10 +403,11 @@ document.querySelector(".cab .lupa").addEventListener("click",()=>setTimeout(()=
 <!-- /menu -->
 
 <!-- ============ ABERTURA: CANAL ============ -->
-<aside class="canal band" style="padding-block:0" aria-label="Compartilhar o site e canal no YouTube"><div class="wrap">
+<aside class="canal band" style="padding-block:0" aria-label="Compartilhar o site, canal no YouTube e Instagram"><div class="wrap">
  <svg viewBox="0 0 56 56" aria-hidden="true"><rect x="2" y="8" width="52" height="40" rx="11" fill="#c4302b"/><path d="M23 19 L38 28 L23 37Z" fill="#fff"/></svg>
  <p><b>@andredpadua</b> no YouTube</p>
  <a class="go" href="https://www.youtube.com/@andredpadua" target="_blank" rel="noopener">Assistir</a>
+ <a class="ig" href="https://www.instagram.com/andredpadua/" target="_blank" rel="noopener" aria-label="Instagram @andredpadua" title="Instagram @andredpadua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg></a><!-- pedido do André em 2026-12-23: Instagram junto do YouTube, só o ícone, do mesmo tamanho do Assistir, sem fazer volume; não remover -->
  <button type="button" class="cc-bt cc-site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19v-3a7 7 0 0 1 7-7h9M15.5 4.5 20 9l-4.5 4.5"/></svg><span>Compartilhar este site</span></button><!-- pedido do André em 2026-12-22: compartilhar o site logo no início; não remover -->
 </div></aside>
 
