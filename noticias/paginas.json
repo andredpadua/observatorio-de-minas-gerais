@@ -5067,7 +5067,7 @@
   "edicao": {
    "tag": "Operações",
    "titulo": "PM recolhe ao menos nove veículos em “rolezinhos do grau” na noite de Natal em BH",
-   "resumo": "As motos e bicicletas elétricas foram apreendidas na região Oeste da capital. Houve registros também em Contagem, Betim e Itabirito, onde policiais atiraram para conter um grupo. A operação da PM tem 1.400 militares no estado, e o número de presos não foi informado. Na quinta-feira, no Jardim São José, um motociclista que empinava a moto e fugia da PM atropelou um homem de 85 anos e uma mulher de 80. Ele teve traumatismo craniano grave, os dois foram levados ao João XXIII, e o condutor não foi identificado.",
+   "resumo": "As motos e bicicletas elétricas foram apreendidas na região Oeste da capital. Houve registros também em Contagem, Betim e Itabirito, onde policiais atiraram para conter um grupo. A operação da PM tem 1.400 militares no estado, e o número de presos não foi informado.",
    "angulo": "Moradores reclamam do barulho e do risco; os disparos em Itabirito põem em discussão também a forma de conter os grupos.",
    "fonte": "Itatiaia e O Tempo",
    "url": "https://www.itatiaia.com.br/brasil/sudeste/mg/rolezinho-do-grau-e-registrado-na-grande-bh-e-na-regiao-central-de-mg-pm-apreende-ao-menos-9-veiculos-em-bh/",
@@ -5352,5 +5352,37 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-ized2k"
+ },
+ {
+  "endereco": "moradores-de-ribeirao-das-neves-dizem-estar-ha-uma-semana",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Moradores de Ribeirão das Neves dizem estar há uma semana sem água em meio ao calor",
+   "resumo": "As queixas vêm dos bairros Fazenda Castro, Vale do Prata, Metropolitano e Veneza. Em um prédio com cerca de 300 pessoas, uma família foi para a casa de parentes. A Copasa nega racionamento ou rodízio, atribui a demora ao consumo alto no calor extremo e diz que mantém equipes 24 horas e caminhões-pipa. A empresa não deu prazo para normalizar.",
+   "angulo": "Os moradores cobram uma data; a Copasa trata o caso como efeito do calor. É um problema diferente do que atinge outros oito bairros da cidade, causado por falta de energia.",
+   "fonte": "Agência Razão, com informações do g1 Minas",
+   "url": "https://www.agenciarazao.com.br/noticia/6824/noticias/em-meio-a-onda-de-calor-moradores-de-ribeirao-das-neves-enfrentam-falta-de-agua-ha-uma-semana.html",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-awitsj"
+ },
+ {
+  "endereco": "morre-homem-de-85-anos-atropelado-por-motociclista-que-fugia",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Operações",
+   "titulo": "Morre homem de 85 anos atropelado por motociclista que fugia da PM empinando a moto em BH",
+   "resumo": "O homem e a esposa, de 80 anos, esperavam para atravessar a rua Doutor Davi Rabelo, no Jardim São José, na manhã de quinta-feira. Segundo a PM, o motociclista vinha na contramão, desviou da abordagem, perdeu o controle e atingiu o casal. Ele fugiu a pé e ainda não foi identificado: a placa da moto estava levantada. A Polícia Civil investiga.",
+   "angulo": "A morte ocorre na semana em que a PM pôs 1.400 policiais contra as manobras e aumenta a pressão por punição; o vídeo mostra a viatura atrás da moto, o que também põe em debate o risco das perseguições.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2026/12/25/morre-idoso-de-85-anos-atropelado-por-motociclista-que-fazia-grau-em-bh-video-mostra-momento",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-6ooopa"
  }
 ]
