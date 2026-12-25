@@ -1,0 +1,44 @@
+# Cria as páginas próprias das notícias (pasta noticias/) a cada mudança nos dados do site. Não usa o Claude.
+name: Páginas das notícias
+on:
+  push:
+    branches: [main]
+    paths: [index.html, vereadores.js, og-image.jpg, noticias/gerar.py, noticias/site.json, noticias/paginas.json, .github/workflows/noticias.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: noticias
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install --quiet pillow==12.0.0
+      - name: Criar as páginas e publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # se outra edição entrar enquanto isto roda, recomeça a partir dela
+          for n in 1 2 3 4; do
+            python3 noticias/gerar.py
+            git add noticias
+            git diff --cached --quiet && echo "Nada mudou." && exit 0
+            git commit -q -m "Páginas das notícias"
+            if git push -q origin HEAD:main; then
+              # envio feito pelo próprio GitHub Actions não publica o site sozinho: é preciso pedir
+              gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+              exit 0
+            fi
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          exit 1

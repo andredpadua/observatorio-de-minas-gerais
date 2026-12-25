@@ -1,13 +1,15 @@
 /* Botão "Compartilhar" em cada notícia e informação, e abertura do link compartilhado no ponto certo da página.
+   No site que tem página própria por notícia (data-paginas aponta a lista título -> endereço), o botão da notícia manda essa página; sem ela, vale o link com #.
    O link tem a forma #aba/código. O código sai do endereço da fonte (notícias) ou do título (demais itens). Mesmo arquivo nos dois sites. */
 (() => {
- const SITE = document.currentScript.dataset.site, NOME = document.title.split(/ [·|–-] /)[0];
+ const {site: SITE, paginas: LISTA} = document.currentScript.dataset, NOME = document.title.split(/ [·|–-] /)[0];
  const ICONE = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19v-3a7 7 0 0 1 7-7h9M15.5 4.5 20 9l-4.5 4.5"/></svg>`;
  const ALVOS = ".div .hero .wrap > div:first-child, .div .hero .fig, .div .fig ul.pautas[id] > li, .div h2.sec, .div article, .div .secr .desl > *, .div .items > div, .div .cols > div, .div .kpi, .div .vcard, .div ul.ag > li, .div .tl > li, .div ul.ult > li, .div tbody > tr";
  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const texto = e => (e?.textContent || "").replace(/\s+/g, " ").trim();
  const corta = (s, n) => s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
  const resumo = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
+ let paginas = {}; if (LISTA) fetch(LISTA).then(r => r.ok ? r.json() : {}).then(p => { paginas = p; }).catch(() => {});
  const codNoticia = u => "n" + resumo(u);
 
  /* título, código e lugar do botão de cada tipo de item; null = item sem botão */
@@ -21,7 +23,7 @@
    const h = e.querySelector("h3"), l = h?.querySelector("a"); if (!h) return null;
    if (e.id) return {aba, titulo: e.matches(".perfil") ? `${texto(h)}: partido, função, projetos e votos` : texto(h), cod: e.id, onde: e, largo: true};
    const cod = l && !e.matches(".apura, .voto") ? codNoticia(l.getAttribute("href")) : "i" + resumo(texto(h));
-   return {aba, titulo: texto(h), cod, onde: e.querySelector(":scope > .txt") || e, largo: true};
+   return {aba, titulo: texto(h), cod, noticia: !!l && !e.matches(".voto"), onde: e.querySelector(":scope > .txt") || e, largo: true};
   }
   if (e.matches(".secr .desl > *")) { /* quadros das secretarias; o primeiro é a descrição, que já tem os botões da secretaria */
    const d = e.closest("article"), t = texto(e.querySelector("h4, b")).replace(/ \(\d+\)$/, ""); if (!e.previousElementSibling || !t) return null;
@@ -75,7 +77,7 @@
  document.addEventListener("click", async ev => {
   const x = ev.target.closest(".cc-bt, #lp-comp")?._item; if (!x) return;
   ev.preventDefault(); ev.stopPropagation(); /* o botão do vídeo fica dentro do link do vídeo */
-  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = x.site ? SITE : x.destino || x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
+  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), pag = x.noticia && paginas[resumo(x.titulo)], u = x.site ? SITE : pag ? `${SITE}noticias/${pag}/` : x.destino || x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
    try { await navigator.share({text: t, url: u}); return; } catch (e) { if (e.name === "AbortError") return; }
   }

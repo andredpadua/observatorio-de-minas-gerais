@@ -22,15 +22,17 @@ self.addEventListener("fetch", e => {
   /* Só cuida das páginas e arquivos do próprio site; fotos, vídeos, fontes e contador passam direto. */
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
   const pagina = req.mode === "navigate";
+  /* A cópia da página inicial é guardada como "./"; as páginas próprias das notícias, cada uma no seu endereço. */
+  const inicio = pagina && !url.pathname.includes("/noticias/");
   e.respondWith(
     fetch(pagina ? new Request(req, { cache: "no-cache" }) : req)
       .then(res => {
         if (res.ok) {
           const copia = res.clone();
-          caches.open(CACHE).then(c => c.put(pagina ? "./" : req, copia));
+          caches.open(CACHE).then(c => c.put(inicio ? "./" : req, copia));
         }
         return res;
       })
-      .catch(() => caches.match(pagina ? "./" : req).then(r => r || caches.match("./")))
+      .catch(() => caches.match(inicio ? "./" : req).then(r => r || caches.match("./")))
   );
 });
