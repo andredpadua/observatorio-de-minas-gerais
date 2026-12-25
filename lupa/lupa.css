@@ -30,6 +30,7 @@
 .lp-item mark{background:light-dark(#ffe58a,#6b5200);color:inherit;border-radius:3px;padding:0 2px}
 .lp-item .lp-links{display:flex;flex-wrap:wrap;gap:4px 28px;margin:6px 0 0;font-size:16px}
 .lp-links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.lp-links>.cc-bt,.lp-item .lp-links .ct-par{margin:0 0 0 auto}
 .lp-item details{margin:4px 0}.lp-item summary{min-height:44px;padding:4px 0;font-size:16px;font-weight:600;cursor:pointer}
 .lp-item details p{font-size:16px;max-width:none}
 .lp-mais,#lp-comp,#lp-denovo{min-height:48px;margin-top:14px;padding:6px 24px;border:2px solid var(--ink);border-radius:26px;background:none;color:var(--ink);font:700 16px "Libre Franklin",sans-serif;cursor:pointer}

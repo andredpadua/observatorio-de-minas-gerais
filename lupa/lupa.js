@@ -16,6 +16,7 @@
  const CASAS = {estaduais: "Assembleia de Minas", federais: "Câmara dos Deputados", senadores: "Senado"};
  const FORA = new Set(["lupa", "tempo", "comentarios", "instalar", ...Object.keys(CASAS)]); /* abas sem texto próprio para o índice (as três casas entram pelos dados) */
  const POUCOS = 5, PASSO = 20;
+ const ICONE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19v-3a7 7 0 0 1 7-7h9M15.5 4.5 20 9l-4.5 4.5"/></svg>`; /* igual ao de compartilhar.js */
 
  const $ = id => document.getElementById(id);
  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -200,13 +201,23 @@
   for (const [a, b] of F) { if (a < i || b > fim) continue; h += esc(s.slice(i, a)) + `<mark>${esc(s.slice(a, b))}</mark>`; i = b; }
   return h + esc(s.slice(i, fim)) + (fim < s.length ? " …" : "");
  }
+ /* notícias de Lavras e Formiga têm página própria no site da cidade, não aqui */
+ const naCidade = {};
+ for (const c of ["lavras", "formiga"]) { const u = `${BASE}observatorio-da-politica-em-${c}/noticias/`; chega(u + "enderecos.json").then(P => { for (const k in P) naCidade[k] = `${u}${P[k]}/`; }, () => {}); }
+ /* o que o botão Compartilhar de cada resultado envia; quem abre a caixa e monta o link é compartilhar.js:
+    notícia vai na página própria (ou, sem ela, na aba onde saiu), o que tem lugar no site vai no lugar, e o resto vai na fonte */
+ function envio(x) {
+  const titulo = (x.selo ? `${x.selo[0]}: ${x.titulo}` : x.titulo).replace(/\s+/g, " ").trim(), noticia = x.tipo === "noticias";
+  const cod = x.cod || (noticia && x.url && $(x.aba) ? "n" + resumo(x.url) : "");
+  return cod ? {aba: x.aba, cod, titulo, noticia, get destino() { return noticia && x.aba === "lavras" ? naCidade[resumo(titulo)] : ""; }} : web(x.url) ? {titulo, fonte: x.url, noticia} : {aba: "lupa", cod: encodeURIComponent(q), titulo};
+ }
  function item(x) {
   const n = mostrados.push(x) - 1, quando = x.quando || dataBr(x.data), onde = [nomeAba(x.aba), x.onde].filter((t, i, L) => t && L.indexOf(t) === i).join(" · ");
   return `<li class="lp-item"><p class="lp-onde">${esc(onde)}${quando && x.tipo !== "datas" ? ` · ${esc(quando)}` : ""}</p>
    ${x.tipo === "datas" ? `<p class="lp-dia">${esc(quando)}</p>` : ""}<h3>${marcar(x.titulo)}</h3>
    ${x.selo ? `<p class="lp-voto ${{S: "sim", N: "nao"}[x.selo[1]] || ""}">${esc(x.selo[0])}</p>` : ""}${x.texto ? `<p>${marcar(x.texto)}</p>` : ""}${x.extra && B.sim.some(r => tem(r, limpa(x.extra))) ? `<p class="ang">${marcar(x.extra)}</p>` : ""}
    ${x.voto ? `<details data-n="${n}"><summary>${/federais|senadores/.test(x.casa) ? "Como votou a bancada de Minas" : "Como votou cada um"}</summary><div></div></details>` : ""}
-   <p class="lp-links">${web(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${x.tipo === "videos" ? "Assistir no YouTube" : "Fonte: " + esc(x.fonte)}</a>` : ""}${x.cod ? `<a class="lp-ir" href="#${x.aba}/${esc(x.cod)}">Ver em ${esc(nomeAba(x.aba))}</a>` : ""}</p></li>`;
+   <p class="lp-links">${web(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${x.tipo === "videos" ? "Assistir no YouTube" : "Fonte: " + esc(x.fonte)}</a>` : ""}${x.cod ? `<a class="lp-ir" href="#${x.aba}/${esc(x.cod)}">Ver em ${esc(nomeAba(x.aba))}</a>` : ""}<button type="button" class="cc-bt" data-n="${n}" title="Compartilhar" aria-label="Compartilhar: ${esc(x.titulo.slice(0, 120))}">${ICONE}</button></p></li>`;
  }
  function votosDe(x) {
   const G = {}; for (const p of pessoas) if (p.casa === x.casa) { const c = x.voto(p); if (LETRA[c]) (G[c] ||= []).push(`${p.nome} (${p.partido})`); }
@@ -233,6 +244,7 @@
    const max = tipo === "tudo" ? POUCOS : quantos, n = G[k].length;
    return `<section class="lp-grupo"><h2 class="lp-h">${TIPOS[k]} <small>${mil(n)}</small></h2><ul>${G[k].slice(0, max).map(item).join("")}</ul>${n > max ? tipo === "tudo" ? `<button type="button" class="lp-mais" data-t="${k}">Ver todos: ${TIPOS[k].toLowerCase()} (${mil(n)})</button>` : `<button type="button" class="lp-mais">Mostrar mais (faltam ${mil(n - max)})</button>` : ""}</section>`;
   }).join("");
+  for (const b of res.querySelectorAll(".cc-bt")) b._item = envio(mostrados[b.dataset.n]);
   $("lp-comp")._item = {aba: "lupa", cod: encodeURIComponent(q), titulo: `Tudo sobre “${q}” n${S.onde}`};
  }
 
