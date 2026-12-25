@@ -4657,17 +4657,17 @@
   "endereco": "estado-define-quem-tem-prioridade-para-reformar-a-casa-pelo",
   "publicada": "2026-12-25",
   "edicao": {
-   "tag": "Onde é aplicado",
-   "titulo": "Estado define quem tem prioridade para reformar a casa pelo Moradas Gerais",
-   "resumo": "O programa atende famílias com renda de até meio salário mínimo por pessoa, inscritas no CadÚnico e que morem no imóvel há pelo menos um ano. Quem recebe Bolsa Família ou BPC não tem limite de renda. A prioridade vai para casas chefiadas por mulheres e com pessoas com deficiência, idosos e crianças.",
-   "angulo": "A participação das prefeituras é voluntária, e a resolução não diz quantas casas serão atendidas.",
+   "tag": "Benefícios",
+   "titulo": "Estado define quem pode ter a casa reformada pelo Moradas Gerais",
+   "resumo": "O programa paga reparos em telhado, piso, parede e instalações e constrói banheiro onde não há. Pode participar a família inscrita no CadÚnico, com renda de até meio salário mínimo por pessoa, que more há pelo menos um ano no imóvel e não tenha outro. Quem recebe Bolsa Família ou BPC não precisa cumprir o limite de renda. Casas alugadas ficam de fora.",
+   "angulo": "A Prefeitura indica as famílias, mas a escolha final é da secretaria estadual, que passa a novo comando em janeiro; a obra depende de a área ser selecionada.",
    "fonte": "Atlas Público, com a Resolução Sedese 97",
    "url": "https://atlaspublico.com.br/estados/mg/noticias/sedese-define-criterios-para-escolher-territorios-e-114252",
    "data": "2026-12-23"
   },
   "edicao_de": "2026-12-25",
   "fatos": [],
-  "previa": "1-e7xtwg"
+  "previa": "1-cpfi3v"
  },
  {
   "endereco": "mec-autoriza-curso-de-medicina-da-ufu-em-ituiutaba-com-30-vagas",
@@ -4883,7 +4883,7 @@
   "edicao": {
    "tag": "Orçamento",
    "titulo": "Decreto remaneja R$ 336 milhões do orçamento do estado a uma semana do fim do ano",
-   "resumo": "Saúde, Educação, Polícia Militar, Detran, Ipsemg, Fapemig e Unimontes estão entre os que recebem reforço. Quase todo o valor, R$ 335,9 milhões, vem do corte de outras despesas previstas, entre elas R$ 20 milhões da Advocacia-Geral do Estado e R$ 16 milhões da Fazenda.",
+   "resumo": "Saúde, Educação, Polícia Militar, Detran, Ipsemg, Fapemig e Unimontes estão entre os que recebem reforço. Quase todo o valor, R$ 335,9 milhões, vem do corte de outras despesas previstas, entre elas R$ 20 milhões da Advocacia-Geral do Estado e R$ 16 milhões da Fazenda. Na véspera, outro decreto, o 1.264, havia aberto R$ 203,7 milhões em créditos, com R$ 96,6 milhões tirados de outras despesas; o Fundo Estadual de Saúde e o Ipsemg estão entre os que receberam.",
    "angulo": "O governo que sai usa a margem dada pela lei do orçamento para mudar despesas sem nova votação na Assembleia.",
    "fonte": "Atlas Público, com o Diário Oficial de Minas",
    "url": "https://atlaspublico.com.br/estados/mg/noticias/minas-gerais-abre-credito-suplementar-de-rs336-milhoes-com-115017",
@@ -5067,7 +5067,7 @@
   "edicao": {
    "tag": "Operações",
    "titulo": "PM recolhe ao menos nove veículos em “rolezinhos do grau” na noite de Natal em BH",
-   "resumo": "As motos e bicicletas elétricas foram apreendidas na região Oeste da capital. Houve registros também em Contagem, Betim e Itabirito, onde policiais atiraram para conter um grupo. A operação da PM tem 1.400 militares no estado, e o número de presos não foi informado.",
+   "resumo": "As motos e bicicletas elétricas foram apreendidas na região Oeste da capital. Houve registros também em Contagem, Betim e Itabirito, onde policiais atiraram para conter um grupo. No São Bento, na região Centro-Sul, moradores relatam barulho de motos na madrugada. A operação da PM tem 1.400 militares no estado, e o número de presos não foi informado.",
    "angulo": "Moradores reclamam do barulho e do risco; os disparos em Itabirito põem em discussão também a forma de conter os grupos.",
    "fonte": "Itatiaia e O Tempo",
    "url": "https://www.itatiaia.com.br/brasil/sudeste/mg/rolezinho-do-grau-e-registrado-na-grande-bh-e-na-regiao-central-de-mg-pm-apreende-ao-menos-9-veiculos-em-bh/",
@@ -5289,9 +5289,9 @@
   "edicao": {
    "tag": "Benefícios",
    "titulo": "Bolsa Família passa a ser pago em quatro dias a partir de março; janeiro vai de 18 a 21",
-   "resumo": "Hoje o pagamento se espalha por dez dias úteis. Em janeiro, recebem o final de NIS 1 no dia 18, o 2 no dia 19, o 3 no dia 20 e os demais no dia 21. Em março, já no modelo novo, o pagamento vai de 16 a 19. Em Minas, 1,43 milhão de famílias receberam em dezembro, com média de R$ 773,92. O piso segue em R$ 691.",
+   "resumo": "Hoje o pagamento se espalha por dez dias úteis. Em janeiro, recebem o final de NIS 1 no dia 18, o 2 no dia 19, o 3 no dia 20 e os demais no dia 21. Em março, já no modelo novo, vai de 16 a 19, e em abril, de 13 a 16. As datas de todo o ano estão na Portaria 1.243 do Ministério do Desenvolvimento Social. Em Minas, 1,43 milhão de famílias receberam em dezembro, com média de R$ 773,92. O piso segue em R$ 691.",
    "angulo": "O governo federal diz que a mudança agiliza o acesso ao dinheiro e cita a preparação para o Super El Niño; com menos datas, mais gente procura a Caixa e o comércio no mesmo dia.",
-   "fonte": "O Tempo, com o Ministério do Desenvolvimento Social e o Seu Dinheiro",
+   "fonte": "O Tempo, Diário do Comércio e Seu Dinheiro",
    "url": "https://www.otempo.com.br/economia/2026/12/25/super-el-nino-motiva-mudanca-no-calendario-do-bolsa-familia-entenda",
    "img": "https://www.otempo.com.br/content/dam/otempo/editorias/economia/2026/12/economia-bolsa-fam-lia-1797381002.png",
    "credito": "Lyon Santos/MDS",
@@ -5384,5 +5384,57 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-6ooopa"
+ },
+ {
+  "endereco": "bh-chega-a-34-9-c-e-tem-o-natal-mais-quente-da-ultima-decada",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "BH chega a 34,9 °C e tem o Natal mais quente da última década",
+   "resumo": "A máxima foi medida em Venda Nova na tarde desta sexta-feira, segundo a Defesa Civil municipal e o Inmet. Passou os 34,1 °C do Natal de 2025; em 2024, a máxima havia sido de 27,3 °C. Na véspera, fez 35,3 °C, a terceira maior temperatura de dezembro na cidade desde 1960.",
+   "angulo": "O calor aumenta o consumo em uma rede de água que a Copasa já descreve como no limite.",
+   "fonte": "O Tempo, com dados da Defesa Civil de BH e do Inmet",
+   "url": "https://www.otempo.com.br/cidades/2026/12/25/natal-de-2026-e-o-mais-quente-da-ultima-decada-em-belo-horizonte",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/cidades/2026/12/25/cidades-calor-recorde_de_calor-calor_em_bh-1798229431.jpeg",
+   "credito": "Daniel Cerqueira/O Tempo",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1vz5ot1"
+ },
+ {
+  "endereco": "duas-pessoas-sao-mortas-a-tiros-na-vila-aldeia-em-bh-pm-registra",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Crime organizado",
+   "titulo": "Duas pessoas são mortas a tiros na Vila Aldeia, em BH; PM registra suspeita de disputa entre facções",
+   "resumo": "Um jovem de 20 anos e uma mulher de 42 morreram na quinta-feira, na região Noroeste, e um adolescente de 17 anos ficou ferido por estilhaços. O boletim de ocorrência relata suspeita de ligação das vítimas com o Terceiro Comando Puro e dos atiradores com o Comando Vermelho. Ninguém foi preso até a tarde desta sexta-feira, e a Polícia Civil investiga.",
+   "angulo": "A disputa entre as duas facções do Rio já havia sido apontada em outras mortes na capital neste mês e será um dos desafios da nova equipe de segurança; a ligação neste caso ainda precisa ser confirmada.",
+   "fonte": "O Tempo, com o boletim de ocorrência da PM",
+   "url": "https://www.otempo.com.br/cidades/2026/12/25/dupla-ligada-ao-tcp-e-morta-a-tiros-por-suspeitos-que-seriam-do-comando-vermelho-na-aldeia-em-bh",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-4nybsg"
+ },
+ {
+  "endereco": "fundo-para-emergencias-climaticas-da-grande-bh-fecha-o-ano",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Fundo para emergências climáticas da Grande BH fecha o ano com R$ 41,29 mil em caixa",
+   "resumo": "Lançado em 13 de novembro e gerido pela Associação Nossa Cidade, o fundo captou R$ 54 mil e já usou R$ 12,7 mil. Do saldo, R$ 30 mil ficam para emergências e R$ 10 mil para prevenção. Há 38 grupos comunitários cadastrados em 15 cidades, abaixo da meta de 50.",
+   "angulo": "A associação diz que a prioridade é montar uma rede que mobilize ajuda rápido, e não acumular dinheiro; há projetos cadastrados à espera de financiamento.",
+   "fonte": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/economia/fundo-climatico-rmbh/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/11/chuvas-bh-272.jpg",
+   "credito": "Reprodução/YouTube",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-vn5m7o"
  }
 ]
