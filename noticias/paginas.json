@@ -4729,7 +4729,7 @@
   "edicao": {
    "tag": "Negociação com a União",
    "titulo": "De onde vêm os R$ 16,7 bilhões do acordo entre Minas e a União",
-   "resumo": "Cerca de R$ 11 bilhões são do Fundef, em uma ação aberta em 2002, e R$ 5,7 bilhões são do Comprev, cobrados desde junho. O processo do Fundef está sem relator no STF desde a aposentadoria de Luís Roberto Barroso, em outubro de 2025, e os dois lados pediram a redistribuição. A lista de bens oferecidos pelo estado soma cerca de R$ 60 bilhões sem as estatais e os imóveis.",
+   "resumo": "Cerca de R$ 11 bilhões são do Fundef, em uma ação aberta em 2002, e R$ 5,7 bilhões são do Comprev, cobrados desde junho. O processo do Fundef ficou sem relator no STF desde a aposentadoria de Luís Roberto Barroso, em outubro de 2025, e os dois lados pediram a redistribuição. Segundo O Fator, o caso foi enviado ao ministro Alexandre de Moraes no dia 18, e ainda não há decisão. A lista de bens oferecidos pelo estado soma cerca de R$ 60 bilhões sem as estatais e os imóveis.",
    "angulo": "O acordo tem apoio político dos dois lados, mas o calendário agora depende do Supremo.",
    "fonte": "Itatiaia (coluna de Bertha Maakaroun e reportagem)",
    "url": "https://www.itatiaia.com.br/colunas/bertha-maakaroun/politica/entenda-o-acordo-que-destrava-para-minas-r-167-bi-do-fundef-e-comprev/",
@@ -5042,5 +5042,57 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-lj5rv"
+ },
+ {
+  "endereco": "uniao-muda-o-tom-sobre-a-divida-de-minas-mas-a-maior-parte",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Negociação com a União",
+   "titulo": "União muda o tom sobre a dívida de Minas, mas a maior parte das respostas fica para 2027",
+   "resumo": "Minas ofereceu R$ 88,2 bilhões em bens e créditos, e a Fazenda diz que o Propag não fixa prazo geral para aceitar ou recusar; a exceção são participações em empresas, até 31 de dezembro. O Comprev, recusado pelo Tesouro em 2025, entrou no acordo com outro formato: a União repassaria o dinheiro, e Minas pagaria a dívida. Essa etapa ainda precisa do aval de ministérios.",
+   "angulo": "Simões calcula que a demora custou R$ 1 bilhão em 2026 e foi ao STF; quem recebe as respostas é Cleitinho, com uma nova equipe também na Fazenda federal.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/divida-minas-uniao-acordo-propag-fundef-comprev-ativos-2027/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/jorgemessias-agu.jpg",
+   "credito": "Renato Menezes/AscomAGU",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-vqqkht"
+ },
+ {
+  "endereco": "pm-recolhe-ao-menos-nove-veiculos-em-rolezinhos-do-grau-na-noite",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Operações",
+   "titulo": "PM recolhe ao menos nove veículos em “rolezinhos do grau” na noite de Natal em BH",
+   "resumo": "As motos e bicicletas elétricas foram apreendidas na região Oeste da capital. Houve registros também em Contagem, Betim e Itabirito, onde policiais atiraram para conter um grupo. A operação da PM tem 1.400 militares no estado, e o número de presos não foi informado.",
+   "angulo": "Moradores reclamam do barulho e do risco; os disparos em Itabirito põem em discussão também a forma de conter os grupos.",
+   "fonte": "Itatiaia",
+   "url": "https://www.itatiaia.com.br/brasil/sudeste/mg/rolezinho-do-grau-e-registrado-na-grande-bh-e-na-regiao-central-de-mg-pm-apreende-ao-menos-9-veiculos-em-bh/",
+   "img": "https://admin.itatiaia.com.br/wp-content/uploads/sites/27/2026/12/IMAGENS-PORTAL-ITATIAIA-2026-12-25T072052.406.jpg?resize=1280%2C720&w=1280&h=720&quality=75&crop=1",
+   "credito": "Imagens cedidas à Itatiaia",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1s6jupx"
+ },
+ {
+  "endereco": "inspecao-acha-parede-perfurada-em-cela-com-nove-presos",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Sistema prisional",
+   "titulo": "Inspeção acha parede perfurada em cela com nove presos no Presídio Floramar, em Divinópolis",
+   "resumo": "Policiais penais encontraram o buraco na quinta-feira, véspera de Natal, antes que alguém saísse. Pedaços de metal usados na perfuração foram recolhidos, e a cela foi isolada para reparos.",
+   "angulo": "A segurança e a estrutura dos presídios passam em janeiro para a responsabilidade do novo governo.",
+   "fonte": "BH 24 Horas, com informações do Divinews",
+   "url": "https://bh24horas.com.br/minas-gerais/inspecao-encontra-parede-perfurada-e-impede-fuga-de-nove-detentos-no-presidio-floramar/",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-gne2n5"
  }
 ]
