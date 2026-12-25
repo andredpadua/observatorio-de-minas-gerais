@@ -1289,7 +1289,7 @@
   "edicao": {
    "tag": "Contas da casa",
    "titulo": "Conta da Copasa muda duas vezes em janeiro: tributos saem no dia 1º, e reajuste entra no dia 22",
-   "resumo": "As faturas emitidas a partir de 1º de janeiro deixam de embutir PIS/Pasep, Cofins e, onde se aplica, o ISS, com alíquota de desoneração de 8,5207%. No dia 22, as tarifas sobem 7,74%, em média. O efeito somado das duas mudanças varia conforme a categoria e a faixa de consumo.",
+   "resumo": "As faturas emitidas a partir de 1º de janeiro deixam de embutir PIS/Pasep, Cofins e, onde se aplica, o ISS, com alíquota de desoneração de 8,5207%. No dia 22, as tarifas sobem 7,74%, em média. O efeito somado das duas mudanças varia conforme a categoria e a faixa de consumo. Atualização em 25/12: a retirada dos tributos foi adiada para a entrada da CBS, prevista para 1º de março.",
    "angulo": "A retirada prepara a conta para os tributos da reforma, que virão destacados na fatura; o alívio de janeiro pode durar pouco.",
    "fonte": "O Tempo",
    "url": "https://www.otempo.com.br/economia/2026/12/23/reajuste-e-desoneracao-da-copasa-entenda-as-mudancas-na-conta-de-agua-em-2027",
@@ -4958,5 +4958,89 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-1gpnded"
+ },
+ {
+  "endereco": "cinco-partidos-dividem-o-primeiro-escalao-de-cleitinho-organizado",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Equipe",
+   "titulo": "Cinco partidos dividem o primeiro escalão de Cleitinho, organizado em quatro núcleos",
+   "resumo": "Republicanos, PL, União, PP e PSD têm nomes ou indicados no governo; o PT fica fora, segundo a colunista Bertha Maakaroun. O núcleo político reúne Cássio Soares (PSD), na Casa Civil, e Euclydes Pettersen (Republicanos), indicado para a Secretaria de Governo. O econômico tem Fazenda, Planejamento e estatais; o temático, com Saúde, Educação e Segurança, será coordenado pelo vice, Luís Eduardo Falcão. O quarto é o das pessoas próximas ao governador eleito.",
+   "angulo": "A base ampla ajuda a aprovar a reforma administrativa, que precisa passar pela Assembleia, e põe à prova a promessa de um secretariado técnico.",
+   "fonte": "Itatiaia (coluna de Bertha Maakaroun)",
+   "url": "https://www.itatiaia.com.br/colunas/bertha-maakaroun/politica/os-partidos-e-os-quatro-nucleos-de-poder-do-governo-cleitinho/",
+   "img": "https://admin.itatiaia.com.br/wp-content/uploads/sites/27/2026/12/ITATIAIA-1.png?resize=1280%2C720&w=1280&h=720&quality=75&crop=1",
+   "credito": "Reprodução/Facebook",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-13m5uj3"
+ },
+ {
+  "endereco": "bh-recebe-ate-5-de-janeiro-propostas-para-contrato-de-lixo",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Cidades",
+   "titulo": "BH recebe até 5 de janeiro propostas para contrato de lixo de R$ 485,4 milhões",
+   "resumo": "O contrato é de dois anos, dividido em três lotes, e pode ser prorrogado até completar dez anos. Dos 130 caminhões previstos, 20 devem rodar a gás, e as empresas precisam comprovar experiência com esse tipo de veículo. Cinco concorrentes pediram mudanças no edital, e a Prefeitura rejeitou todas. Uma delas diz que o cálculo usa jornada de 44 horas, e não a de 42 em vigor desde 16 de dezembro, e informou ter levado o caso ao TCE.",
+   "angulo": "Empresas dizem que a exigência do gás limita a disputa; a SLU responde que ela garante capacidade de operação, que aceita consórcios e que o parecer técnico do TCE foi favorável à documentação.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/licitacao-milionaria-do-lixo-de-bh-exige-caminhao-a-gas-e-tera-prazo-encerrado-no-recesso-do-judiciario/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/caminhoes-de-lixo-slu.jpg",
+   "credito": "Alessandro Gomes Moreira/PBH",
+   "data": "2026-12-24"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1vc1nvo"
+ },
+ {
+  "endereco": "uberaba-arrecada-mais-que-o-previsto-com-iss-e-itbi-e-iptu-fica",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Arrecadação",
+   "titulo": "Uberaba arrecada mais que o previsto com ISS e ITBI, e IPTU fica cerca de R$ 5 milhões abaixo",
+   "resumo": "De janeiro a novembro, o imposto sobre serviços rendeu R$ 203,3 milhões, ante previsão de R$ 201,8 milhões. O ITBI, pago na compra de imóveis, somou R$ 40,2 milhões, diante de R$ 35,5 milhões esperados.",
+   "angulo": "O resultado sai enquanto a Prefeitura remaneja verba para a folha de pagamento e deixa para 2027 o subsídio dos ônibus.",
+   "fonte": "JM Online (coluna Falando Sério)",
+   "url": "https://www.jmonline.com.br/colunas/falandoserio/arrecadac-o-de-iss-e-itbi-supera-previs-o-em-2026-1.696966",
+   "data": "2026-12-24"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-qj8wbg"
+ },
+ {
+  "endereco": "conta-da-copasa-segue-com-pis-pasep-e-cofins-embutidos-ate-o-fim",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Conta da Copasa segue com PIS/Pasep e Cofins embutidos até o fim de fevereiro",
+   "resumo": "A Arsae-MG definiu que as tabelas com os tributos valem de 1º de janeiro até a véspera da entrada da CBS, prevista para 1º de março. A retirada estava marcada para 1º de janeiro, mas o STF adiou a cobrança dos novos impostos e manteve os atuais. O reajuste médio de 7,74% da Copasa, em 22 de janeiro, não muda.",
+   "angulo": "O consumidor perde o alívio esperado para janeiro; a agência diz que não se trata de reajuste nem de revisão da tarifa.",
+   "fonte": "Atlas Público, com a Resolução Arsae-MG 245",
+   "url": "https://atlaspublico.com.br/estados/mg/noticias/arsae-mg-fixa-tabelas-de-agua-e-esgoto-com-pis-pasep-e-114975",
+   "data": "2026-12-24"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1bm75s6"
+ },
+ {
+  "endereco": "minas-cria-programa-para-pagar-quem-preserva-nascentes-e-matas",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Barragens e meio ambiente",
+   "titulo": "Minas cria programa para pagar quem preserva nascentes e matas, sem definir valor",
+   "resumo": "O decreto 49.336 permite pagamento em dinheiro, assistência técnica ou doação de materiais a quem protege água, vegetação nativa e biodiversidade. Nascentes e bacias críticas para o abastecimento têm prioridade. O dinheiro pode vir do orçamento, da cobrança pelo uso da água, de multas ambientais e de compensações por danos.",
+   "angulo": "O governo que sai cria a regra, e caberá ao próximo decidir quanto dinheiro pôr no programa.",
+   "fonte": "Atlas Público, com o Diário Oficial de Minas",
+   "url": "https://atlaspublico.com.br/estados/mg/noticias/minas-gerais-institui-programa-estadual-de-pagamento-por-114978",
+   "data": "2026-12-24"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-lj5rv"
  }
 ]
