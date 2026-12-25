@@ -5119,7 +5119,7 @@
   "edicao": {
    "tag": "Política de segurança",
    "titulo": "Alerta vermelho de calor cobre 820 das 853 cidades de Minas até segunda-feira",
-   "resumo": "O aviso do Inmet, de “grande perigo”, vale até as 18h de 28 de dezembro e inclui Lavras e Formiga. As temperaturas podem ficar até 5 °C acima da média, com risco à saúde.",
+   "resumo": "O aviso do Inmet, de “grande perigo”, vale até as 18h de 28 de dezembro e inclui Lavras e Formiga. As temperaturas podem ficar até 5 °C acima da média, com risco à saúde. Na quinta-feira, Nova Porteirinha, no Norte de Minas, chegou a 40,4 °C, a sexta maior marca do país no dia.",
    "angulo": "O calor pressiona ao mesmo tempo os postos de saúde e o abastecimento de água, a poucos dias da troca de governo.",
    "fonte": "O Tempo, com dados do Inmet",
    "url": "https://www.otempo.com.br/cidades/2026/12/25/alerta-vermelho-de-onda-de-calor-atinge-820-cidades-de-mg-neste-natal-saiba-quais",
@@ -5170,16 +5170,16 @@
   "publicada": "2026-12-25",
   "edicao": {
    "tag": "Contas da casa",
-   "titulo": "Falta água em 12 bairros de BH e Ribeirão das Neves no Natal; volta começa às 20h",
-   "resumo": "Em BH, são Céu Azul, Conjunto São Francisco de Assis, Dandara Trevo e Trevo. Em Ribeirão das Neves, Céu Anil, Havaí, Kátia, Luar da Pampulha, Mangueiras, Penha, São José e Sônia. A Copasa atribui a interrupção à falta de energia elétrica e prevê retorno gradual a partir das 20h desta sexta-feira. O abastecimento caiu às 17h de quinta, segundo o BHAZ.",
+   "titulo": "Falta de energia deixa 20 bairros de BH e Ribeirão das Neves sem água no Natal",
+   "resumo": "Em 12 deles, a volta gradual estava prevista a partir das 20h desta sexta-feira: Céu Azul, Conjunto São Francisco de Assis, Dandara Trevo e Trevo, em BH, e Céu Anil, Havaí, Kátia, Luar da Pampulha, Mangueiras, Penha, São José e Sônia, em Neves. Nos outros oito, todos em BH, um cabo rompido parou o bombeamento, e a normalização pode ir até a manhã de sábado: Alto Vera Cruz, Fazendinha, Mangabeiras, Marçola, Nossa Senhora da Conceição, Nossa Senhora de Fátima, Serra e Vila Novo São Lucas. A Copasa usa caminhões-pipa nas regiões mais críticas.",
    "angulo": "A falha ocorre no pico do calor e um dia depois do prazo para normalizar o abastecimento em 52 bairros de BH e Nova Lima, afetados por outra causa, o rompimento de uma adutora.",
-   "fonte": "O Tempo, com informações da Copasa",
+   "fonte": "O Tempo, Rede 98 e Estado de Minas, com informações da Copasa",
    "url": "https://www.otempo.com.br/cidades/2026/12/25/falta-de-agua-atinge-bh-e-ribeirao-das-neves-no-natal-saiba-quais",
    "data": "2026-12-25"
   },
   "edicao_de": "2026-12-25",
   "fatos": [],
-  "previa": "1-n4ahdn"
+  "previa": "1-1hawgj8"
  },
  {
   "endereco": "corte-de-impostos-da-gasolina-e-do-etanol-termina-na-quinta",
@@ -5436,5 +5436,39 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-vn5m7o"
+ },
+ {
+  "endereco": "policia-penal-impede-fuga-no-presidio-floramar-em-divinopolis",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Sistema prisional",
+   "titulo": "Polícia Penal impede fuga no Presídio Floramar, em Divinópolis",
+   "resumo": "Em buscas preventivas, os policiais acharam perfurações em duas celas, uma delas com nove presos, e peças de metal usadas para danificá-las. O caso foi divulgado na quinta-feira. Os detentos foram remanejados, as celas estão em reparo e a direção abriu procedimento interno para identificar os envolvidos. Em 22 de dezembro, outra fiscalização havia recolhido 39 porções de drogas na unidade.",
+   "angulo": "Os dois episódios na mesma semana põem à prova o controle da unidade a poucos dias da troca de governo.",
+   "fonte": "Portal G37",
+   "url": "https://portalg37.com.br/policia/policia-penal-impede-tentativa-de-fuga-no-presidio-floramar-em-divinopolis-e-direcao-instaura-investigacao/",
+   "img": "https://portalg37.com.br/wp-content/uploads/2026/12/floramar-divinopolis-768x432-1-1.webp",
+   "credito": "",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1e1i5ej"
+ },
+ {
+  "endereco": "transportadora-sera-autuada-por-vazamento-de-4-mil-litros",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Barragens e meio ambiente",
+   "titulo": "Transportadora será autuada por vazamento de 4 mil litros de diesel em Brumadinho",
+   "resumo": "Uma carreta tombou na BR-381 em 20 de dezembro, e o combustível atingiu o solo e um curso d’água. A Semad informou que vai autuar a empresa por dano ambiental, sem divulgar o nome dela nem o valor da multa. A secretaria não viu indícios de contaminação, e a Copasa diz que a estação de tratamento do Rio Manso opera normalmente. O sistema abastece cerca de 35% da Grande BH.",
+   "angulo": "O caso expõe o risco do transporte de carga perigosa perto de um manancial que atende a capital, no momento em que a rede já é pressionada pelo calor.",
+   "fonte": "SBT News, com informações da Semad e da Copasa",
+   "url": "https://sbtnews.sbt.com.br/noticia/brasil/empresa-sera-autuada-apos-vazamento-de-diesel-na-grande-bh",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-12pu6uh"
  }
 ]
