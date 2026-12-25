@@ -5171,7 +5171,7 @@
   "edicao": {
    "tag": "Contas da casa",
    "titulo": "Falta água em 12 bairros de BH e Ribeirão das Neves no Natal; volta começa às 20h",
-   "resumo": "Em BH, são Céu Azul, Conjunto São Francisco de Assis, Dandara Trevo e Trevo. Em Ribeirão das Neves, Céu Anil, Havaí, Kátia, Luar da Pampulha, Mangueiras, Penha, São José e Sônia. A Copasa atribui a interrupção à falta de energia elétrica e prevê retorno gradual a partir das 20h desta sexta-feira.",
+   "resumo": "Em BH, são Céu Azul, Conjunto São Francisco de Assis, Dandara Trevo e Trevo. Em Ribeirão das Neves, Céu Anil, Havaí, Kátia, Luar da Pampulha, Mangueiras, Penha, São José e Sônia. A Copasa atribui a interrupção à falta de energia elétrica e prevê retorno gradual a partir das 20h desta sexta-feira. O abastecimento caiu às 17h de quinta, segundo o BHAZ.",
    "angulo": "A falha ocorre no pico do calor e um dia depois do prazo para normalizar o abastecimento em 52 bairros de BH e Nova Lima, afetados por outra causa, o rompimento de uma adutora.",
    "fonte": "O Tempo, com informações da Copasa",
    "url": "https://www.otempo.com.br/cidades/2026/12/25/falta-de-agua-atinge-bh-e-ribeirao-das-neves-no-natal-saiba-quais",
@@ -5246,5 +5246,41 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-146ds98"
+ },
+ {
+  "endereco": "prefeito-de-alpinopolis-recusa-convite-para-ser-subsecretario",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Equipe",
+   "titulo": "Prefeito de Alpinópolis recusa convite para ser subsecretário de Educação de Cleitinho",
+   "resumo": "Rafael Freire (PSB) anunciou nas redes sociais que fica na prefeitura e disse que aceitar poderia sacrificar o futuro da cidade. Ele está no segundo mandato, reeleito em 2024 com mais de 62% dos votos, e afirmou que seguirá contribuindo com o governo como prefeito. A pasta será chefiada por Maísa Cláudia de Mello.",
+   "angulo": "Ele seria o primeiro nome da centro-esquerda na equipe; segundo O Tempo, o PSB ainda deve ficar com a liderança do governo na Assembleia, com o deputado Noraldino Júnior.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/12/25/prefeito-nega-convite-de-cleitinho-para-ser-subsecretario-de-educacao-de-minas",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/pol%C3%ADtica/2026/12/25/pol%C3%ADtica-cleitinho_azevedo-prefeito-educacao-1798213815.png",
+   "credito": "Divulgação/Redes Sociais @_rafael.freire",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1hmul7y"
+ },
+ {
+  "endereco": "o-que-mudou-para-o-governo-lula-negociar-creditos-de-minas",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Negociação com a União",
+   "titulo": "O que mudou para o governo Lula negociar créditos de Minas que antes recusava",
+   "resumo": "Em julho, a AGU disse ao STF que aceitar o Comprev na dívida daria “tratamento privilegiado” a Minas; agora, negocia um acordo que inclui esse crédito. Segundo O Fator, o governo federal vê na troca de comando em Minas a chance de se reaproximar do estado. Outros 21 governos também cobram o Comprev, e o total a receber, com Minas, é de R$ 24,1 bilhões.",
+   "angulo": "Pessoas ouvidas pelo site dizem que o acordo ajuda os dois lados: Lula ganha espaço em um estado decisivo, e Cleitinho, fôlego no caixa. Técnicos da Fazenda temem que outros estados peçam o mesmo.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/lula-minas-divida-cleitinho-zema-fazenda/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/lula-cleitinho.jpg",
+   "credito": "Ricardo Stuckert/PR",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1e59om6"
  }
 ]
