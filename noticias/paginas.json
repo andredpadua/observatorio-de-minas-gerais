@@ -5067,9 +5067,9 @@
   "edicao": {
    "tag": "Operações",
    "titulo": "PM recolhe ao menos nove veículos em “rolezinhos do grau” na noite de Natal em BH",
-   "resumo": "As motos e bicicletas elétricas foram apreendidas na região Oeste da capital. Houve registros também em Contagem, Betim e Itabirito, onde policiais atiraram para conter um grupo. A operação da PM tem 1.400 militares no estado, e o número de presos não foi informado.",
+   "resumo": "As motos e bicicletas elétricas foram apreendidas na região Oeste da capital. Houve registros também em Contagem, Betim e Itabirito, onde policiais atiraram para conter um grupo. A operação da PM tem 1.400 militares no estado, e o número de presos não foi informado. Na quinta-feira, no Jardim São José, um motociclista que empinava a moto e fugia da PM atropelou um homem de 85 anos e uma mulher de 80. Ele teve traumatismo craniano grave, os dois foram levados ao João XXIII, e o condutor não foi identificado.",
    "angulo": "Moradores reclamam do barulho e do risco; os disparos em Itabirito põem em discussão também a forma de conter os grupos.",
-   "fonte": "Itatiaia",
+   "fonte": "Itatiaia e O Tempo",
    "url": "https://www.itatiaia.com.br/brasil/sudeste/mg/rolezinho-do-grau-e-registrado-na-grande-bh-e-na-regiao-central-de-mg-pm-apreende-ao-menos-9-veiculos-em-bh/",
    "img": "https://admin.itatiaia.com.br/wp-content/uploads/sites/27/2026/12/IMAGENS-PORTAL-ITATIAIA-2026-12-25T072052.406.jpg?resize=1280%2C720&w=1280&h=720&quality=75&crop=1",
    "credito": "Imagens cedidas à Itatiaia",
@@ -5130,5 +5130,71 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-124ef3u"
+ },
+ {
+  "endereco": "cleitinho-passa-a-vespera-de-natal-com-cotados-para-o-governo",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Equipe",
+   "titulo": "Cleitinho passa a véspera de Natal com cotados para o governo e fala com Flávio Bolsonaro por vídeo",
+   "resumo": "Estavam na confraternização de quinta-feira o deputado federal Euclydes Pettersen (Republicanos), cotado para a Secretaria de Governo, o deputado estadual Noraldino Júnior (PSB), cotado para liderar o governo na Assembleia, e o vereador de BH Vile Santos (PL), cotado para a Comunicação. Na chamada, Cleitinho disse ao senador do PL: “Conta com nós”.",
+   "angulo": "O gesto ao PL vem na mesma semana em que ele negocia a dívida com o governo Lula e recebe elogios da senadora eleita Marília Campos (PT).",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/12/25/cleitinho-faz-chamada-com-flavio-bolsonaro-e-passa-natal-com-cotados-para-futuro-governo-de-minas",
+   "img": "https://otempo.scene7.com/is/image/sempreeditora/pol%C3%ADtica-cleitinho_azevedo-flavio_bolsonaro-minas_gerais-1798206225?qlt=90&ts=1798206498148&dpr=off",
+   "credito": "Reprodução/@cleitinhoazevedo/Instagram",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1cwk02h"
+ },
+ {
+  "endereco": "estado-aumenta-a-cota-de-diesel-com-desconto-de-icms-para-empresa",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Arrecadação",
+   "titulo": "Estado aumenta a cota de diesel com desconto de ICMS para empresa de ônibus de BH",
+   "resumo": "A Coletivos São Lucas poderá comprar 1,555 milhão de litros com o benefício entre novembro de 2026 e abril de 2027, 159 mil a mais que o autorizado antes, alta de 11,39%. O crédito é de cerca de R$ 0,89 por litro, o que dá perto de R$ 141 mil sobre o volume extra (estimativa do observatório).",
+   "angulo": "O incentivo reduz o custo do transporte coletivo, e o estado abre mão de parte do imposto que também é dividido com as prefeituras.",
+   "fonte": "Diário do Transporte, com portaria da Fazenda de Minas",
+   "url": "https://diariodotransporte.com.br/2026/12/25/minas-gerais-amplia-em-159-mil-litros-cota-de-diesel-com-beneficio-de-icms-para-coletivos-sao-lucas-de-belo-horizonte/",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1a2rck6"
+ },
+ {
+  "endereco": "falta-agua-em-12-bairros-de-bh-e-ribeirao-das-neves-no-natal",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Falta água em 12 bairros de BH e Ribeirão das Neves no Natal; volta começa às 20h",
+   "resumo": "Em BH, são Céu Azul, Conjunto São Francisco de Assis, Dandara Trevo e Trevo. Em Ribeirão das Neves, Céu Anil, Havaí, Kátia, Luar da Pampulha, Mangueiras, Penha, São José e Sônia. A Copasa atribui a interrupção à falta de energia elétrica e prevê retorno gradual a partir das 20h desta sexta-feira.",
+   "angulo": "A falha ocorre no pico do calor e um dia depois do prazo para normalizar o abastecimento em 52 bairros de BH e Nova Lima, afetados por outra causa, o rompimento de uma adutora.",
+   "fonte": "O Tempo, com informações da Copasa",
+   "url": "https://www.otempo.com.br/cidades/2026/12/25/falta-de-agua-atinge-bh-e-ribeirao-das-neves-no-natal-saiba-quais",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-n4ahdn"
+ },
+ {
+  "endereco": "corte-de-impostos-da-gasolina-e-do-etanol-termina-na-quinta",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Preços",
+   "titulo": "Corte de impostos da gasolina e do etanol termina na quinta, 31 de dezembro",
+   "resumo": "O desconto federal é de R$ 0,89 por litro na gasolina A, a que sai da refinaria sem etanol, e de R$ 0,19 no etanol hidratado, que tem ainda um subsídio de R$ 0,428. O decreto em vigor, de 10 de dezembro, não trata de janeiro.",
+   "angulo": "Prorrogar de novo custa arrecadação à União, e deixar vencer pode encarecer o combustível; os postos não são obrigados a repassar o desconto.",
+   "fonte": "Agência Brasil",
+   "url": "https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/desoneracao-de-gasolina-e-etanol-e-prorrogada-ate-fim-do-ano",
+   "data": "2026-12-10"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-ijb95p"
  }
 ]
