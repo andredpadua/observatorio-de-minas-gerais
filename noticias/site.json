@@ -1,0 +1,15 @@
+{
+ "nome": "Observatório da Política Mineira",
+ "url": "https://andredpadua.github.io/observatorio-de-minas-gerais/",
+ "de": "de Minas",
+ "dados": "",
+ "materia": "",
+ "veto": "",
+ "retirar": false,
+ "ilustracao": "Ilustração de Minas",
+ "escuro": [
+  880,
+  980
+ ],
+ "largura": 800
+}
