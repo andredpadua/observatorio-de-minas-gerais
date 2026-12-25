@@ -14,7 +14,7 @@
 
  /* título, código e lugar do botão de cada tipo de item; null = item sem botão */
  function ler(e) {
-  const aba = e.closest(".div").id; if (aba === "lupa") return null; /* a Lupa tem um botão só, para a pesquisa inteira */
+  const aba = e.closest(".div").id; if (aba === "lupa") return null; /* a Lupa põe os próprios botões, um por resultado e um para a pesquisa inteira (lupa.js) */
   if (e.matches(".hero .wrap > div:first-child")) { const h = texto(e.querySelector("h1")); return h ? {aba, titulo: aba === "tempo" ? "Previsão do tempo: agora, próximas horas e 7 dias" : h, cod: "topo", onde: e, largo: true} : null; }
   if (e.matches(".fig")) { const h = e.querySelector("h2"), t = texto(h); return h && {aba, titulo: `${t} (${texto(document.getElementById("t-" + aba))})`, cod: "f" + resumo(t), onde: h}; }
   if (e.matches("h2.sec")) { const t = texto(e); return t ? {aba, titulo: `${t} (${texto(document.getElementById("t-" + aba))})`, cod: "s" + resumo(t), onde: e} : null; }
@@ -100,8 +100,9 @@
   const ini = Date.now();
   (function procura() {
    if (n !== vez) return; decorar();
-   const e = [...D.querySelectorAll("[data-cod]")].find(x => x.dataset.cod === cod && x.offsetParent); if (e) return ir(e, n);
-   const i = noArquivo(cod); if (!i && Date.now() - ini < 8000 && /^(estaduais|federais|senadores|tempo)$/.test(aba)) return setTimeout(procura, 200);
+   const L = [...D.querySelectorAll("[data-cod]")].filter(x => x.dataset.cod === cod), e = L.find(x => x.offsetParent) || L.find(x => x.hidden && x.parentElement.offsetParent); /* o segundo caso é o item atrás do "Ver mais" */
+   if (e) { e.hidden = false; return ir(e, n); }
+   const i = noArquivo(cod); if (!i && Date.now() - ini < 8000 && /^(estaduais|federais|senadores|parlamentares|tempo)$/.test(aba)) return setTimeout(procura, 200);
    const s = document.createElement("section"); s.id = "cc-aviso"; s.className = "s band";
    s.innerHTML = i ? `<div class="wrap"><h2 class="sec">Notícia compartilhada com você</h2><p class="sub">Ela é de uma edição anterior. As notícias de hoje estão logo abaixo.</p><div class="grid"><article><span class="tag">${esc(i.tag)}</span><h3><a href="${/^https?:\/\//.test(i.url) ? esc(i.url) : "#"}" target="_blank" rel="noopener">${esc(i.titulo)}</a></h3><p>${esc(i.resumo)}</p><span class="src">${esc(i.fonte)} · ${esc(String(i.data).split("-").reverse().join("/"))}</span></article></div></div>`
      : `<div class="wrap"><h2 class="sec">Esta informação foi atualizada</h2><p class="sub">O item que compartilharam com você mudou ou saiu desta página. Veja abaixo o que está valendo, ou procure pelo assunto no Arquivo, no fim da página.</p></div>`;
