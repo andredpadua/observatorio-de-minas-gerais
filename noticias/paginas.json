@@ -3316,7 +3316,7 @@
   "edicao": {
    "tag": "Renda e trabalho",
    "titulo": "O que acompanha o mínimo de R$ 1.743, e o que não acompanha",
-   "resumo": "Sobem 30,6 milhões de benefícios do INSS e assistenciais no piso, o limite de renda do BPC (de R$ 405,25 para R$ 435,75 por pessoa) e a margem do consignado de quem ganha o piso (para R$ 610,05). O Bolsa Família segue em R$ 600, e 12,2 milhões de aposentados acima do piso terão só o INPC. O valor depende de decreto.",
+   "resumo": "Sobem 30,6 milhões de benefícios do INSS e assistenciais no piso, o limite de renda do BPC (de R$ 405,25 para R$ 435,75 por pessoa) e a margem do consignado de quem ganha o piso (para R$ 610,05). O Bolsa Família segue em R$ 691, e 12,2 milhões de aposentados acima do piso terão só o INPC. O valor depende de decreto.",
    "angulo": "Ganho real do mínimo é bandeira do governo federal; quem paga a conta são a Previdência e as prefeituras pequenas, onde o piso é a base da folha.",
    "fonte": "TV Sim",
    "url": "https://tvsimbrasil.com.br/brasil/economia/noticia/2026/12/19/salario-minimo-2027-sobe-1743-nem-tudo-acompanha",
@@ -5282,5 +5282,59 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-1e59om6"
+ },
+ {
+  "endereco": "bolsa-familia-passa-a-ser-pago-em-quatro-dias-a-partir-de-marco",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Benefícios",
+   "titulo": "Bolsa Família passa a ser pago em quatro dias a partir de março; janeiro vai de 18 a 21",
+   "resumo": "Hoje o pagamento se espalha por dez dias úteis. Em janeiro, recebem o final de NIS 1 no dia 18, o 2 no dia 19, o 3 no dia 20 e os demais no dia 21. Em março, já no modelo novo, o pagamento vai de 16 a 19. Em Minas, 1,43 milhão de famílias receberam em dezembro, com média de R$ 773,92. O piso segue em R$ 691.",
+   "angulo": "O governo federal diz que a mudança agiliza o acesso ao dinheiro e cita a preparação para o Super El Niño; com menos datas, mais gente procura a Caixa e o comércio no mesmo dia.",
+   "fonte": "O Tempo, com o Ministério do Desenvolvimento Social e o Seu Dinheiro",
+   "url": "https://www.otempo.com.br/economia/2026/12/25/super-el-nino-motiva-mudanca-no-calendario-do-bolsa-familia-entenda",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/economia/2026/12/economia-bolsa-fam-lia-1797381002.png",
+   "credito": "Lyon Santos/MDS",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-hkyyb9"
+ },
+ {
+  "endereco": "com-bh-sob-alerta-de-calor-oito-projetos-sobre-clima-e-areas",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Com BH sob alerta de calor, oito projetos sobre clima e áreas verdes esperam votação final na Câmara",
+   "resumo": "Dos 13 projetos sobre o tema votados em 2026, quatro viraram lei, um foi rejeitado e oito passaram só em primeiro turno. As leis novas tratam da climatização das escolas públicas, de bebedouros em espaços públicos e da proteção e do plantio de árvores. Entre os que esperam estão a climatização de prédios públicos e o inventário das árvores da cidade.",
+   "angulo": "Lei aprovada ainda depende de a Prefeitura executar, e os projetos parados ficam para a pauta de 2027.",
+   "fonte": "Rede 98, com dados da Câmara de BH",
+   "url": "https://rede98.com.br/noticias/politica/sob-alerta-de-onda-de-calor-bh-tem-oito-projetos-sobre-climatizacao-e-areas-verdes-a-espera-de-aprovacao-definitiva/",
+   "img": "https://98site-assets.s3.amazonaws.com/wp-content/uploads/2026/12/25135519/FotoJet-4-2.jpg",
+   "credito": "Rafaella Ribeiro/CMBH",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-1hsmvr8"
+ },
+ {
+  "endereco": "fiemg-abre-na-segunda-o-centro-de-eventos-de-juiz-de-fora",
+  "publicada": "2026-12-25",
+  "edicao": {
+   "tag": "Investimentos",
+   "titulo": "Fiemg abre na segunda o centro de eventos de Juiz de Fora, comprado do estado por R$ 39,6 milhões",
+   "resumo": "O antigo Expominas foi vendido pela Codemge em março e tem capacidade para cerca de 13 mil pessoas. A federação já trocou a iluminação e fez manutenção na rede elétrica. A abertura oficial é em 28 de dezembro, às 8h30, e há formaturas, feiras e exposições contratadas para 2027.",
+   "angulo": "A venda tirou do estado um espaço público de eventos; a Fiemg promete novos investimentos em 2027, mas ainda não detalhou valores nem projetos.",
+   "fonte": "Diário do Comércio, com informações da Fiemg",
+   "url": "https://diariodocomercio.com.br/negocios/fiemg-expo-center-juiz-de-fora/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/12/hero-vista-aerea-1200x628-1.jpg",
+   "credito": "Divulgação/Fiemg",
+   "data": "2026-12-23"
+  },
+  "edicao_de": "2026-12-25",
+  "fatos": [],
+  "previa": "1-15r8o5w"
  }
 ]
