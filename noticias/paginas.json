@@ -4898,16 +4898,16 @@
   "publicada": "2026-12-25",
   "edicao": {
    "tag": "Contas da casa",
-   "titulo": "Água e esgoto da Samotracia, em Nova Lima, sobem 7,74% em 23 de fevereiro",
-   "resumo": "A Arsae-MG autorizou o mesmo índice da Copasa para os clientes da empresa no município. A tarifa mínima residencial passa a R$ 97,94, e a comercial, a R$ 142,68.",
-   "angulo": "O contrato prende o reajuste ao da Copasa, e o aumento da companhia privatizada chega também a quem não é cliente dela.",
-   "fonte": "Atlas Público, com o Diário Oficial de Minas",
+   "titulo": "Água da Samotracia, em Nova Lima, sobe 7,74% em 23 de fevereiro",
+   "resumo": "O reajuste vale para os clientes da empresa na cidade. A tarifa mínima residencial passa a R$ 97,94, e a comercial, a R$ 142,68. O contrato com o município prevê o mesmo percentual aplicado à Copasa, cuja conta sobe um mês antes, em 22 de janeiro.",
+   "angulo": "O contrato repassa ao morador o índice da Copasa, mesmo sendo outra empresa.",
+   "fonte": "Atlas Público, com a Resolução Arsae-MG 244",
    "url": "https://atlaspublico.com.br/estados/mg/noticias/arsae-mg-aprova-reajuste-de-7-74pct-nas-tarifas-de-agua-e-115035",
    "data": "2026-12-24"
   },
-  "edicao_de": "2026-12-25",
+  "edicao_de": "2026-12-26",
   "fatos": [],
-  "previa": "1-kv1wqv"
+  "previa": "1-1im5j6m"
  },
  {
   "endereco": "base-do-icms-de-cervejas-e-chopes-muda-em-1-de-janeiro",
@@ -5470,5 +5470,211 @@
   "edicao_de": "2026-12-25",
   "fatos": [],
   "previa": "1-12pu6uh"
+ },
+ {
+  "endereco": "cleitinho-manda-mensagem-de-fim-de-ano-a-patrus-e-pede-sugestoes",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Anúncios",
+   "titulo": "Cleitinho manda mensagem de fim de ano a Patrus e pede sugestões para o governo",
+   "resumo": "No vídeo, feito a convite do Metrópoles, o governador eleito cita a experiência do petista como prefeito de BH e o respeito dele na campanha. “Tô aqui pra ouvir, pra evoluir, pra gente fazer um governo justo, um governo pra todos”, diz. Patrus Ananias (PT) não enviou cartão: afirmou que está dedicado ao fim do mandato de deputado federal e à família e preferiu não falar de política.",
+   "angulo": "O aceno ao PT vem na mesma semana em que Cleitinho falou por vídeo com Flávio Bolsonaro e negociou a dívida com o governo Lula.",
+   "fonte": "Metrópoles",
+   "url": "https://www.metropoles.com/colunas/thiago-herdy/de-cleitinho-para-patrus",
+   "img": "https://i.metroimg.com/KG0zAVjhx-IrnHz4ZsiOXwU01dYJK3bqQ4I_ttvWRQU/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/12/cleitinho-para-patrus.jpg",
+   "credito": "Lara Abreu/Arte Metrópoles",
+   "data": "2026-12-26"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-wdu83s"
+ },
+ {
+  "endereco": "robo-do-tce-ajuda-a-evitar-r-528-milhoes-em-gastos-com-obras",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Onde é aplicado",
+   "titulo": "Robô do TCE ajuda a evitar R$ 528 milhões em gastos com obras em Minas",
+   "resumo": "O Apolo usa inteligência artificial para comparar orçamentos de licitações com tabelas de referência e alertar os técnicos do tribunal. O valor é uma estimativa do TCE-MG e soma cortes de orçamento e correções feitas antes do gasto, de 2023 a outubro de 2026. Em 2026 foram 668 análises, contra 368 em 2025, e 93% dos casos se resolveram sem abrir representação. Pavimentação e obras viárias lideram os problemas, com 65 de 270 registros.",
+   "angulo": "O controle prévio poupa dinheiro e tempo, mas a conta é do próprio tribunal, que não detalha o cálculo.",
+   "fonte": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/economia/robo-estado-obras/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/12/asfalto-obras-construcao-pesada.jpg",
+   "credito": "Hoda Bogdan/stock.adobe.com",
+   "data": "2026-12-26"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-1d3aohh"
+ },
+ {
+  "endereco": "antenas-de-celular-pagas-com-credito-de-icms-terao-de-ficar",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Onde é aplicado",
+   "titulo": "Antenas de celular pagas com crédito de ICMS terão de ficar prontas até janeiro de 2028",
+   "resumo": "Um decreto fixou em 24 meses, contados de 29 de janeiro de 2026, a duração do Alô, Minas III, que leva sinal de celular a áreas rurais. As operadoras instalam as antenas e recebem em créditos acumulados de ICMS. O estado também poderá autorizar a troca do local de uma antena quando a obra ficar inviável por motivo alheio à empresa.",
+   "angulo": "O estado abre mão de imposto em troca de cobertura; a troca de local evita obra parada, mas pode mudar a comunidade atendida.",
+   "fonte": "Atlas Público, com o Decreto 49.335",
+   "url": "https://atlaspublico.com.br/estados/mg/noticias/decreto-de-minas-fixa-em-24-meses-o-prazo-do-alo-minas-iii-114251",
+   "data": "2026-12-23"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-7jquip"
+ },
+ {
+  "endereco": "veja-os-bairros-de-bh-que-mais-receberam-avisos-de-falta-de-agua",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Veja os bairros de BH que mais receberam avisos de falta de água em 2026",
+   "resumo": "Gutierrez teve 20 avisos, Estoril 19, São Bento 18 e Luxemburgo 17, em levantamento de O Tempo com comunicados da Copasa de janeiro a 22 de dezembro. Buritis, Nova Granada, Nova Suíça, Palmeiras e Santa Lúcia tiveram 16 cada. Nem todo aviso terminou em torneira seca. Em agosto, uma adutora rompida no Nova Granada afetou 43 bairros. A Copasa diz que monitora a rede e faz manutenção preventiva e obras.",
+   "angulo": "A concentração na Região Oeste põe em debate onde a empresa deve investir, um mês antes do reajuste médio de 7,74% na conta.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2026/12/26/veja-quais-bairros-de-bh-mais-receberam-avisos-de-falta-de-agua-em-2026",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/cidades/2026/12/26/cidades-falta_de_agua-belo_horizonte-bh-1798241072.jpeg",
+   "credito": "Fred Magno/O Tempo",
+   "data": "2026-12-26"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-1v9ybpu"
+ },
+ {
+  "endereco": "devolucao-em-dobro-da-copasa-vale-para-contas-de-janeiro",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Devolução em dobro da Copasa vale para contas de janeiro e fevereiro de 2025",
+   "resumo": "A Arsae negou o último recurso da empresa e confirmou que 222.991 usuários têm valores a receber. A cobrança indevida foi de R$ 1,94 milhão; em dobro e corrigida, a devolução chega a R$ 4,84 milhões. O erro foi não calcular a conta pelos dias entre uma leitura e outra. A decisão não lista as cidades.",
+   "angulo": "Na esfera administrativa não cabe mais recurso; à Copasa resta a Justiça.",
+   "fonte": "Atlas Público, com o Diário Oficial de Minas",
+   "url": "https://atlaspublico.com.br/estados/mg/noticias/arsae-mg-nega-recurso-da-copasa-e-reconhece-rs-1-94-milhao-114973",
+   "data": "2026-12-24"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-8a9r1i"
+ },
+ {
+  "endereco": "simoes-diz-que-impasse-sobre-os-bens-do-propag-custou-r-1-bilhao",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Negociação com a União",
+   "titulo": "Simões diz que impasse sobre os bens do Propag custou R$ 1 bilhão a Minas em 2026",
+   "resumo": "Pela conta do governador, foram R$ 200 milhões a mais nas parcelas, R$ 400 milhões no Fundo de Equalização Federativa e R$ 400 milhões em investimentos obrigatórios. Ele acusa a União de atrasar a escolha dos bens. O estado diz ter R$ 48,33 bilhões em royalties da mineração e receitas da reforma tributária, mais do que os R$ 35,86 bilhões necessários para abater 20% da dívida.",
+   "angulo": "O Tesouro defende que esses recebíveis abatam a dívida ano a ano, com desconto pela Selic; Minas quer só a correção pelo IPCA, que eleva o valor dos bens.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/por-que-simoes-poe-em-r-1-bi-o-preco-do-impasse-com-a-uniao-sobre-ativos-do-propag/",
+   "data": "2026-12-24"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-q6vwd8"
+ },
+ {
+  "endereco": "bh-pode-chegar-a-36-c-neste-sabado-e-no-domingo-com-ar-seco",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "BH pode chegar a 36 °C neste sábado e no domingo, com ar seco",
+   "resumo": "O Inmet prevê até 36 °C na capital, e a umidade pode cair a 25%, sem chuva. No Norte, no Noroeste e nos vales do Jequitinhonha, do Mucuri e do Rio Doce, algumas cidades podem se aproximar dos 40 °C. O alerta de grande perigo cobre 820 cidades e vale até as 18h de segunda-feira.",
+   "angulo": "O calor prolongado pressiona ao mesmo tempo a saúde, a rede elétrica e o abastecimento de água.",
+   "fonte": "Estado de Minas e Metrópoles, com dados do Inmet",
+   "url": "https://www.em.com.br/gerais/2026/12/7559682-bh-tera-sabado-26-de-calor-intenso-e-baixa-umidade.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/25/1000x1000/1_2ddfc1bd-db66-4b64-bc04-0ea448758bd6-68502120.jpeg",
+   "credito": "Ramon Lisboa/EM/D.A Press",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-nt0gv0"
+ },
+ {
+  "endereco": "dezessete-cidades-do-sul-de-minas-tem-alerta-de-tempestade",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Dezessete cidades do Sul de Minas têm alerta de tempestade com granizo neste sábado",
+   "resumo": "O aviso amarelo do Inmet prevê até 50 mm de chuva no dia e ventos de 40 a 60 km/h. Vale para Bocaina de Minas, Brazópolis, Camanducaia, Delfim Moreira, Extrema, Gonçalves, Itajubá, Itamonte, Itanhandu, Itapeva, Maria da Fé, Marmelópolis, Passa Quatro, Piranguçu, Sapucaí-Mirim, Virgínia e Wenceslau Braz. Emergência: 199 (Defesa Civil) e 193 (Bombeiros).",
+   "angulo": "A região já teve ruas e casas alagadas em Senador Amaral na véspera de Natal, o que testa a prevenção das prefeituras.",
+   "fonte": "Estado de Minas, com dados do Inmet",
+   "url": "https://www.em.com.br/gerais/2026/12/7559632-mg-17-cidades-podem-ter-tempestade-com-granizo-neste-sabado-26-12.html",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-1kdtzy3"
+ },
+ {
+  "endereco": "trf-6-solta-com-tornozeleira-investigado-por-trafico",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Crime organizado",
+   "titulo": "TRF-6 solta, com tornozeleira, investigado por tráfico internacional em Uberlândia",
+   "resumo": "A liminar de 22 de dezembro trocou a prisão preventiva de Douglas Batista Segalla Oliveira por medidas como tornozeleira, recolhimento noturno, entrega do passaporte e proibição de sair da cidade. A Polícia Federal o aponta como um dos líderes de um grupo que trazia maconha do exterior, alvo da Operação Fake Rice. As reportagens não trazem os motivos da decisão nem a versão da defesa. Ele não foi condenado.",
+   "angulo": "O caso opõe o rigor pedido pela polícia contra o crime organizado ao limite legal da prisão antes do julgamento.",
+   "fonte": "Metrópoles",
+   "url": "https://www.metropoles.com/colunas/mirelle-pinheiro/justica-solta-chefao-do-trafico-de-maconha-premium-que-atuava-em-mg",
+   "data": "2026-12-24"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-1espf3d"
+ },
+ {
+  "endereco": "betim-proibe-banho-pesca-e-barcos-na-represa-vargem-das-flores",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Betim proíbe banho, pesca e barcos na represa Vargem das Flores até 3 de janeiro",
+   "resumo": "O decreto da Prefeitura vale desde 24 de dezembro e também veta festas, fogos, trios elétricos e acampamentos. O objetivo é evitar afogamentos, incêndios, lixo e contaminação da água. A Guarda Municipal fiscaliza, com possível apoio da PM e da Marinha. Denúncias: 153 e 190.",
+   "angulo": "A restrição protege um reservatório de abastecimento, mas tira uma opção de lazer gratuita na semana mais quente do ano.",
+   "fonte": "Hoje em Dia",
+   "url": "https://www.hojeemdia.com.br/minas/lagoa-varzea-das-flores-tem-banho-pesca-e-barcos-proibidos-na-grande-bh-ate-janeiro-1.1145825",
+   "img": "https://www.hojeemdia.com.br/image/policy:1.1145826.1798225787:1798225787/image.jpg?w=1280&",
+   "credito": "Prefeitura de Betim/Divulgação",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-y2nco"
+ },
+ {
+  "endereco": "mulheres-comandaram-pm-bombeiros-e-policia-civil-de-minas-ao",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Mulheres comandaram PM, Bombeiros e Polícia Civil de Minas ao mesmo tempo em 2026",
+   "resumo": "É a primeira vez que isso ocorre: a coronel Cleide Barcelos chefia a PM, a coronel Jordana Daldegan, os Bombeiros, e a delegada Letícia Gamboge, a Polícia Civil. A pesquisadora Ludmila Ribeiro, da UFMG, avalia que as mulheres ainda são concentradas em certas funções e enfrentam barreiras para subir na carreira.",
+   "angulo": "A troca de governo em 6 de janeiro dirá se a presença feminina no comando se mantém.",
+   "fonte": "Metrópoles",
+   "url": "https://www.metropoles.com/minas-gerais/em-2026-mulheres-comandaram-pm-bombeiros-e-policia-civil-em-minas",
+   "img": "https://i.metroimg.com/UyhLc8Iqyaz8bCa2fkLrHg0GbfBKJkE0Ypk9Ps27AuU/rs:fill:1200:800:1/g:no/q:85/f:webp/plain/https://images.metroimg.com/2026/06/bdxnk.jpg",
+   "credito": "Daniel Galera/Metrópoles",
+   "data": "2026-12-25"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-pz8vpk"
+ },
+ {
+  "endereco": "construcao-a-seco-avanca-em-minas-com-falta-de-mao-de-obra",
+  "publicada": "2026-12-26",
+  "edicao": {
+   "tag": "Produção e emprego",
+   "titulo": "Construção a seco avança em Minas com falta de mão de obra e jornada menor",
+   "resumo": "O método usa peças feitas em fábrica, como estruturas metálicas, e reduz o trabalho no canteiro. Congonhal contratou uma unidade básica de saúde assim por R$ 2,21 milhões. No país, a produção de estruturas metálicas foi de 653,7 mil toneladas em 2025, 34,1% acima de 2020, segundo o Centro Brasileiro da Construção em Aço. O Sicepot-MG, sindicato das construtoras, diz que é urgente acelerar a mudança.",
+   "angulo": "As construtoras pedem regras de licitação que aceitem novos métodos; a troca reduz custo, mas exige trabalhador com outra qualificação.",
+   "fonte": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/economia/construcao-a-seco-minas/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/12/centrodesaudebh-1200x628-1.jpg",
+   "credito": "Divulgação/PBH",
+   "data": "2026-12-26"
+  },
+  "edicao_de": "2026-12-26",
+  "fatos": [],
+  "previa": "1-ntroek"
  }
 ]
