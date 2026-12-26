@@ -40,8 +40,46 @@
 <div class="acoes"><a href="../../">Ver todas as notícias de Minas</a><a href="https://wa.me/?text=V%C3%ADtimas%20de%20Brumadinho%20n%C3%A3o%20podem%20cobrar%20individualmente%20o%20acordo%20entre%20Vale%20e%20Defensoria%0Ahttps%3A%2F%2Fandredpadua.github.io%2Fobservatorio-de-minas-gerais%2Fnoticias%2Fvitimas-de-brumadinho-nao-podem-cobrar-individualmente-o-acordo%2F" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
 <p class="fontes">Fonte: <a href="https://ofator.com.br/informacao/stj-acolhe-recurso-da-vale-e-veta-execucao-individual-de-acordo-de-indenizacao-de-brumadinho/" target="_blank" rel="noopener">O Fator</a>.</p>
 </main>
-<footer><div><p>Observatório da Política Mineira · atualizado diariamente.</p><p>Por @andredpadua.</p><p id="contador" style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px"><img src="https://hits.sh/andredpadua.github.io/observatorio-de-minas-gerais.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=4a2c6d&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"><span style="font-size:15px;line-height:1.4">Vezes que o site foi aberto: hoje e desde o início. A contagem de hoje recomeça ao meio-dia.</span></p><!-- goatcounter --><script data-goatcounter="https://politicamineira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /goatcounter --><!-- google-analytics: medição de visitas por cidade; preservar em toda edição --><p id="aviso-cookies" style="margin-top:8px">Este site usa o Google Analytics, com cookies, para saber quantas pessoas o visitam, de que cidade e se usam o site como aplicativo. Não há publicidade. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa esses dados</a>.</p><script>
-if (location.hostname === "andredpadua.github.io") {
+<footer><div><p>Observatório da Política Mineira · atualizado diariamente.</p><p>Por @andredpadua.</p><p id="contador" style="margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px"><img data-src="https://hits.sh/andredpadua.github.io/observatorio-de-minas-gerais.svg?view=today-total&amp;label=visitas%20hoje%20%2F%20total&amp;color=4a2c6d&amp;labelColor=1f1a17" alt="Contador de visitas" height="20" loading="eager" onerror="this.parentNode.remove()"><span style="font-size:15px;line-height:1.4">Vezes que o site foi aberto: hoje e desde o início. A contagem de hoje recomeça ao meio-dia.</span></p><!-- nao-contar: aparelhos do André e testes ficam fora da contagem; preservar em toda edição --><script>
+/* Pedido do André em 2026-12-26. Abrir o site com ?nao-contar no endereço, ou tocar 5 vezes seguidas na linha do contador
+   (é o jeito de fazer no aplicativo do iPhone, que não tem barra de endereço), tira o aparelho da contagem; ?contar desfaz.
+   Vale para os 13 sites, porque a marca fica guardada no navegador para todo o andredpadua.github.io.
+   Navegador de teste e cópia local também não contam. O selo do hits.sh soma uma visita cada vez que carrega: por isso o endereço dele fica em data-src. */
+(() => {
+  const linha = document.getElementById("contador"), selo = linha.querySelector("img"), texto = linha.querySelector("span");
+  const ler = () => { try { return localStorage.getItem("nao-contar") === "1"; } catch { return false; } };
+  const marcar = fora => {
+    try {
+      if (fora) { localStorage.setItem("nao-contar", "1"); localStorage.setItem("skipgc", "t"); }
+      else { localStorage.removeItem("nao-contar"); localStorage.removeItem("skipgc"); }
+    } catch {}
+  };
+  const p = new URLSearchParams(location.search);
+  if (p.has("nao-contar") || p.has("contar")) {
+    marcar(p.has("nao-contar"));
+    p.delete("nao-contar"); p.delete("contar");
+    history.replaceState(history.state, "", location.pathname + (p.toString() ? "?" + p : "") + location.hash);
+    addEventListener("load", () => setTimeout(() => linha.scrollIntoView({ block: "center" }), 300));
+  }
+  const fora = ler();
+  window.naoContar = fora || navigator.webdriver === true || location.hostname !== "andredpadua.github.io";
+  if (window.naoContar) selo.hidden = true; else selo.src = selo.dataset.src;
+  if (fora) texto.textContent = "Este aparelho está fora da contagem de visitas dos observatórios.";
+  let toques = 0, ultimo = 0;
+  linha.addEventListener("click", () => {
+    const agora = Date.now();
+    toques = agora - ultimo < 800 ? toques + 1 : 1;
+    ultimo = agora;
+    if (toques < 5) return;
+    toques = 0;
+    const f = !ler();
+    marcar(f);
+    texto.textContent = f ? "Pronto: este aparelho saiu da contagem de visitas dos observatórios." : "Pronto: este aparelho voltou a entrar na contagem.";
+    selo.hidden = f;
+  });
+})();
+</script><!-- /nao-contar --><!-- goatcounter --><script data-goatcounter="https://politicamineira.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><!-- /goatcounter --><!-- google-analytics: medição de visitas por cidade; preservar em toda edição --><p id="aviso-cookies" style="margin-top:8px">Este site usa o Google Analytics, com cookies, para saber quantas pessoas o visitam, de que cidade e se usam o site como aplicativo. Não há publicidade. <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa esses dados</a>.</p><script>
+if (!window.naoContar && location.hostname === "andredpadua.github.io") {
   window.dataLayer = window.dataLayer || [];
   window.gtag = function(){ dataLayer.push(arguments); };
   gtag("js", new Date());
