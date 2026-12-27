@@ -1,6 +1,6 @@
 /* Botão "Compartilhar" em cada notícia e informação, e abertura do link compartilhado no ponto certo da página.
-   No site que tem página própria por notícia (data-paginas aponta a lista título -> endereço), o botão da notícia manda essa página; sem ela, vale o link com #.
-   O link tem a forma #aba/código. O código sai do endereço da fonte (notícias) ou do título (demais itens). Mesmo arquivo nos dois sites. */
+   No site que tem página própria por notícia (data-paginas aponta a lista título -> endereço), o botão da notícia manda essa página, e o das demais informações manda a página de noticias/topicos/, que leva a prévia dela (título, texto e imagem) e abre o item; sem lista, vale o link com #.
+   O link tem a forma #aba/código. O código sai do endereço da fonte (notícias) ou do título (demais itens). Mesmo arquivo em todos os sites. */
 (() => {
  const {site: SITE, paginas: LISTA} = document.currentScript.dataset, NOME = document.title.split(/ [·|–-] /)[0];
  const ICONE = `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19v-3a7 7 0 0 1 7-7h9M15.5 4.5 20 9l-4.5 4.5"/></svg>`;
@@ -9,7 +9,7 @@
  const texto = e => (e?.textContent || "").replace(/\s+/g, " ").trim();
  const corta = (s, n) => s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…" : s;
  const resumo = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
- let paginas = {}; if (LISTA) fetch(LISTA).then(r => r.ok ? r.json() : {}).then(p => { paginas = p; }).catch(() => {});
+ let paginas = {}, topicos = {}; if (LISTA) { const le = u => fetch(u).then(r => r.ok ? r.json() : {}).catch(() => ({})); le(LISTA).then(p => { paginas = p; }); le(LISTA.replace(/[^/]+$/, "topicos/$&")).then(p => { topicos = p; }); }
  const codNoticia = u => "n" + resumo(u);
 
  /* título, código e lugar do botão de cada tipo de item; null = item sem botão */
@@ -38,7 +38,7 @@
   }
   const dono = e.closest("[id]").id;
   if (e.matches(".kpi")) { const r = texto(e.querySelector("span")); return {aba, titulo: `${texto(e.querySelector("b"))} ${r}`, cod: "i" + resumo(dono + r), onde: e}; }
-  if (e.matches(".tl > li")) { const y = texto(e.querySelector(".y")); return {aba, titulo: corta(`${y}: ${texto(e.lastElementChild)}`, 200), cod: "i" + resumo(dono + y), onde: e.lastElementChild}; }
+  if (e.matches(".tl > li")) { const y = texto(e.querySelector(".y")), v = texto(e.querySelector(".v")), t = texto(e.lastElementChild); return {aba, titulo: corta(`${y}: ${v && t.startsWith(v) ? v + ". " + t.slice(v.length).trim() : t}`, 200), cod: "i" + resumo(dono + y), onde: e.lastElementChild}; }
   if (e.matches("li")) { const p = texto(e.querySelector("p")); return {aba, titulo: `${texto(e.querySelector(".d")?.firstChild)}: ${p}`, cod: "i" + resumo(dono + p), onde: e.lastElementChild}; }
   if (e.matches("tr")) { const t = texto(e.cells[0].querySelector("b") || e.cells[0]), s = texto(e.closest("section")?.querySelector("h2")); return {aba, titulo: s ? `${t} (${s})` : t, cod: "i" + resumo(dono + t), onde: e.lastElementChild}; }
   const h = e.querySelector("h3"); return h && {aba, titulo: texto(h), cod: "i" + resumo(dono + texto(h)), onde: e};
@@ -74,10 +74,21 @@
   });
   caixa.showModal();
  }
+ /* endereço que vai no compartilhamento */
+ function endereco(x) {
+  const T = SITE + "noticias/topicos/", pag = x.noticia && paginas[resumo(x.titulo)], item = x.aba + "/" + x.cod;
+  if (x.site) return SITE;
+  if (pag) return `${SITE}noticias/${pag}/`;
+  if (x.noticia && x.destino) return x.destino; /* Lupa: notícia que tem página no site da cidade */
+  if (x.fonte) { const g = topicos.ultimas && x.fonte.match(/^https:\/\/news\.google\.com\/rss\/articles\/([\w-]+)/); return g ? `${T}ultimas/#${g[1]}` : x.fonte; } /* o link do Google Notícias só mostra a marca do Google */
+  if (topicos[item]) return `${T}${item}/`;
+  if (x.destino) return x.destino;
+  return topicos[x.aba] ? `${T}${x.aba}/${x.cod ? "#" + x.cod : ""}` : SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
+ }
  document.addEventListener("click", async ev => {
   const x = ev.target.closest(".cc-bt, #lp-comp")?._item; if (!x) return;
   ev.preventDefault(); ev.stopPropagation(); /* o botão do vídeo fica dentro do link do vídeo */
-  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), pag = x.noticia && paginas[resumo(x.titulo)], u = x.site ? SITE : pag ? `${SITE}noticias/${pag}/` : x.destino || x.fonte || SITE + "#" + x.aba + (x.cod ? "/" + x.cod : "");
+  const t = corta(x.titulo, 200) + (x.fonte ? ` · visto no ${NOME}` : ""), u = endereco(x);
   if (navigator.share && matchMedia("(pointer: coarse)").matches) {
    try { await navigator.share({text: t, url: u}); return; } catch (e) { if (e.name === "AbortError") return; }
   }
