@@ -6324,7 +6324,7 @@
   "edicao": {
    "tag": "Contas da casa",
    "titulo": "Falta de água chega a Timóteo, Coronel Fabriciano e Patos de Minas no calor",
-   "resumo": "Em Timóteo, Alvorada, Novo Tempo, São Cristóvão e Vale Verde podem ter falhas neste domingo, e a Copasa prevê normalizar aos poucos durante a noite. Em Fabriciano, o vereador Reinaldo da Saúde denunciou a empresa ao Ministério Público por bairros que, segundo ele, passam mais de cinco dias sem água. Em Patos de Minas, o Procon acionou a Copasa após a falta em três bairros no sábado; a empresa fala em manutenção já concluída. Para reclamar: 0800 0300 115 ou WhatsApp (31) 99770-7000.",
+   "resumo": "Em Timóteo, Alvorada, Novo Tempo, São Cristóvão e Vale Verde têm reparos de vazamento, e a Copasa prevê a volta gradual da água na noite deste domingo. Também há equipes em Ipatinga e Santana do Paraíso. Em Fabriciano, o vereador Reinaldo da Saúde denunciou a empresa ao Ministério Público por bairros que, segundo ele, passam mais de cinco dias sem água. Em Patos de Minas, o Procon acionou a Copasa após a falta em três bairros no sábado; a empresa fala em manutenção já concluída. Para reclamar: 0800 0300 115 ou WhatsApp (31) 99770-7000.",
    "angulo": "A Copasa diz operar na capacidade máxima e aponta o consumo no calor; vereador e Procon cobram explicações sobre as interrupções.",
    "fonte": "Jornal Bairros Net, Rádio Educadora, Correio Regional e Copasa",
    "url": "https://www.jornalbairrosnet.com.br/2026/destaques/mais-uma-vez-bairros-de-timoteo-ficam-sem-agua-moradores-cobram-medidas-efetivas-contra-a-copasa/",
@@ -6342,7 +6342,7 @@
   "edicao": {
    "tag": "Política de segurança",
    "titulo": "Carretas grandes ficam fora das rodovias em horários do Ano-Novo; veja quais",
-   "resumo": "A restrição vale neste domingo, 27, das 16h às 22h; na quinta, 31, das 16h às 22h; na sexta, 1º de janeiro, das 6h às 12h; e no domingo, 3, das 16h às 22h. Atinge rodovias federais e estaduais de pista simples e trechos duplicados da MG-010, da MGC-135 e da MG-050. É proibido circular com mais de 2,60 m de largura, 4,40 m de altura, 19,80 m de comprimento ou 58,5 toneladas, mesmo com autorização especial. O veículo pode ser multado e retido.",
+   "resumo": "A restrição deste domingo termina às 22h. Ela volta na quinta, 31, das 16h às 22h; na sexta, 1º de janeiro, das 6h às 12h; e no domingo, 3, das 16h às 22h. Atinge rodovias federais e estaduais de pista simples e trechos duplicados da MG-010, da MGC-135 e da MG-050. É proibido circular com mais de 2,60 m de largura, 4,40 m de altura, 19,80 m de comprimento ou 58,5 toneladas, mesmo com autorização especial. O veículo pode ser multado e retido.",
    "angulo": "A medida alivia a estrada nas horas de maior movimento; quem transporta carga precisa refazer a escala.",
    "fonte": "Correio Regional, com PRF e DER-MG",
    "url": "https://correioregional.net/2026/12/25/prf-e-der-mg-restringem-carretas-e-bitrens-nas-rodovias-de-minas-no-fim-de-ano/",
@@ -6443,5 +6443,41 @@
   "edicao_de": "2026-12-27",
   "fatos": [],
   "previa": "1-1sqb2vg"
+ },
+ {
+  "endereco": "copasa-poe-57-caminhoes-pipa-na-grande-bh-e-diz-operar",
+  "publicada": "2026-12-27",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Copasa põe 57 caminhões-pipa na Grande BH e diz operar na capacidade máxima",
+   "resumo": "Nove deles estão em Ribeirão das Neves. A empresa afirma oferecer quase 5% mais água tratada que há um ano e pede que quem já tem água adie usos não essenciais. Em Betim, moradores dos bairros Guanabara e Kennedy relataram falta desde quarta-feira, 23; em Santa Luzia, um morador contou oito dias sem água. A Copasa não deu prazo para normalizar nos dois casos.",
+   "angulo": "A Copasa atribui as falhas ao consumo alto e simultâneo no calor; moradores cobram uma data para a volta da água.",
+   "fonte": "Copasa, Real Publicação e Piranot",
+   "url": "https://news.copasa.com.br/copasa-opera-com-oferta-quase-5-maior-de-agua-tratada-na-rmbh-e-intensifica-acoes-de-abastecimento/",
+   "img": "https://news.copasa.com.br/wp-content/uploads/2026/12/2026_12_04_Integracao.jpg",
+   "credito": "",
+   "data": "2026-12-27"
+  },
+  "edicao_de": "2026-12-27",
+  "fatos": [],
+  "previa": "1-fpwsza"
+ },
+ {
+  "endereco": "quatro-homens-morrem-afogados-em-rios-e-lagos-de-minas-no-fim",
+  "publicada": "2026-12-27",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Quatro homens morrem afogados em rios e lagos de Minas no fim de semana; um está desaparecido",
+   "resumo": "As mortes foram no Rio Abaeté, em Varjão de Minas; no Ribeirão Santo Antônio, em Patrocínio; na Represa do João Dias, em Itamogi; e no Lago dos Ipês, em Campos Gerais. As vítimas tinham de 19 a 59 anos. Em Varjão, o homem de 42 anos entrou no rio para ajudar quem tentava salvar duas crianças. Em Araguari, os bombeiros procuram um homem de 61 anos que nadou atrás do barco. Emergência: 193.",
+   "angulo": "O calor leva mais gente a rios e represas da zona rural, longe das equipes de resgate.",
+   "fonte": "Estado de Minas e O Tempo, com os Bombeiros",
+   "url": "https://www.em.com.br/gerais/2026/12/7560061-minas-registra-ao-menos-quatro-afogamentos-tres-corpos-foram-encontrados.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/27/1000x1000/1_whatsapp-image-2026-12-27-at-15-39-44-68507552.jpeg",
+   "credito": "CBMMG",
+   "data": "2026-12-27"
+  },
+  "edicao_de": "2026-12-27",
+  "fatos": [],
+  "previa": "1-1l06dxb"
  }
 ]
