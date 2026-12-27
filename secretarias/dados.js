@@ -6,7 +6,7 @@
    orc: orçamento da pasta; gasto: principais destinos; ativos: servidores na ativa; orgaos: [nome, o que faz, orçamento ou null];
    numeros: [valor, o que é]; busca: assunto que abre na Lupa. */
 const SECRETARIAS_MG = {
- atualizado: "2026-12-22",
+ atualizado: "2026-12-23",
  lista: [
   {k: "agricultura", sigla: "Seapa", nome: "Agricultura, Pecuária e Abastecimento", pasta: /^agricultura/i, busca: "agricultura",
    oque: "Cuida da política agrícola do estado: apoio ao produtor, agricultura familiar, estradas rurais, irrigação, sanidade de rebanhos e lavouras e título de terra rural.",
@@ -23,7 +23,7 @@ const SECRETARIAS_MG = {
    faz: ["Coordenar o alinhamento das secretarias com o plano de governo", "Avaliar documentos, pronunciamentos e despachos do governador", "Coordenar a redução de burocracia nas normas do estado", "Tramitar os processos que só o governador decide"],
    nota: "Trocou de função com a Secretaria-Geral em março de 2026: a relação com Brasília saiu daqui.",
    atual: ["Marcel Beghini", "No cargo desde abril de 2026; antes, chefiava a Secretaria-Geral", "https://www.otempo.com.br/politica/2026/4/1/mateus-simoes-faz-inversao-em-alto-escalao-do-governo-de-minas"],
-   novo: {nome: "Thiago Toscano", st: "cotado", bio: "Economista, ex-presidente da Codemig e da Codemge. Foi anunciado em outubro para o Desenvolvimento Econômico e deve mudar de pasta.", fonte: "O Fator", url: "https://ofator.com.br/informacao/cleitinho-vai-nomear-thiago-toscano-na-casa-civil/"},
+   novo: {nome: "Cássio Soares", st: "cotado", bio: "Deputado estadual pelo PSD. Entrou no lugar de Thiago Toscano, que deve comandar uma pasta de finanças.", fonte: "O Fator", url: "https://ofator.com.br/informacao/nova-mudanca-cleitinho-poe-cassio-soares-na-casa-civil-e-thiago-toscano-em-pasta-de-financas/"},
    orc: 10089156, ativos: 26, gasto: [["Salários e encargos", 7525257], ["Assessoria e gestão", 2563899]],
    orgaos: [], numeros: [], onde: "Edifício Tiradentes, 4º andar", fone: "", site: "https://www.casacivil.mg.gov.br", pagina: "secretaria-de-estado-de-casa-civil-scc"},
   {k: "comunicacao", sigla: "Secom", nome: "Comunicação Social", pasta: /^comunicação/i, busca: "\"Secretaria de Comunicação\"",
@@ -174,7 +174,8 @@ const SECRETARIAS_MG = {
  planos: [
   ["Reforma administrativa", "O novo desenho das secretarias precisa passar pela Assembleia. Até lá, vale a estrutura atual.", "19/12/2026", "Estado de Minas", "https://www.em.com.br/colunistas/bertha-maakaroun/2026/12/7557142-governo-quase-fechado-o-mapa-do-secretariado.html"],
   ["Cultura separada do turismo", "Cada área ganharia comando próprio. O turismo pode virar secretaria ou uma agência, nos moldes da Embratur.", "11/12/2026", "Estado de Minas", "https://www.em.com.br/politica/2026/12/7553416-cleitinho-confirma-nomeacoes-para-cultura-e-turismo-em-minas.html"],
-  ["Relações Institucionais", "Nova pasta que assumiria parte da articulação política hoje na Secretaria de Governo. O deputado Cássio Soares (PSD) foi convidado.", "19/12/2026", "Estado de Minas", "https://www.em.com.br/colunistas/bertha-maakaroun/2026/12/7557142-governo-quase-fechado-o-mapa-do-secretariado.html"],
+  ["Pasta de finanças", "Thiago Toscano deve comandar uma secretaria a ser criada ou rebatizada, com parte das atribuições do Desenvolvimento Econômico. Um dos nomes cogitados é Economia e Governança.", "23/12/2026", "O Fator", "https://ofator.com.br/informacao/nova-mudanca-cleitinho-poe-cassio-soares-na-casa-civil-e-thiago-toscano-em-pasta-de-financas/"],
+  ["Relações Institucionais", "Nova pasta que assumiria parte da articulação política hoje na Secretaria de Governo. O deputado Cássio Soares (PSD) foi convidado, mas agora deve ir para a Casa Civil.", "19/12/2026", "Estado de Minas", "https://www.em.com.br/colunistas/bertha-maakaroun/2026/12/7557142-governo-quase-fechado-o-mapa-do-secretariado.html"],
   ["Esportes de volta", "Sérgio Santos Rodrigues foi anunciado, mas a recriação da secretaria enfrenta resistência na Assembleia. Hoje o esporte fica no Desenvolvimento Social.", "19/12/2026", "Estado de Minas", "https://www.em.com.br/colunistas/bertha-maakaroun/2026/12/7557142-governo-quase-fechado-o-mapa-do-secretariado.html"],
   ["Anticorrupção", "Cleitinho anunciou uma secretaria e convidou o irmão, Gleidson Azevedo, que recusou para assumir o mandato de deputado federal. Em 18/12, o vice eleito disse que o plano é fortalecer a Controladoria-Geral, sem criar uma pasta.", "18/12/2026", "O Tempo", "https://www.otempo.com.br/politica/2026/12/18/o-que-o-vice-de-cleitinho-planeja-para-os-100-primeiros-dias-de-governo-em-minas"],
   ["Comunicação sem secretaria", "A pasta deve ser suspensa no início do governo. Não está definido quem cuidará da publicidade e da imprensa.", "21/12/2026", "Estado de Minas", "https://www.em.com.br/politica/2026/12/7557774-sem-secom-cleitinho-preve-mudancas-na-comunicacao-do-governo-de-minas.html"]
