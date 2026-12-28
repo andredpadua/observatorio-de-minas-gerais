@@ -334,12 +334,15 @@ def federais():
             n_aut[r["idProposicao"]] += 1
             if r["idDeputadoAutor"] and int(r["idDeputadoAutor"]) in eleitos: autores[r["idProposicao"]].append((int(r["idDeputadoAutor"]), r["ordemAssinatura"]))
     projetos = collections.defaultdict(list); vistos = set()
+    # A Câmara às vezes troca o despacho e o número da lei some: nesse caso, vale o que já estava gravado.
+    antes = AQUI / "busca-federais.json"
+    leis = {x[6].split("=")[-1]: x[3] for x in json.loads(antes.read_text(encoding="utf-8")) if x[3].startswith("Virou lei (")} if antes.exists() else {}
     for a in ANOS:
         for r in ler("proposicoes", a):
             if r["id"] not in autores or r["id"] in vistos or r["siglaTipo"] not in ("PL", "PLP", "PEC") or r["dataApresentacao"] < INICIO: continue
             vistos.add(r["id"]); s, desp = r["ultimoStatus_descricaoSituacao"], r["ultimoStatus_despacho"]
             m = re.search(r"Lei (?:Ordinária|Complementar) (?:n[º°] )?([\d.]+)/(\d{4})", desp)
-            if s.startswith("Transformad"): sit, st = "lei", "Virou lei" + (f" ({milhar(m[1].replace('.', ''))}/{m[2]})" if m else "")
+            if s.startswith("Transformad"): sit, st = "lei", f"Virou lei ({milhar(m[1].replace('.', ''))}/{m[2]})" if m else leis.get(r["id"], "Virou lei")
             elif re.match(r"(Arquivad|Retirad|Devolvid|Vetado totalmente|Perdeu)", s): sit, st = "fora", s
             elif s.startswith("Tramitando em Conjunto"): sit, st = "and", "Tramita junto com projeto parecido"
             else: sit, st = "and", s or "Em tramitação"
