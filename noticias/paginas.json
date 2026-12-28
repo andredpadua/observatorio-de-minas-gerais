@@ -6503,10 +6503,10 @@
   "publicada": "2026-12-28",
   "edicao": {
    "tag": "Equipe",
-   "titulo": "Cleitinho convida Kim Kataguiri para a Controladoria-Geral, diz coluna",
-   "resumo": "O deputado federal, reeleito por São Paulo pelo partido Missão, poderia indicar outro nome se não aceitar. A coluna de Orion Teixeira não informa a resposta dele. A Controladoria seria o último posto do secretariado ainda aberto. Letícia Gamboge, chefe da Polícia Civil, é cotada para a Ouvidoria-Geral.",
+   "titulo": "Cleitinho convida Kim Kataguiri para a Controladoria-Geral, dizem colunas; deputado não confirma",
+   "resumo": "O deputado federal, reeleito por São Paulo pelo partido Missão, poderia indicar outro nome se não aceitar. Segundo a coluna de Andreza Matais, no Metrópoles, ele ainda não decidiu; procurado, não confirmou o convite e preferiu não comentar. A Controladoria cuida da fiscalização interna do governo.",
    "angulo": "O convite não teve anúncio oficial, e o cargo é o que fiscaliza o próprio governo.",
-   "fonte": "Estado de Minas (coluna de Orion Teixeira)",
+   "fonte": "Estado de Minas (coluna de Orion Teixeira) e Metrópoles (coluna de Andreza Matais)",
    "url": "https://www.em.com.br/colunistas/orion-teixeira/2026/12/7560139-cleitinho-convida-ate-kim-kataguiri-para-seu-governo.html",
    "img": "https://midias.em.com.br/_midias/jpg/2026/12/27/1000x1000/1_cleitinho-governo-68509450.jpg",
    "credito": "Alexandre Guzanshe/EM/D.A Press",
@@ -6514,7 +6514,7 @@
   },
   "edicao_de": "2026-12-28",
   "fatos": [],
-  "previa": "1-wwafeh"
+  "previa": "1-1urpre4"
  },
  {
   "endereco": "acordo-de-brumadinho-rende-r-3-92-bilhoes-e-reforca-rodoanel",
@@ -7138,5 +7138,149 @@
   "edicao_de": "2026-12-28",
   "fatos": [],
   "previa": "1-940uyb"
+ },
+ {
+  "endereco": "cleitinho-quer-dividir-a-secretaria-de-justica-e-seguranca",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Anúncios",
+   "titulo": "Cleitinho quer dividir a Secretaria de Justiça e Segurança Pública em duas",
+   "resumo": "A Segurança ficaria com o coronel da reserva Emerson Rocha de Azevedo, já anunciado para a pasta atual. A Justiça, que cuidaria dos presídios, tem como mais cotado o advogado eleitoral Raimundo Candido Neto. Segundo a Rede 98, a ideia surgiu depois da visita do governador eleito à Apac de Divinópolis, no início de dezembro. Não há data para o anúncio.",
+   "angulo": "A divisão dá peso próprio ao sistema prisional, mas cria mais um cargo de primeiro escalão num estado com rombo previsto para 2027.",
+   "fonte": "Rede 98",
+   "url": "https://rede98.com.br/98/cleitinho-quer-desmembrar-secretaria-de-seguranca-publica/",
+   "img": "https://98site-assets.s3.amazonaws.com/wp-content/uploads/2026/12/28161441/cotadosSEJUSP.jpeg",
+   "credito": "Divulgação",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-aosryc"
+ },
+ {
+  "endereco": "tribunal-libera-analise-de-licencas-do-rodoanel-por-trechos",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Onde é aplicado",
+   "titulo": "Tribunal libera análise de licenças do Rodoanel por trechos e mantém consulta a comunidades",
+   "resumo": "O presidente do TRF-6, Ricardo Machado Rabelo, suspendeu em parte a decisão que travava as licenças até o fim das consultas a povos tradicionais. O órgão ambiental pode analisar trechos das alças Norte e Oeste, se não prejudicarem comunidades ainda não ouvidas. A decisão não autoriza o início das obras. Há audiência de conciliação em 12 de janeiro, às 14h30.",
+   "angulo": "O estado diz que esperar todos os prazos empurraria a obra para o fim de 2027; as comunidades mantêm o direito de ser consultadas, e o próximo governo assume a negociação.",
+   "fonte": "O Fator e Rede 98",
+   "url": "https://ofator.com.br/informacao/trf-6-derruba-trava-geral-a-licencas-do-rodoanel-mas-mantem-consulta-a-comunidades-tradicionais",
+   "img": "https://ofator.com.br/wp-content/uploads/2025/10/WhatsApp-Image-2025-10-08-at-13.52.49.jpeg",
+   "credito": "Reprodução",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-sjjm8g"
+ },
+ {
+  "endereco": "nova-lima-abre-licitacao-de-r-296-2-milhoes-para-avenida",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Cidades",
+   "titulo": "Nova Lima abre licitação de R$ 296,2 milhões para avenida na divisa com BH",
+   "resumo": "A via terá 3,7 km, da BR-356 ao Jardim da Torre, com viadutos e um túnel de 40 metros. A disputa está marcada para 25 de fevereiro, e a obra deve durar 24 meses depois da ordem de serviço. O trecho recebe cerca de 15 mil veículos por dia, e a travessia chega a duas horas no pico.",
+   "angulo": "A obra promete aliviar um gargalo entre as duas cidades; a reportagem não diz de onde sai o dinheiro, e a parte em BH depende de acordo e licenças.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/nova-lima-abre-licitacao-de-r-296-milhoes-para-avenida-que-promete-aliviar-o-transito-na-divisa-com-bh",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/06/baixados-5.jpg",
+   "credito": "Parque da Linha Férrea/Divulgação",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-10adiis"
+ },
+ {
+  "endereco": "simoes-diz-que-vai-sancionar-a-tarifa-zero-aos-domingos-na-grande",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Simões diz que vai sancionar a tarifa zero aos domingos na Grande BH antes de sair",
+   "resumo": "O governador afirmou ao Diário do Comércio que assina a lei nos próximos dias. Ela prevê ônibus metropolitano de graça aos domingos e feriados na Grande BH e no Vale do Aço, e passe livre para estudantes. Linhas municipais ficam de fora. A lei não tem data para começar nem verba no orçamento de 2027.",
+   "angulo": "Quem sai assina e quem entra paga: o vice eleito, Luís Eduardo Falcão, diz que falta dinheiro e que o novo governo vai avaliar o impacto.",
+   "fonte": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/politica/mateus-simoes-sanciona-tarifa-zero/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2024/07/move-onibus-metropolitano.jpg",
+   "credito": "Diário do Comércio/Arquivo/Alessandro Carvalho",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-1j5vt01"
+ },
+ {
+  "endereco": "divinopolis-e-patos-de-minas-ficam-fora-do-aumento",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Divinópolis e Patos de Minas ficam fora do aumento de 7,74% da Copasa em janeiro",
+   "resumo": "Nas duas cidades, quem define a tarifa é outra agência, a Arismig, e não a Arsae. Em Patos de Minas, o reajuste é esperado para o segundo semestre de 2027. Em Divinópolis, deve sair ao longo do ano, ainda sem data nem percentual.",
+   "angulo": "A conta não sobe agora, mas o reajuste foi adiado, não cancelado.",
+   "fonte": "Portal G37 e Patos Hoje",
+   "url": "https://portalg37.com.br/divinopolis/divinopolis-nao-tera-aumento-de-774-na-conta-de-agua-e-esgoto-da-copasa-em-janeiro-de-2027/",
+   "img": "https://portalg37.com.br/wp-content/uploads/2026/12/mao-enchendo-um-copo-de-vidro-com-agua-da-torneira.jpg",
+   "credito": "",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-r2t8cg"
+ },
+ {
+  "endereco": "barao-de-cocais-cobra-a-copasa-que-promete-dois-pocos-e-rede-nova",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Barão de Cocais cobra a Copasa, que promete dois poços e rede nova",
+   "resumo": "A água produzida por mês na cidade caiu cerca de 13% de junho a outubro, segundo a empresa, que culpa a vazão menor dos poços e paradas para limpeza. Em reunião nesta segunda-feira, em BH, ela prometeu perfurar dois poços, recuperar um reservatório e instalar três bombas. A nova adutora só começa no segundo semestre de 2027.",
+   "angulo": "Prefeito e vereadores querem solução rápida; as obras maiores ficam para depois do verão, e as bombas dependem da Cemig.",
+   "fonte": "DeFato Online",
+   "url": "https://defatoonline.com.br/prefeitura-de-barao-de-cocais-cobra-copasa-por-solucoes-para-falta-de-agua/",
+   "img": "https://cdn.defatoonline.com.br/wp-content/uploads/2026/12/IMG_4363.JPG-1200x900.jpeg",
+   "credito": "Divulgação",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-1w54ich"
+ },
+ {
+  "endereco": "fernao-dias-tem-obras-e-faixas-interditadas-ate-quarta-feira-30",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Fernão Dias tem obras e faixas interditadas até quarta-feira, 30",
+   "resumo": "O serviço no asfalto vai de Contagem a Extrema, nos dois sentidos, de dia e à noite, e passa pela região de Lavras. No Sul de Minas, as frentes maiores ficam entre Pouso Alegre, Cambuí e Itapeva. A concessionária não prevê fechar a rodovia por inteiro. Informações: 0800 283 0381.",
+   "angulo": "A obra termina na véspera do feriado de Ano-Novo; quem viaja antes disso pode pegar retenção.",
+   "fonte": "Lavras 24 Horas, com a Motiva Minas-SP",
+   "url": "https://lavras24horas.com.br/portal/fernao-dias-tera-obras-e-interdicoes-pontuais-ate-quarta-feira-antes-do-feriado-de-ano-novo/",
+   "img": "https://lavras24horas.com.br/media/uploads/acervo/92/921303aac933c3d42bcb29cb8c5e4c62402073eaa938f25d962f57ddf253ce8a-share-4x5.jpg",
+   "credito": "Reprodução/Motiva Minas-SP",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-isx7jg"
+ },
+ {
+  "endereco": "tce-suspende-licenca-de-mina-de-manganes-perto-da-serra-do-cipo",
+  "publicada": "2026-12-28",
+  "edicao": {
+   "tag": "Política e regulação",
+   "titulo": "TCE suspende licença de mina de manganês perto da Serra do Cipó",
+   "resumo": "O presidente do Tribunal de Contas, Durval Ângelo, parou a licença da WL Mineração em Santana de Pirapama e o corte de cerca de oito hectares de mata. A decisão aponta possível omissão de uma área de proteção ambiental: 17% da área afetada ficaria dentro dela. O pedido é da deputada Beatriz Cerqueira (PT). A Justiça Federal e a estadual também barraram o projeto, com multas de R$ 50 mil por dia.",
+   "angulo": "A Feam, que deu a licença, sustenta que a mina está fora de unidade de conservação; ela e a empresa não foram ouvidas antes, e o caso vai ao plenário do tribunal depois do recesso.",
+   "fonte": "O Fator e Sete Dias",
+   "url": "https://ofator.com.br/informacao/tce-suspende-licenca-de-mineradora-de-manganes-no-entorno-da-serra-do-cipo/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/tce-fachada.jpg",
+   "credito": "Alda Clara/TCE-MG",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-28",
+  "fatos": [],
+  "previa": "1-1pyznp9"
  }
 ]
