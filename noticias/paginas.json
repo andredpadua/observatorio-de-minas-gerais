@@ -8243,9 +8243,9 @@
   "edicao": {
    "tag": "Política de segurança",
    "titulo": "Virada do ano será quente e seca em BH; chuva volta entre 2 e 3 de janeiro",
-   "resumo": "A previsão é de 33 °C nesta quarta e 35 °C na quinta e na sexta. O alerta vermelho do Inmet vence às 23h59 de hoje e pega 787 cidades mineiras; o Estado de Minas fala em todas as 853. A Defesa Civil de BH estendeu o aviso de calor até sábado, 2. A chuva pode voltar forte.",
+   "resumo": "A previsão é de 33 °C nesta quarta e 35 °C na quinta e na sexta. O alerta vermelho do Inmet vence às 23h59 de hoje, e a Defesa Civil de BH estendeu o aviso de calor até sábado, 2. No Sul de Minas e na Zona da Mata, a Climatempo prevê pancadas já na tarde e na noite de sexta, 1º.",
    "angulo": "Depois do calor e da falta de água, as cidades entram no período de maior risco de enchente.",
-   "fonte": "Estado de Minas",
+   "fonte": "Estado de Minas e Onda Sul",
    "url": "https://www.em.com.br/gerais/2026/12/7561141-ferias-em-clima-de-fervura.html",
    "img": "https://midias.em.com.br/_midias/jpg/2026/12/29/1000x1000/1_wge42401-68522156.jpg",
    "credito": "Leandro Couri/EM/D.A Press",
@@ -8324,5 +8324,397 @@
   "edicao_de": "2026-12-30",
   "fatos": [],
   "previa": "1-t2r9oe"
+ },
+ {
+  "endereco": "cleitinho-aciona-o-tcu-contra-o-auxilio-moradia-maior",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Atos e decisões",
+   "titulo": "Cleitinho aciona o TCU contra o auxílio-moradia maior dos senadores",
+   "resumo": "São duas representações ao Tribunal de Contas da União, com pedido de suspensão imediata. Uma trata do limite do auxílio-moradia, que iria de cerca de R$ 5,5 mil para R$ 10,4 mil em fevereiro. A outra questiona o auxílio-mudança pago a parlamentares reeleitos.",
+   "angulo": "O Senado apresenta o reajuste como correção da inflação desde 2015. Cleitinho, que deixa a Casa para governar Minas, cobra os cálculos e a prova das despesas.",
+   "fonte": "Rede 98",
+   "url": "https://rede98.com.br/noticias/politica/cleitinho-aciona-tcu-contra-aumento-de-auxilio-moradia-a-senadores/",
+   "img": "https://98site-assets.s3.amazonaws.com/wp-content/uploads/2026/12/30074337/cleitinho-auxilio-moradia.jpg",
+   "credito": "Waldemir Barreto/Agência Senado",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-y5ksp"
+ },
+ {
+  "endereco": "plano-do-novo-governo-preve-r-15-bilhoes-em-agua-e-esgoto",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Anúncios",
+   "titulo": "Plano do novo governo prevê R$ 15 bilhões em água e esgoto para 425 cidades",
+   "resumo": "Os três programas atendem cidades sem concessão da Copasa ou com áreas rurais fora do contrato. A bacia do Rio Doce fica com R$ 7,54 bilhões do acordo de Mariana. A meta para 2033 é levar água tratada a 99% da população e tratar 90% do esgoto.",
+   "angulo": "Na bacia do Rio Doce, só 14% da população tem o esgoto tratado. Os projetos ainda passam por consulta pública e licitação, com apoio do Banco Mundial.",
+   "fonte": "Rede 98",
+   "url": "https://rede98.com.br/98/qual-e-o-plano-de-cleitinho-para-ampliar-o-acesso-ao-saneamento/",
+   "img": "https://98site-assets.s3.amazonaws.com/wp-content/uploads/2026/03/17191942/copasa-projeto.jpg",
+   "credito": "Divulgação/Copasa",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1xbxdb1"
+ },
+ {
+  "endereco": "lei-permite-que-o-estado-pague-subsidio-ao-transporte-publico",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Orçamento",
+   "titulo": "Lei permite que o estado pague subsídio ao transporte público",
+   "resumo": "Mateus Simões sancionou a política estadual de subsídios, que autoriza repasses às empresas para cobrir a receita perdida com passagens. A lei não obriga o estado a gastar nem baixa a tarifa agora. Os valores terão de estar no orçamento e ser divulgados.",
+   "angulo": "Defensores veem o primeiro passo para a tarifa zero; a decisão de colocar dinheiro fica para o governo Cleitinho. O projeto da tarifa zero aos domingos na Grande BH ainda aguarda sanção.",
+   "fonte": "O Tempo e Rede 98",
+   "url": "https://www.otempo.com.br/politica/2026/12/30/governador-sanciona-lei-que-abre-caminho-para-financiar-tarifa-zero-em-minas-gerais",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/cidades/2026/12/cidades-greve-de--nibus-bh-nesta-sexta--1796995110.jpeg",
+   "credito": "Alex de Jesus/O Tempo",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-16czn6w"
+ },
+ {
+  "endereco": "prefeituras-de-minas-recebem-r-708-6-milhoes-na-ultima-parcela",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Cidades",
+   "titulo": "Prefeituras de Minas recebem R$ 708,6 milhões na última parcela do FPM",
+   "resumo": "O dinheiro do Fundo de Participação dos Municípios cai hoje para as 853 cidades, já sem a parte do Fundeb e do Pasep. No país, a parcela é 6,72% menor que a de dezembro de 2025, ou 10,72% com a inflação. A causa principal foi a queda do Imposto de Renda das empresas.",
+   "angulo": "A perda pesa mais nas cidades pequenas, que dependem do fundo para fechar as contas do ano.",
+   "fonte": "Diário do Comércio, com dados da CNM",
+   "url": "https://diariodocomercio.com.br/economia/fpm-municipios-minas-gerais/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/11/Santa-Rita-do-Sapucai-1200x628-1.jpg",
+   "credito": "Reprodução/Adobe Stock",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1pg65db"
+ },
+ {
+  "endereco": "bh-rejeita-nove-recursos-e-mantem-licitacao-do-lixo",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Onde é aplicado",
+   "titulo": "BH rejeita nove recursos e mantém licitação do lixo de R$ 485,4 milhões",
+   "resumo": "As propostas podem ser entregues até as 14h de 5 de janeiro, para três lotes e dois anos de contrato. Empresas dizem que a exigência de experiência com caminhões a gás reduz a disputa. Uma delas calcula R$ 46,3 milhões a mais de custo com a jornada de 42 horas.",
+   "angulo": "A Prefeitura afirma que a operação a gás exige estrutura própria e que as empresas podem formar consórcios. Com prorrogações, o contrato pode chegar a dez anos.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/pbh-rejeita-nove-recursos-e-deve-reduzir-disputa-pela-licitacao-de-r-485-milhoes-da-coleta-de-lixo/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/slu-conteiner-e1798646609620.jpg",
+   "credito": "Júnia Garrido/PBH",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-aob4xb"
+ },
+ {
+  "endereco": "santa-luzia-vai-ao-ministerio-publico-contra-a-copasa-apos-oito",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Santa Luzia vai ao Ministério Público contra a Copasa após oito dias sem água",
+   "resumo": "A representação foi protocolada na segunda-feira, e a Prefeitura também notificou a agência reguladora. Na terça, moradores protestaram em Esmeraldas, Juatuba e Mateus Leme, onde há bairros sem água há até duas semanas. A Copasa diz que produz no limite e que a água demora a chegar às partes altas.",
+   "angulo": "A empresa aponta o calor e o consumo; as prefeituras cobram prazo e investimento na rede.",
+   "fonte": "BH 24 Horas",
+   "url": "https://bh24horas.com.br/grande-bh/apos-falta-dagua-por-mais-de-8-dias-prefeitura-de-santa-luzia-aciona-copasa-no-mp/",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-jbkex0"
+ },
+ {
+  "endereco": "procon-multa-a-copasa-em-r-2-94-milhoes-por-falta-de-agua",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Procon multa a Copasa em R$ 2,94 milhões por falta de água em Patos de Minas",
+   "resumo": "Mais de 20 bairros ficaram dias sem água em novembro, em uma parada prevista para seis horas. Para o Procon, a empresa não avisou direito os moradores nem ofereceu alternativa. A Copasa tem 15 dias para pagar ou recorrer.",
+   "angulo": "A multa ainda pode mudar no recurso. A empresa diz que vai apresentar esclarecimentos técnicos e jurídicos no processo.",
+   "fonte": "Patos Hoje",
+   "url": "https://patoshoje.com.br/noticias/copasa-e-multada-em-r-294-milhoes-por-deixar-mais-de-20-bairros-sem-agua-em-patos-de-minas-98969.html",
+   "img": "https://patoshoje.com.br/media/cache/ab/9c/ab9c7529a194987f75258a9d252b0b8a.jpg",
+   "credito": "",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-177nvu9"
+ },
+ {
+  "endereco": "pessoas-com-doenca-rara-terao-isencao-de-ipva-em-minas-a-partir",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Impostos",
+   "titulo": "Pessoas com doença rara terão isenção de IPVA em Minas a partir do fim de junho",
+   "resumo": "A lei foi sancionada, mas só produz efeito 180 dias depois da publicação. O carro, novo ou usado, pode estar no nome do representante legal. Documentos e condições ainda dependem de regulamento.",
+   "angulo": "Não está definido se quem pagar o IPVA de 2027 terá o dinheiro de volta. Os vencimentos começam em fevereiro.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2026/12/30/ipva-em-mg-pessoa-com-doenca-rara-entra-na-isencao-mas-beneficio-so-vale-daqui-a-180-dias",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/cidades/2026/5/18/cidades-ipva-minas_gerais-carro-1779130999.jpg",
+   "credito": "Cristiano Machado/Divulgação",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-yiw6v5"
+ },
+ {
+  "endereco": "ano-novo-em-bh-sem-coleta-de-lixo-na-sexta-e-postos-de-saude",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Ano-Novo em BH: sem coleta de lixo na sexta e postos de saúde fechados até domingo",
+   "resumo": "Os centros de saúde abrem na quinta, 31, das 7h às 12h, e param de 1º a 3 de janeiro. As UPAs funcionam 24 horas. Os ônibus seguem o quadro de feriado na quinta e na sexta. A coleta é normal na quinta e no sábado.",
+   "angulo": "Com o calor forte, as UPAs ficam como porta de entrada para quem passar mal no feriado.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2026/12/30/ano-novo-em-bh-e-minas-veja-o-que-abre-e-fecha-no-feriado-de-1-de-janeiro",
+   "img": "https://www.otempo.com.br/content/dam/otempo/imagens-polopoly/editorias/especiais/bh-do-futuro/olhar-para-o-centro/2023/12/12/especiais-bh-126-anos-moradia-no-centro-projeto-centro-de-todo-mundo-bh-novos-negocios-1714725634.jpg",
+   "credito": "Fred Magno/O Tempo",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-108ju7d"
+ },
+ {
+  "endereco": "copasa-tera-de-devolver-r-52-5-mil-a-1-777-clientes-de-muzambinho",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Copasa terá de devolver R$ 52,5 mil a 1.777 clientes de Muzambinho",
+   "resumo": "A agência reguladora negou o recurso da empresa e manteve a devolução em dobro, por erros nas contas de 2025. A fiscalização, pedida pela Câmara, apontou uso excessivo da cobrança por média. O cliente escolhe entre desconto na conta e depósito.",
+   "angulo": "O caso saiu de um pedido de vereadores e se soma à devolução de R$ 4,84 milhões determinada neste mês no estado. O prazo de pagamento não foi informado.",
+   "fonte": "Onda Sul",
+   "url": "https://www.portalondasul.com.br/copasa-tera-que-corrigir-cobrancas-e-devolver-valores-apos-fiscalizacao-em-cidade-da-regiao/",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1k9e78p"
+ },
+ {
+  "endereco": "estado-autoriza-mais-228-vagas-no-concurso-da-secretaria-de-saude",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Servidores e serviços",
+   "titulo": "Estado autoriza mais 228 vagas no concurso da Secretaria de Saúde",
+   "resumo": "O total sobe de 380 para 608, todas para especialista em políticas e gestão da saúde. As nomeações serão graduais, conforme acabarem os contratos temporários. O concurso vale por um ano e pode ser prorrogado uma vez.",
+   "angulo": "A autorização sai a uma semana da troca de governo, e o ritmo das nomeações ficará com a gestão Cleitinho.",
+   "fonte": "Secretaria de Estado de Saúde",
+   "url": "https://www.saude.mg.gov.br/noticias/governo-de-minas-autoriza-provimento-de-mais-228-vagas-no-concurso-publico-da-secretaria-de-saude/",
+   "img": "https://blobstorage.saude.mg.gov.br/ses-mg-wp/2026/12/GIL_Agencia-Minas.jpeg",
+   "credito": "",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1xzyx27"
+ },
+ {
+  "endereco": "deputada-estadual-denuncia-ameacas-de-morte-e-racismo-recebidos",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Deputada estadual denuncia ameaças de morte e racismo recebidos por e-mail",
+   "resumo": "Andréia de Jesus (PT) recebeu duas mensagens na madrugada de segunda-feira, com ameaças e ofensas racistas. Ela registrou o caso na Polícia Legislativa e cobra a identificação dos autores.",
+   "angulo": "A deputada liga os ataques ao racismo e à atuação política dela. A autoria ainda não é conhecida.",
+   "fonte": "Metrópoles",
+   "url": "https://www.metropoles.com/minas-gerais/deputada-do-pt-e-alvo-de-racismo-e-ameacas-de-morte-em-mg-macaca-do-c",
+   "img": "https://i.metroimg.com/V5iB38f1aYAzhEAhTgH13Suy0pANJVXFtJqmbTDN9e8/w:600/q:85/f:webp/plain/https://images.metroimg.com/2026/12/whatsapp-image-2026-12-30-at-11-22-59-3x2-1.jpg",
+   "credito": "Alexandre Netto/ALMG",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-om169h"
+ },
+ {
+  "endereco": "mg-050-lidera-em-acidentes-nas-estradas-estaduais-e-tem",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Indicadores",
+   "titulo": "MG-050 lidera em acidentes nas estradas estaduais e tem engavetamento em Formiga",
+   "resumo": "São 6.984 ocorrências, 1.974 feridos e 227 mortes de 2022 a outubro de 2026, segundo a Secretaria de Segurança. Na terça-feira, uma batida em série em Formiga deixou quatro feridos em sete veículos, pelos dados dos bombeiros. A Polícia Rodoviária conta três feridos e nove veículos.",
+   "angulo": "A rodovia é concedida e tem pedágio. Em mortes, só fica atrás da MGC-135, com 311.",
+   "fonte": "Estado de Minas e Últimas Notícias",
+   "url": "https://www.em.com.br/gerais/2026/12/7561280-engavetamento-em-rodovia-campea-de-acidentes-em-minas-deixa-4-feridos.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/30/1000x1000/1_30-mg-050-01--1--68523173.jpg?20261230104609",
+   "credito": "CBMMG",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-16df552"
+ },
+ {
+  "endereco": "governo-termina-sem-concluir-apuracoes-da-operacao-rejeito",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Governo do estado",
+   "titulo": "Governo termina sem concluir apurações da Operação Rejeito e dos livros didáticos",
+   "resumo": "A Controladoria-Geral previa, em maio, encerrar em cerca de 60 dias a investigação sobre o contrato de R$ 348 milhões da Educação, do qual R$ 172 milhões foram pagos. Na mineração, três empresas respondem a processos abertos em novembro, com prazo de 180 dias. O órgão diz que os casos seguem o devido processo legal.",
+   "angulo": "As apurações passam para o governo Cleitinho, que vai receber um relatório. Investigação em aberto não é condenação.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/12/30/gestao-estadual-nao-conclui-apuracao-sobre-seus-dois-maiores-escandalos",
+   "img": "https://www.otempo.com.br/adobe/dynamicmedia/deliver/dm-aid--43933aac-a286-4c77-973b-79e71f7c057f/pol-tica-rejeito-zema-minas-gerais-1798591834.jpg?quality=90&preferwebp=true",
+   "credito": "CGE-MG/Divulgação",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-djg7cj"
+ },
+ {
+  "endereco": "delegado-da-pf-denunciado-no-caso-da-serra-do-curral-pede-ao-stj",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Mineração",
+   "titulo": "Delegado da PF denunciado no caso da Serra do Curral pede ao STJ para não voltar à prisão",
+   "resumo": "O Ministério Público Federal acusa o ex-superintendente da Polícia Federal em Minas de chefiar uma organização criminosa ligada a direitos de mineração e pede a prisão dele. O pedido será analisado pela primeira instância. A defesa diz que não há fato novo e que as restrições atuais bastam.",
+   "angulo": "O STF trocou a prisão por outras medidas em 2025. Ele é acusado, e o caso ainda não foi julgado.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/defesa-de-ex-diretor-da-pf-vai-ao-stj-para-evitar-nova-prisao-em-desdobramento-da-operacao-rejeito/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/carro-pf-1.webp",
+   "credito": "PF/Divulgação",
+   "data": "2026-12-29"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1s9duht"
+ },
+ {
+  "endereco": "minas-endurece-o-calculo-de-risco-das-barragens-e-empresas-tem",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Barragens e meio ambiente",
+   "titulo": "Minas endurece o cálculo de risco das barragens, e empresas têm até 28 de fevereiro",
+   "resumo": "Pelo decreto assinado na terça-feira, o pior indicador passa a definir a categoria da barragem, no lugar da soma de pontos. A falta da declaração de estabilidade no prazo leva direto ao risco alto. Todas terão de passar por auditoria até 1º de setembro de 2027.",
+   "angulo": "A regra vale já, mas o primeiro prazo vence no governo Cleitinho. O decreto não diz quantas barragens podem mudar de categoria.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/calculo-de-risco-de-barragens-muda-em-mg-e-empresas-terao-60-dias-para-rever-dados/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/robson-santos-semad-4.jpg",
+   "credito": "Robson Santos/Semad",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1tnlki6"
+ },
+ {
+  "endereco": "multa-diaria-por-dano-ambiental-passa-a-ter-limite-de-60-dias",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Barragens e meio ambiente",
+   "titulo": "Multa diária por dano ambiental passa a ter limite de 60 dias em Minas",
+   "resumo": "A cobrança corria até a regularização, com processos de dois a quatro anos. A partir de 30 de março, para em 60 dias, e o caso segue para a Advocacia-Geral do Estado. Com isso, a soma das diárias fica em até três vezes a multa simples. Barragens que descumprem regras de estabilidade são exceção.",
+   "angulo": "O limite evita dívidas que crescem sem decisão, mas reduz a pressão no bolso de quem demora a corrigir o dano.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/minas-limita-a-60-dias-cobranca-de-multa-diaria-por-infracao-ambiental/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/cidade-administrativa.jpg",
+   "credito": "Luiz Santana/ALMG",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-s0um44"
+ },
+ {
+  "endereco": "estado-cria-comite-de-minerais-criticos-e-pode-acelerar-licencas",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Minerais críticos",
+   "titulo": "Estado cria comitê de minerais críticos e pode acelerar licenças de projetos estratégicos",
+   "resumo": "O decreto inclui lítio, terras raras, nióbio, grafita e outros minerais. O comitê pode propor projetos como estratégicos, que tramitam mais rápido nos órgãos ambientais. O plano de ação sai em até 90 dias.",
+   "angulo": "O governo busca atrair investimento. Entidades empresariais podem participar das reuniões, e os critérios da via rápida ainda não foram publicados.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/governo-de-mg-cria-comite-para-apoiar-politicas-de-minerais-criticos/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/11/litio-em-minas.jpg",
+   "credito": "Gil Leonardi/Imprensa MG",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-6e1avx"
+ },
+ {
+  "endereco": "minas-fecha-12-987-vagas-em-novembro-o-pior-resultado-do-pais",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Produção e emprego",
+   "titulo": "Minas fecha 12.987 vagas em novembro, o pior resultado do país",
+   "resumo": "A construção perdeu 7.876 vagas, a agropecuária, 5.096, e a indústria, 4.695. Só o comércio contratou mais do que demitiu, com saldo de 5.816. É o segundo mês seguido de queda, e a perda é 48,6% maior que a de novembro de 2025.",
+   "angulo": "O país também ficou no vermelho, com 12.751 vagas a menos. Sem Minas, teria saldo positivo de 236.",
+   "fonte": "Diário do Comércio, com dados do Novo Caged",
+   "url": "https://diariodocomercio.com.br/economia/minas-saldo-empregos-novembro/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/11/carteira-digital-trabalho.jpeg",
+   "credito": "Marcelo Camargo/Agência Brasil",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-2r6uh7"
+ },
+ {
+  "endereco": "siderurgica-atlas-para-em-itabira-e-cerca-de-200-empregos-estao",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Fechamentos e demissões",
+   "titulo": "Siderúrgica Atlas para em Itabira, e cerca de 200 empregos estão em risco",
+   "resumo": "Os empregados receberam aviso prévio em 18 de dezembro. A empresa citou falta de carvão, tarifas no exterior e dificuldade financeira. Um gerente diz que a parada é temporária e prevê a volta em meados de janeiro. A conta de 200 vagas é do sindicato, que afirma não conseguir contato com os donos.",
+   "angulo": "A empresa fala em retomada, mas não diz quantos trabalhadores voltam. Um ex-empregado relatou salário atrasado.",
+   "fonte": "Vila de Utopia e DeFato",
+   "url": "https://viladeutopia.com.br/siderurgica-atlas-volta-a-paralisar-producao-em-itabira-preve-retorno-em-janeiro-e-reacende-debate-sobre-impacto-ambiental-da-usina/",
+   "img": "https://viladeutopia.com.br/wp-content/uploads/2026/12/ferro-gusa-destaque.jpg",
+   "credito": "Carlos Cruz",
+   "data": "2026-12-28"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-622bbz"
+ },
+ {
+  "endereco": "fabricas-de-roupa-de-minas-cobram-regra-igual-a-dos-importados",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Política industrial",
+   "titulo": "Fábricas de roupa de Minas cobram regra igual à dos importados",
+   "resumo": "Uma lei de setembro zerou o imposto federal nas compras de até US$ 50; o ICMS continua. As importações passaram de 15,1 milhões para 26,2 milhões por mês, segundo a associação do setor. O emprego nas confecções e na indústria têxtil do país caiu 4,3% em 12 meses.",
+   "angulo": "Para a indústria, o produto nacional paga mais imposto; para o consumidor, a isenção barateia a compra.",
+   "fonte": "Diário do Comércio, com dados da Abit",
+   "url": "https://diariodocomercio.com.br/economia/industria-textil-mineira/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/12/textilfabrica-1200x628-1.jpg",
+   "credito": "André Senna/Abit",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-hteudy"
+ },
+ {
+  "endereco": "gasmig-pode-comecar-a-fornecer-biometano-para-caminhoes-em-marco",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Investimentos",
+   "titulo": "Gasmig pode começar a fornecer biometano para caminhões em março, em Uberlândia",
+   "resumo": "O combustível, feito de resíduos, vai complementar o abastecimento de um posto parceiro. A estatal também quer modernizar seis postos em três rodovias, para cortar o tempo de abastecimento de 35 a 40 minutos para 8 a 12.",
+   "angulo": "A aposta é trocar parte do diesel do transporte pesado. A Gasmig ainda não tem presidente definido no novo governo.",
+   "fonte": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/economia/fornecimento-gasmig-biometano/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/12/caminhoes-gasmig.jpeg",
+   "credito": "Julia Mourão/Sede-MG",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-ecasyd"
  }
 ]
