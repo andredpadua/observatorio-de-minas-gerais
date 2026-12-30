@@ -8243,7 +8243,7 @@
   "edicao": {
    "tag": "Política de segurança",
    "titulo": "Virada do ano será quente e seca em BH; chuva volta entre 2 e 3 de janeiro",
-   "resumo": "A previsão é de 33 °C nesta quarta e 35 °C na quinta e na sexta. O alerta vermelho do Inmet vence às 23h59 de hoje, e a Defesa Civil de BH estendeu o aviso de calor até sábado, 2. No Sul de Minas e na Zona da Mata, a Climatempo prevê pancadas já na tarde e na noite de sexta, 1º.",
+   "resumo": "A previsão é de 33 °C nesta quarta e 35 °C na quinta e na sexta. A Defesa Civil de BH estendeu o aviso de calor até sábado, 2. No Sul de Minas e na Zona da Mata, a Climatempo prevê pancadas já na tarde e na noite de sexta, 1º.",
    "angulo": "Depois do calor e da falta de água, as cidades entram no período de maior risco de enchente.",
    "fonte": "Estado de Minas e Onda Sul",
    "url": "https://www.em.com.br/gerais/2026/12/7561141-ferias-em-clima-de-fervura.html",
@@ -8633,7 +8633,7 @@
   "edicao": {
    "tag": "Minerais críticos",
    "titulo": "Estado cria comitê de minerais críticos e pode acelerar licenças de projetos estratégicos",
-   "resumo": "O decreto inclui lítio, terras raras, nióbio, grafita e outros minerais. O comitê pode propor projetos como estratégicos, que tramitam mais rápido nos órgãos ambientais. O plano de ação sai em até 90 dias.",
+   "resumo": "A lista tem nove grupos: lítio, grafita, nióbio, terras raras, manganês, níquel, cobalto, titânio e quartzo de alta pureza. O comitê pode propor projetos como estratégicos, que tramitam mais rápido nos órgãos ambientais. A licença ambiental continua obrigatória, e o plano de ação sai em até 90 dias.",
    "angulo": "O governo busca atrair investimento. Entidades empresariais podem participar das reuniões, e os critérios da via rápida ainda não foram publicados.",
    "fonte": "O Fator",
    "url": "https://ofator.com.br/informacao/governo-de-mg-cria-comite-para-apoiar-politicas-de-minerais-criticos/",
@@ -8716,5 +8716,163 @@
   "edicao_de": "2026-12-30",
   "fatos": [],
   "previa": "1-ecasyd"
+ },
+ {
+  "endereco": "bh-sanciona-orcamento-de-2027-com-deficit-de-r-752-4-milhoes",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Orçamento",
+   "titulo": "BH sanciona orçamento de 2027 com déficit de R$ 752,4 milhões",
+   "resumo": "A capital prevê arrecadar R$ 26,05 bilhões e gastar R$ 26,8 bilhões. A saúde fica com R$ 8,25 bilhões e a educação, com R$ 4,55 bilhões. Os 41 vereadores dividem R$ 221,3 milhões em emendas, cerca de R$ 5,4 milhões cada, e pelo menos metade tem de ir para a saúde.",
+   "angulo": "O déficit previsto é 4,35% menor que o de 2026. Parte das obras depende de empréstimos e convênios que ainda precisam sair.",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2026/12/7561449-pbh-sanciona-orcamento-com-deficit-de-rs-752-mi-e-rs-221-mi-em-emendas.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/22/1000x1000/1_whatsapp-image-2026-12-22-at-10-34-33-68484912.jpeg",
+   "credito": "Alexandre Guzanshe/Estado de Minas",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1cy6g2y"
+ },
+ {
+  "endereco": "copasa-usa-caminhoes-pipa-em-bh-juatuba-esmeraldas-e-ribeirao",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Copasa usa caminhões-pipa em BH, Juatuba, Esmeraldas e Ribeirão das Neves",
+   "resumo": "A produção de água chegou a 18,8 mil litros por segundo, perto do limite histórico do sistema. A empresa diz ter acrescentado 310 litros por segundo e reduzido de 15 para 12 horas o tempo médio de conserto de vazamentos. Em Esmeraldas, a adutora que liga dois reservatórios só fica pronta em junho de 2027.",
+   "angulo": "A Copasa afirma que o abastecimento está normal em Santa Luzia e Sabará. A Prefeitura de Santa Luzia foi ao Ministério Público depois de oito dias sem água.",
+   "fonte": "Metrópoles",
+   "url": "https://www.metropoles.com/minas-gerais/calor-extremo-leva-copasa-a-acionar-caminhoes-pipa-na-grande-bh",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-qm0rrx"
+ },
+ {
+  "endereco": "estado-promete-pagar-o-salario-de-dezembro-dos-servidores",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Servidores e serviços",
+   "titulo": "Estado promete pagar o salário de dezembro dos servidores até 6 de janeiro",
+   "resumo": "A data é a da posse de Cleitinho Azevedo. O governo Mateus Simões diz que o pagamento sai ainda na gestão atual. São mais de 636 mil servidores ativos e aposentados e 53 mil pensionistas, com folha de R$ 4,4 bilhões por mês, ou R$ 5 bilhões com encargos.",
+   "angulo": "Rumores de atraso circulavam desde outubro. O 13º foi pago em parcela única em 18 de dezembro.",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2026/12/7561364-salarios-de-dezembro-dos-servidores-estaduais-serao-pagos-ate-6-de-janeiro.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/22/1000x1000/1_mateus-simoes-68488464.jpg",
+   "credito": "Alexandre Guzanshe/EM/D.A Press",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-baqhd4"
+ },
+ {
+  "endereco": "der-mg-abre-concurso-com-155-vagas-para-cuidar-das-estradas",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Servidores e serviços",
+   "titulo": "DER-MG abre concurso com 155 vagas para cuidar das estradas",
+   "resumo": "São 100 vagas para engenheiros civis, 40 de nível médio e 15 para gestores de nível superior. As inscrições vão de 1º a 30 de março de 2027, e as provas são em 2 de maio, em oito cidades. O vencimento básico é de R$ 1.337,10 no nível médio, com complemento até o salário mínimo, e de R$ 2.781,74 no superior, mais adicionais.",
+   "angulo": "O edital sai na última semana do governo Simões, e a contratação fica para a gestão Cleitinho.",
+   "fonte": "Atlas Público, com o Diário Oficial",
+   "url": "https://atlaspublico.com.br/estados/mg/noticias/der-mg-abre-concurso-com-155-vagas-para-fiscais-e-gestores-116128",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-bo6z62"
+ },
+ {
+  "endereco": "alerta-vermelho-de-calor-e-prorrogado-ate-sabado-2-de-janeiro",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "Alerta vermelho de calor é prorrogado até sábado, 2 de janeiro, em 787 cidades",
+   "resumo": "O aviso do Inmet acabaria nesta quarta-feira e agora cobre a virada do ano em 787 das 853 cidades de Minas. Ele indica temperatura pelo menos 5 °C acima da média por mais de cinco dias. O tempo quente e seco aumenta o risco de incêndio.",
+   "angulo": "O calor prolongado pressiona ao mesmo tempo os postos de saúde, o abastecimento de água e o combate ao fogo.",
+   "fonte": "Estado de Minas, com o Inmet",
+   "url": "https://www.em.com.br/gerais/2026/12/7561286-alerta-de-onda-de-calor-em-minas-e-prorrogado-ate-sabado-2-1.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/30/1000x1000/1_whatsapp-image-2026-12-29-at-16-50-20-68523300.jpeg",
+   "credito": "Edésio Ferreira/EM/D.A Press",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-ufmbws"
+ },
+ {
+  "endereco": "conselho-de-saude-de-timoteo-denuncia-compra-de-r-3-5-milhoes",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Saúde",
+   "titulo": "Conselho de Saúde de Timóteo denuncia compra de R$ 3,5 milhões em remédios",
+   "resumo": "A representação ao Ministério Público diz que a Prefeitura assinou o contrato em novembro com base em uma ata vencida em setembro. Em uma amostra de R$ 397,1 mil em compras, o presidente do conselho aponta até R$ 238,7 mil acima do preço de referência. Ele pede a suspensão do contrato.",
+   "angulo": "Os valores são indícios apresentados por quem denuncia, e o Ministério Público ainda vai avaliar o caso. A Prefeitura não respondeu a O Fator.",
+   "fonte": "O Fator",
+   "url": "https://ofator.com.br/informacao/timoteo-compra-r-35-milhoes-em-remedios-com-ata-vencida-segundo-portal-federal-e-banco-de-precos-desativado/",
+   "img": "https://ofator.com.br/wp-content/uploads/2026/12/Prefeitura-de-Timoteo.jpeg",
+   "credito": "Divulgação / Prefeitura de Timóteo",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-h1582z"
+ },
+ {
+  "endereco": "acordo-de-mariana-paga-r-11-56-milhoes-para-vigiar-barragens",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Barragens e meio ambiente",
+   "titulo": "Acordo de Mariana paga R$ 11,56 milhões para vigiar barragens e investigar mineração ilegal",
+   "resumo": "A Polícia Federal em Minas fica com R$ 9,41 milhões para viaturas, drones e equipamentos. A Agência Nacional de Mineração recebe R$ 2,15 milhões, primeira parte de R$ 10,38 milhões, e fará um painel público de risco das barragens da Bacia do Rio Doce. O dinheiro vem do fundo da reparação, administrado pelo BNDES.",
+   "angulo": "A verba reforça a fiscalização com dinheiro pago pela Samarco. O prazo para o painel ficar pronto não foi informado.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2026/12/30/projetos-para-fiscalizar-mineracao-em-minas-e-no-espirito-santo-recebem-r-11-56-milhoes",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/cidades/2026/11/25/cidades-mineracao_ilegal-minas_gerais-policia_federal-1795609966.jpg",
+   "credito": "Polícia Federal/Divulgação",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-1bcnv4p"
+ },
+ {
+  "endereco": "csn-antecipa-r-6-6-bilhoes-da-venda-de-cimenteira-com-quatro",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Investimentos",
+   "titulo": "CSN antecipa R$ 6,6 bilhões da venda de cimenteira com quatro fábricas em Minas",
+   "resumo": "A CSN Cimentos, vendida ao grupo chinês Huaxin, tem unidades em Arcos, Barroso, Pedro Leopoldo e Montes Claros. O dinheiro, de bancos e da própria Huaxin, paga boa parte de um empréstimo de curto prazo da CSN. O Cade já aprovou a venda; falta o aval das autoridades da China.",
+   "angulo": "A antecipação alivia o caixa da siderúrgica, que teve prejuízo de R$ 1,2 bilhão no terceiro trimestre. As fábricas mineiras mudam de dono quando a venda for concluída.",
+   "fonte": "O Tempo, com dados de Moon BH e Investidor10",
+   "url": "https://www.otempo.com.br/economia/2026/12/30/csn-antecipa-r-6-6-bilhoes-da-venda-da-csn-cimentos-e-afasta-risco-de-execucao-da-divida",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/economia/2026/12/economia-csn-cimentos-1798672665.jpg",
+   "credito": "Reprodução",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-gw1yyf"
+ },
+ {
+  "endereco": "atlas-mantem-plano-de-fabrica-de-fertilizante-de-us-1-1-bilhao",
+  "publicada": "2026-12-30",
+  "edicao": {
+   "tag": "Investimentos",
+   "titulo": "Atlas mantém plano de fábrica de fertilizante de US$ 1,1 bilhão em Uberaba",
+   "resumo": "A unidade faria 530 mil toneladas de nitrato de amônio por ano a partir do primeiro semestre de 2031. O projeto está na fase de engenharia básica. A empresa estima 2 mil empregos na implantação e 540 permanentes.",
+   "angulo": "A empresa reafirmou o projeto depois de reportagem sobre a desaceleração do mercado de hidrogênio verde, base desse tipo de projeto.",
+   "fonte": "JM Online",
+   "url": "https://www.jmonline.com.br/politica/atlas-mantem-projeto-em-meio-a-alertas-sobre-hidrogenio-verde-1.697938",
+   "img": "https://jmonline.com.br/image/policy:1.649573.1784761626:1784761626/image.jpg?f=2x1&w=1000&",
+   "credito": "",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-30",
+  "fatos": [],
+  "previa": "1-qhdd99"
  }
 ]
