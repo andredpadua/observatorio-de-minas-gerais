@@ -5967,8 +5967,8 @@
   "publicada": "2026-12-26",
   "edicao": {
    "tag": "Contas da casa",
-   "titulo": "Quem tem desconto social na conta de luz precisa acertar o cadastro até quinta, 31",
-   "resumo": "No início de dezembro, 190,7 mil famílias de Minas tinham dados divergentes e podiam perder o benefício, segundo a Cemig; no Norte do estado, eram mais de 19 mil. Mais de 80% dos casos são de conta em nome de alguém de fora da família inscrita no CadÚnico, e a troca de titular se pede à Cemig. Cadastro com mais de dois anos se atualiza na Prefeitura, em geral no Cras. A Tarifa Social isenta o consumo de até 80 kWh por mês, o que passa de R$ 70 mensais.",
+   "titulo": "Quem tem desconto social na conta de luz precisa acertar o cadastro até 30 de abril",
+   "resumo": "Correção: o prazo, que era 31 de dezembro, foi adiado pela Aneel para 30 de abril de 2027. No início de dezembro, 190,7 mil famílias de Minas tinham dados divergentes e podiam perder o benefício, segundo a Cemig; no Norte do estado, eram mais de 19 mil. Mais de 80% dos casos são de conta em nome de alguém de fora da família inscrita no CadÚnico, e a troca de titular se pede à Cemig. Cadastro com mais de dois anos se atualiza na Prefeitura, em geral no Cras. A Tarifa Social isenta o consumo de até 80 kWh por mês, o que passa de R$ 70 mensais.",
    "angulo": "A Cemig cobra a correção do consumidor, mas parte do serviço depende das prefeituras, na semana do Ano-Novo.",
    "fonte": "Diário do Comércio e Webterra, com dados da Cemig",
    "url": "https://diariodocomercio.com.br/economia/desconto-conta-de-luz/",
@@ -5978,7 +5978,7 @@
   },
   "edicao_de": "2026-12-26",
   "fatos": [],
-  "previa": "1-1mty6xo"
+  "previa": "1-1da8w3u"
  },
  {
   "endereco": "advogado-e-preso-em-uberlandia-sob-suspeita-de-incitar-atentado",
@@ -8969,7 +8969,7 @@
   "edicao": {
    "tag": "Preços",
    "titulo": "Gasolina volta a ter imposto federal em janeiro, de cerca de R$ 0,10 por litro",
-   "resumo": "O Decreto 13.226 fixa R$ 0,018 de PIS e R$ 0,082 de Cofins por litro, de 1º a 31 de janeiro. A Cide continua zerada, assim como o PIS e a Cofins do etanol. Até 31 de dezembro, os três tributos da gasolina estão zerados.",
+   "resumo": "O Decreto 13.226 fixa R$ 0,018 de PIS e R$ 0,082 de Cofins por litro, de 1º a 31 de janeiro. A Cide continua zerada, assim como o PIS e a Cofins do etanol. Com isso, o desconto federal cai de R$ 0,89 para R$ 0,79 por litro, segundo o Ministério da Fazenda.",
    "angulo": "O governo federal já planejava reduzir o desconto aos poucos. O repasse à bomba depende das distribuidoras e dos postos, e em 1º de fevereiro o ICMS também sobe R$ 0,07.",
    "fonte": "Atlas Público, com o Diário Oficial da União",
    "url": "https://atlaspublico.com.br/noticias/decreto-fixa-pis-pasep-e-cofins-sobre-gasolina-em-rs-17-81-116350",
@@ -9224,5 +9224,253 @@
   "edicao_de": "2026-12-31",
   "fatos": [],
   "previa": "1-1hxhwo1"
+ },
+ {
+  "endereco": "cleitinho-avalia-manter-ou-mudar-o-decreto-dos-minerais-criticos",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Atos e decisões",
+   "titulo": "Cleitinho avalia manter ou mudar o decreto dos minerais críticos",
+   "resumo": "A equipe do governador eleito estuda o decreto 49.343, assinado por Mateus Simões e publicado a uma semana da posse. Ele cria um comitê com sete órgãos do estado e dá 90 dias para um plano de ação, prazo que termina no fim de março. A assessoria fala em buscar segurança jurídica.",
+   "angulo": "Um decreto pode ser alterado pelo sucessor sem passar pela Assembleia. Lá, os projetos sobre o mesmo tema esperam parecer da Comissão de Constituição e Justiça.",
+   "fonte": "TMC",
+   "url": "https://tmc.com.br/politica/cleitinho-avalia-manter-ou-alterar-decreto-que-cria-comite-de-minerais-criticos-em-mg/",
+   "img": "https://tmc.com.br/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-17-at-14.32.08.jpeg.webp",
+   "credito": "Zeca Ribeiro/Câmara dos Deputados",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-101p04h"
+ },
+ {
+  "endereco": "minas-prorroga-ate-o-fim-de-2027-o-adicional-de-icms-que-financia",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Arrecadação",
+   "titulo": "Minas prorroga até o fim de 2027 o adicional de ICMS que financia o combate à pobreza",
+   "resumo": "São 2 pontos percentuais a mais no imposto de determinados produtos vendidos ao consumidor. O dinheiro vai para o Fundo de Erradicação da Miséria, que terá de destinar ao menos 5% por ano a entidades como Apaes e asilos e a projetos sociais. A lei vale a partir de 1º de janeiro.",
+   "angulo": "A regra garante uma fatia às entidades e mantém por mais um ano um adicional pago pelo consumidor. Cidades com IDH de até 0,650 têm prioridade em ações de emprego e renda.",
+   "fonte": "Rede 98",
+   "url": "https://rede98.com.br/98-news/minas-destina-ao-menos-5-de-fundo-social-a-entidades-e-projetos-contra-a-pobreza/",
+   "img": "https://98site-assets.s3.amazonaws.com/wp-content/uploads/2026/12/31081228/POBREZA.jpg",
+   "credito": "Tânia Rêgo/Agência Brasil",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-ofyaht"
+ },
+ {
+  "endereco": "bh-regulamenta-incentivo-fiscal-para-erguer-de-5-mil-a-12-mil",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Cidades",
+   "titulo": "BH regulamenta incentivo fiscal para erguer de 5 mil a 12 mil moradias na região central",
+   "resumo": "O decreto 19.898 define como as construtoras pedem isenções e perdão de IPTU em nove bairros, entre eles Centro, Lagoinha, Floresta e Barro Preto. A meta inclui de 1.500 a 3.000 moradias de interesse social em 12 anos. Quem descumprir pode pagar multa e perder o alvará.",
+   "angulo": "A Prefeitura abre mão de imposto para levar moradores ao Centro. A reportagem não informa quanto deixará de ser arrecadado.",
+   "fonte": "Hoje em Dia",
+   "url": "https://www.hojeemdia.com.br/minas/regulamentado-projeto-de-dami-o-preve-ate-12-mil-moradias-em-bairros-da-regi-o-central-de-bh-1.1146441",
+   "img": "https://www.hojeemdia.com.br/image/policy:1.1146443.1798740325:1798740325/image.jpg?f=2x1&w=1200",
+   "credito": "Drone Amir Martins/PBH",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-434fws"
+ },
+ {
+  "endereco": "camara-de-uberaba-devolve-r-1-5-milhao-e-r-1-milhao-vai",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Cidades",
+   "titulo": "Câmara de Uberaba devolve R$ 1,5 milhão, e R$ 1 milhão vai para o subsídio dos ônibus",
+   "resumo": "O dinheiro vem do rendimento das aplicações da Câmara. O restante tem seis destinos indicados, como ajuda a comerciantes afetados por obras, praça, quadra e uma unidade da Polícia Civil. A transferência estava marcada para quarta, 30.",
+   "angulo": "A indicação partiu do presidente da Câmara, Ismar Marão, que deixa o cargo em 1º de janeiro. A cidade ainda negocia o fim da disputa salarial no transporte.",
+   "fonte": "JM Online",
+   "url": "https://www.jmonline.com.br/politica/ismar-encerra-gest-o-na-camara-com-devoluc-o-de-r-1-5-mi-a-pmu-1.697930",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-6f3onp"
+ },
+ {
+  "endereco": "lei-cria-onibus-metropolitano-de-graca-aos-domingos-e-feriados",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Lei cria ônibus metropolitano de graça aos domingos e feriados, mas ainda sem data para começar",
+   "resumo": "A Lei 26.146 vale para a Grande BH e o Vale do Aço e inclui o metrô. Também prevê passe livre para estudantes que estudam em outra cidade e gratuidade para pessoas com deficiência. O início depende de regulamento; para o passe estudantil, a previsão é o ano letivo de 2027. Ônibus municipais só entram por acordo com cada prefeitura.",
+   "angulo": "Mateus Simões assinou, e a regulamentação e a conta ficam para o governo Cleitinho. A lei não estima o custo; o limite do repasse às empresas terá de constar do orçamento de cada ano.",
+   "fonte": "Estado de Minas, O Tempo e Diário do Transporte",
+   "url": "https://www.em.com.br/gerais/2026/12/7561869-lei-que-institui-tarifa-zero-aos-domingos-na-grande-bh-e-promulgada.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/16/1000x1000/1_whatsapp-image-2026-12-16-at-15-58-38-68448355.jpeg",
+   "credito": "Jair Amaral/EM/D.A Press",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-803e0b"
+ },
+ {
+  "endereco": "prazo-para-acertar-o-cadastro-da-tarifa-social-de-luz-vai",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Prazo para acertar o cadastro da Tarifa Social de luz vai até 30 de abril",
+   "resumo": "A Aneel adiou por quatro meses o prazo que terminaria em 31 de dezembro. Cerca de 190,7 mil famílias atendidas pela Cemig têm pendência. Se a conta está em nome de outra pessoa, o pedido é feito à Cemig, no 116; dados do CadÚnico são corrigidos no Cras. Correção: o Observatório informou antes que o prazo acabava em 31 de dezembro.",
+   "angulo": "A agência discute em consulta pública o que fazer com quem continuar irregular depois de abril; uma das opções é suspender o desconto temporariamente.",
+   "fonte": "Portal G37, com a Aneel e a Cemig",
+   "url": "https://portalg37.com.br/minas-gerais/cemig-alerta-que-quase-191-mil-familias-mineiras-podem-perder-o-desconto-na-conta-de-luz-caso-nao-regularizem-o-cadastro-ate-30-de-abril-de-2027/",
+   "data": "2026-12-02"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-55ghki"
+ },
+ {
+  "endereco": "guia-do-mei-sobe-com-o-novo-salario-minimo-e-passa-a-custar",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Impostos",
+   "titulo": "Guia do MEI sobe com o novo salário mínimo e passa a custar de R$ 88,15 a R$ 93,15",
+   "resumo": "O valor é de R$ 88,15 no comércio e na indústria, R$ 92,15 nos serviços e R$ 93,15 para quem faz os dois. O MEI caminhoneiro paga R$ 209,16 ao INSS, mais os impostos da atividade. A guia que vence em 20 de janeiro ainda tem o valor antigo; a primeira com aumento vence em 22 de fevereiro.",
+   "angulo": "A contribuição é de 5% do salário mínimo, que passa de R$ 1.621 para R$ 1.743. São R$ 6,10 a mais por mês.",
+   "fonte": "JM Online",
+   "url": "https://www.jmonline.com.br/geral/contribuic-o-mensal-do-mei-sobe-em-2027-com-novo-salario-minimo-1.698169",
+   "img": "https://jmonline.com.br/image/policy:1.424074.1726181013:1726181013/image.jpg?f=2x1&w=1000&",
+   "credito": "",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-nm4xps"
+ },
+ {
+  "endereco": "copasa-liga-poco-em-mateus-leme-e-diz-que-a-agua-voltou-em-santa",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Copasa liga poço em Mateus Leme e diz que a água voltou em Santa Luzia e Sabará",
+   "resumo": "O poço Azurita começou a operar na quarta, 30, para os bairros Londrina e Mangabeiras. Juatuba, Esmeraldas, Ribeirão das Neves e o Taquaril, em BH, seguem com manobras na rede e caminhões-pipa. Em Esmeraldas, a nova adutora só deve ficar pronta em junho de 2027.",
+   "angulo": "O balanço é da própria empresa, que diz produzir perto do limite histórico. As prefeituras e o comitê do Paraopeba cobram um plano para os dias de calor.",
+   "fonte": "Copasa",
+   "url": "https://news.copasa.com.br/com-producao-recorde-de-agua-tratada-copasa-intensifica-acoes-para-melhorar-o-abastecimento-na-grande-bh/",
+   "img": "https://news.copasa.com.br/wp-content/uploads/2026/12/manso_.jpeg",
+   "credito": "Copasa/Divulgação",
+   "data": "2026-12-30"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-1a2guzm"
+ },
+ {
+  "endereco": "teto-de-gastos-vira-lei-despesas-do-estado-so-podem-crescer",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Assembleia e Congresso",
+   "titulo": "Teto de gastos vira lei: despesas do estado só podem crescer com a inflação",
+   "resumo": "A Lei Complementar 191 vale para os três Poderes, o Ministério Público, a Defensoria e o Tribunal de Contas. Só há aumento acima da inflação se a receita também crescer: metade do ganho, ou 70% se as contas fecharem no azul. Se o gasto passar do teto, cada órgão tem 30 dias para bloquear o excesso.",
+   "angulo": "O teto é exigência da renegociação com a União. Ficam de fora os mínimos de saúde e educação, os precatórios e as verbas federais com destino certo. Cleitinho será o primeiro a cumprir a regra.",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/politica/2026/12/7561845-simoes-sanciona-teto-de-gastos-que-cleitinho-tera-de-cumprir-em-minas.html",
+   "img": "https://midias.correiobraziliense.com.br/_midias/jpg/2025/06/22/1000x1000/1_cidadeadministrativasede-54730807.jpeg?20261231125314?20261231125314",
+   "credito": "Gil Leonardi/Agência Minas",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-1gy1rsz"
+ },
+ {
+  "endereco": "reposicao-anual-da-seguranca-publica-termina-2026-parada",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Servidores e serviços",
+   "titulo": "Reposição anual da segurança pública termina 2026 parada na Assembleia",
+   "resumo": "A PEC 69/26, enviada por Mateus Simões em outubro, está na Comissão de Constituição e Justiça sem relator. Ela previa repor a inflação todo ano a partir de 2027. Do acordo de 2019, que somava três parcelas, só a primeira, de 13%, foi paga; depois vieram reajustes de 10,06%, 4,62% e 5,4%.",
+   "angulo": "As entidades de policiais cobram o acordo de 2019. O governo cita a falta de dinheiro, e fontes da Assembleia dizem que faltou um sinal de Cleitinho sobre o projeto.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/2026/12/31/reajuste-da-seguranca-publica-comeca-mais-um-ano-na-gaveta-das-promessas-em-mg",
+   "img": "https://www.otempo.com.br/content/dam/otempo/imagens-polopoly/editorias/cidades/2017/2/16/cidades-policia-1712096568.jpg",
+   "credito": "Fernanda Carvalho/O Tempo, 1º/12/2016",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-1gf7rde"
+ },
+ {
+  "endereco": "br-262-br-365-e-br-381-tem-trechos-com-interdicao-ou-restricao",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Política de segurança",
+   "titulo": "BR-262, BR-365 e BR-381 têm trechos com interdição ou restrição no feriado",
+   "resumo": "Na BR-262, em Martins Soares, a faixa no sentido Espírito Santo está fechada nos km 12,5 e 15. Na BR-365, em Várzea da Palma, veículos com mais de 23 toneladas não passam pela ponte do Rio das Velhas. Na BR-381, em Camanducaia, só uma faixa funciona no km 919, no sentido decrescente.",
+   "angulo": "As duas primeiras não têm data para acabar. Na BR-381, a previsão dada em outubro era de três a quatro meses de obra da concessionária.",
+   "fonte": "Hoje em Dia, com a PRF",
+   "url": "https://www.hojeemdia.com.br/minas/vai-pegar-estrada-no-ano-novo-confira-interdic-es-e-restric-es-em-rodovias-federais-de-minas-1.1146384",
+   "img": "https://www.hojeemdia.com.br/image/policy:1.170358.1771008509:1771008509/image.jpg?w=1280&",
+   "credito": "",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-1nkxseq"
+ },
+ {
+  "endereco": "calor-aumenta-em-22-os-atendimentos-nas-upas-de-bh-em-uma-semana",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Indicadores",
+   "titulo": "Calor aumenta em 22% os atendimentos nas UPAs de BH em uma semana",
+   "resumo": "Foram 126 casos ligados ao calor de 20 a 26 de dezembro, contra 103 na semana anterior. O alerta do Inmet vale até sábado, 2 de janeiro, em 787 cidades, mas a Climatempo prevê que a onda de calor dure até o dia 7. Confusão mental, vômito e febre pedem socorro: ligue 192.",
+   "angulo": "A chuva prevista para o fim de semana pode aliviar, mas as previsões divergem sobre o fim do calor.",
+   "fonte": "Estado de Minas",
+   "url": "https://www.em.com.br/gerais/2026/12/7561724-onda-de-calor-avanca-e-poe-saude-em-alerta.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/12/31/1600x900/1_calor-2-68530139.jpg",
+   "credito": "Leandro Couri/EM/D.A Press",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-1hcfel1"
+ },
+ {
+  "endereco": "controladoria-multa-seis-empresas-em-r-130-2-milhoes-por-fraude",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Governo do estado",
+   "titulo": "Controladoria multa seis empresas em R$ 130,2 milhões por fraude na licitação da Cidade Administrativa",
+   "resumo": "São Barbosa Mello, Camargo Corrêa, Mendes Júnior, Álya (antiga Queiroz Galvão), Santa Bárbara e Via Engenharia. Segundo a Controladoria-Geral do Estado, elas combinaram os consórcios e a divisão dos lotes da obra. As seis também foram declaradas inidôneas, o que impede contratos com o poder público. Cabe recurso.",
+   "angulo": "A decisão é administrativa, não judicial, e partiu de acordos de leniência de 2021 e 2022. Os jornais procuraram as empresas e não tiveram resposta até a publicação.",
+   "fonte": "Estado de Minas e Agência Minas",
+   "url": "https://www.em.com.br/politica/2026/12/7561866-empresas-sao-multadas-por-fraude-na-licitacao-da-cidade-administrativa.html",
+   "img": "https://midias.em.com.br/_midias/jpg/2026/06/22/1000x1000/1_cidade-adm-66981471.jpg",
+   "credito": "Edesio Ferreira/EM/D.A Press",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-4ieqjr"
+ },
+ {
+  "endereco": "polo-de-fogos-de-santo-antonio-do-monte-preve-leve-alta",
+  "publicada": "2026-12-31",
+  "edicao": {
+   "tag": "Produção e emprego",
+   "titulo": "Polo de fogos de Santo Antônio do Monte prevê leve alta nas vendas em 2026",
+   "resumo": "A região faz 90% dos fogos do país, com cerca de 60 fábricas em cinco cidades e 15 mil empregos diretos e indiretos. O fim de ano responde por cerca de 60% do faturamento. O segundo semestre ficou abaixo do esperado, com prefeituras cancelando shows.",
+   "angulo": "Os números são da Aliança Brasileira da Pirotecnia, que reclama das regras diferentes em cada cidade. As leis contra o estampido buscam proteger autistas, idosos e animais.",
+   "fonte": "Diário do Comércio",
+   "url": "https://diariodocomercio.com.br/economia/industria-fogos-artificio-vendas-2026/",
+   "img": "https://diariodocomercio.com.br/wp-content/uploads/2026/12/fogos-artificio.jpeg",
+   "credito": "Juca Varella/Agência Brasil",
+   "data": "2026-12-31"
+  },
+  "edicao_de": "2026-12-31",
+  "fatos": [],
+  "previa": "1-1yznteb"
  }
 ]
