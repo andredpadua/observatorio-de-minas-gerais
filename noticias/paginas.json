@@ -10096,10 +10096,10 @@
   "publicada": "2027-01-01",
   "edicao": {
    "tag": "Contas da casa",
-   "titulo": "Falta água no Buritis, em BH, e em bairros de Contagem, Esmeraldas e Itaúna",
-   "resumo": "No Buritis, a água acabou na manhã desta sexta, e a Copasa prevê a volta até as 21h, depois de uma manutenção. Moradores também reclamam em Nova Contagem, Eldorado e quatro bairros de Esmeraldas, sem previsão. Em Esmeraldas e Contagem, o problema dura semanas.",
-   "angulo": "A Copasa ainda não havia respondido sobre os bairros fora do Buritis.",
-   "fonte": "Itatiaia",
+   "titulo": "Falta água no Barreiro, na região Leste e no Buritis, em BH, e em Contagem e Itaúna",
+   "resumo": "Em BH, há queixas em 12 bairros do Barreiro, no Buritis e no Havaí, na região Oeste, e em Alto Vera Cruz, Taquaril, Granja de Freitas e São Geraldo, na Leste. No Buritis, a Copasa previa a volta até as 21h desta sexta. Moradores também reclamam em Nova Contagem, no Eldorado e em Itaúna.",
+   "angulo": "A Copasa cita o calor e o consumo das festas, diz que o Taquaril já melhorou e não dá prazo para normalizar todos os bairros.",
+   "fonte": "Itatiaia e Estado de Minas",
    "url": "https://www.itatiaia.com.br/brasil/sudeste/mg/moradores-da-grande-bh-relatam-falta-de-agua-nesta-sexta-feira-1o-apos-festas-de-fim-de-ano/",
    "img": "https://admin.itatiaia.com.br/wp-content/uploads/sites/27/2027/01/IMAGENS-PORTAL-ITATIAIA-1.jpg?resize=1280%2C720&w=1280&h=720&quality=75&crop=1",
    "credito": "Imagens cedidas à Itatiaia",
@@ -10107,7 +10107,7 @@
   },
   "edicao_de": "2027-01-01",
   "fatos": [],
-  "previa": "1-1hrznxr"
+  "previa": "1-bedcf8"
  },
  {
   "endereco": "copasa-promete-obras-contra-a-falta-de-agua-na-grande-bh-ao-longo",
@@ -10165,9 +10165,9 @@
   "edicao": {
    "tag": "Prefeituras e licitações",
    "titulo": "Diego Sanches assume a Câmara de BH com duas CPIs sobre a Prefeitura",
-   "resumo": "Ele foi eleito por 25 votos a 16, com apoio do prefeito Álvaro Damião (União Brasil), e preside a Casa até o fim de 2028. Uma CPI apura a execução das emendas dos vereadores, e a outra, contratos e gastos da Secretaria de Educação. Dois pedidos de impeachment do prefeito foram arquivados.",
-   "angulo": "Um aliado do prefeito passa a comandar a Casa que o investiga. CPI apura; não é prova de irregularidade. Só 14 dos 41 vereadores foram à posse, segundo O Tempo.",
-   "fonte": "Estado de Minas",
+   "resumo": "Eleito por 25 votos a 16, com apoio do prefeito Álvaro Damião (União Brasil), ele promete conversar com cada vereador a partir de segunda, 4. Uma CPI apura a execução das emendas, e a outra, contratos e gastos da Secretaria de Educação. Dois pedidos de impeachment do prefeito foram arquivados.",
+   "angulo": "Damião disse à Rede 98 que CPI e impeachment tomam tempo e não dão resultado, e que a Prefeitura atenderá aos pedidos da Casa. CPI apura; não é prova de irregularidade. Só 14 dos 41 vereadores foram à posse, segundo O Tempo.",
+   "fonte": "Estado de Minas e Rede 98",
    "url": "https://www.em.com.br/politica/2027/01/7562077-aliado-de-damiao-assume-cmbh-em-meio-a-cpi-e-pressao-da-oposicao.html",
    "img": "https://www.otempo.com.br/content/dam/otempo/editorias/política/2027/1/política-diego-sanches--solidariedade--1798827787.jpeg",
    "credito": "Flavio Tavares/O Tempo",
@@ -10194,5 +10194,93 @@
   "edicao_de": "2027-01-01",
   "fatos": [],
   "previa": "1-1thpspe"
+ },
+ {
+  "endereco": "vile-santos-pede-para-visitar-bolsonaro-antes-de-responder",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Equipe",
+   "titulo": "Vile Santos pede para visitar Bolsonaro antes de responder a convite para a Comunicação",
+   "resumo": "O vereador de BH (PL) pediu a autorização ao ministro Alexandre de Moraes, do STF, por “motivos pessoais”. Aliados dizem que ele quer um conselho político sobre o convite de Cleitinho para a Secretaria de Comunicação. Se a visita for negada, ele deve adiar a resposta.",
+   "angulo": "Cleitinho já disse que não teria a pasta e, em 22 de dezembro, chamou a conversa com Vile de sondagem. Procurado por O Tempo para confirmar o convite, não respondeu.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/politica/aparte/2027/1/1/vile-pede-visita-a-jair-bolsonaro-antes-de-decidir-se-aceita-convite-de-cleitinho-para-a-secom",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/política/2025/1/13/política-vile%20santos-camara_de_bh-funk-1736791595.jpeg",
+   "credito": "Divulgação",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-1el73dq"
+ },
+ {
+  "endereco": "falha-eletrica-na-copasa-afeta-a-agua-em-198-bairros-de-bh-santa",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Falha elétrica na Copasa afeta a água em 198 bairros de BH, Santa Luzia e Sabará",
+   "resumo": "A subestação de energia do sistema Rio das Velhas falhou na madrugada desta sexta e parou a produção de água. São 94 bairros em BH, 67 em Santa Luzia e 37 em Sabará. O abastecimento começa a voltar na madrugada de sábado, 2, aos poucos; partes altas e pontas de rede demoram mais.",
+   "angulo": "A produção foi retomada ainda na madrugada, mas os reservatórios baixaram em plena onda de calor. A lista dos bairros está na nota da Copasa.",
+   "fonte": "Copasa e BHAZ",
+   "url": "https://news.copasa.com.br/falha-eletrica-no-sistema-produtor-rio-das-velhas-afeta-abastecimento-de-agua-em-belo-horizonte-santa-luzia-e-sabara/",
+   "img": "https://bhaz.com.br/cdn-cgi/image/onerror=redirect,width=1200,height=630,fit=cover,format=jpeg/https://bhaz.com.br/api/assets/5b616897-b77d-4b36-bb47-96f9d2dfcf2b/raw/",
+   "credito": "Henrique Coelho/BHAZ",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-1s2acaa"
+ },
+ {
+  "endereco": "copasa-admite-falhas-em-cinco-cidades-e-diz-que-a-agua-tratada",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Copasa admite falhas em cinco cidades e diz que a água tratada está acabando mais rápido",
+   "resumo": "A empresa reconheceu problemas em Esmeraldas, Ribeirão das Neves, Santa Luzia, Vespasiano e Pedro Leopoldo e pediu economia. Segundo a diretora Marília Melo, o consumo na Grande BH chegou a quase 50% acima do habitual em picos recentes. A oferta aumentou em 310 litros por segundo.",
+   "angulo": "As represas estão cheias: o sistema Paraopeba tinha 81,7% do volume em 28 de dezembro. O gargalo é tratar, guardar e distribuir, e a maior parte das obras prometidas é para 2027.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2027/1/1/reservatorios-de-agua-tratada-esvaziando-rapidamente-diz-diretora-da-copasa",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/cidades/2027/1/1/cidades-copasa-falta_de_agua-onda_de_calor-1798836892.png",
+   "credito": "Reprodução/VideoPress Produtora",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-111j89s"
+ },
+ {
+  "endereco": "sem-agua-ha-quase-tres-semanas-moradores-de-esmeraldas-fecham",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Contas da casa",
+   "titulo": "Sem água há quase três semanas, moradores de Esmeraldas fecham a MG-432",
+   "resumo": "Cerca de 20 pessoas queimaram pneus perto do trevo de entrada da cidade nesta sexta, segundo a PM. Um morador do Recanto Verde conta que a água volta por volta das 21h e acaba antes da manhã. Até as 19h, a liberação da pista não estava confirmada.",
+   "angulo": "A Copasa diz que usa caminhões-pipa e trabalha para recuperar os reservatórios. Os bairros mais altos e distantes são os mais afetados.",
+   "fonte": "O Tempo",
+   "url": "https://www.otempo.com.br/cidades/2027/1/1/sem-agua-ha-quase-tres-semanas-moradores-de-esmeraldas-fecham-rodovia-e-queimam-pneus-em-protesto",
+   "img": "https://www.otempo.com.br/content/dam/otempo/editorias/cidades/2027/1/1/cidades-falta_de_agua-esmeraldas-protesto-1798841351.jpg",
+   "credito": "Redes Sociais/Reprodução",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-5o4fyu"
+ },
+ {
+  "endereco": "reajuste-do-inss-para-quem-ganha-acima-do-minimo-sai",
+  "publicada": "2027-01-01",
+  "edicao": {
+   "tag": "Benefícios",
+   "titulo": "Reajuste do INSS para quem ganha acima do mínimo sai em 12 de janeiro",
+   "resumo": "O índice é o INPC de 2026, que o IBGE divulga nesse dia. A projeção do Ministério da Fazenda é de 5,36%. O valor corrigido começa a ser pago em 1º de fevereiro; quem recebe o piso ganha R$ 1.743 entre 26 de janeiro e 6 de fevereiro.",
+   "angulo": "Quem recebe o piso tem 7,53%, mais que a projeção para os demais, porque o mínimo soma a inflação ao crescimento da economia. Cerca de sete em cada dez benefícios são do piso.",
+   "fonte": "O Tempo, com a Folhapress",
+   "url": "https://www.otempo.com.br/economia/2027/1/1/reajuste-de-aposentadorias-e-demais-beneficios-do-inss-acima-do-minimo-sera-conhecido-no-dia-12",
+   "data": "2027-01-01"
+  },
+  "edicao_de": "2027-01-01",
+  "fatos": [],
+  "previa": "1-jx1k9l"
  }
 ]
